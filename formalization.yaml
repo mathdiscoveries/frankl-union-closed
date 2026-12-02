@@ -1,0 +1,230 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Frankl Union-Closed Picard-FC Theory: Upper-Layer Dichotomy, 3-Set Star Separation, Steiner Transition, Minimax Floors, and Cross-Fiber Seesaw Barriers"
+  description: >-
+    Studying Frankl's 1979 union-closed sets conjecture via Picard directed-closure
+    relaxations and union-closed modules, this Lean 4 formalization proves structural theorems
+    and barriers without resolving the general conjecture. It establishes the all-k Picard
+    upper-layer dichotomy (c_Mod(U_{r,k}) >= 1/2 iff r <= floor(k/2)+1) by explicit bipartite
+    flow, the exact all-k 3-set star law c_Mod(S_k) = c*(k) < 1/2 giving FC_Mod(3,k) >=
+    C(k-1,2)+1 (with FC_Mod(3,4) = 4, FC_Mod(3,5) = 8), and the Steiner transition from Fano
+    STS(7) (c_Mod = 60/121, c_Poonen = 1/2) to AG(2,3) = STS(9) (c_Mod = 1/2). It proves the
+    global Picard floor 2/(k+2), all 14 exact values of Wojcik's s_k and c_Poonen^+ (k =
+    2..8), solver-free Farkas duals for FC(6,8) >= 26, a 173-set Z_9 refutation of U_{7,9}
+    (86/173), and the k = 5 vs 6 coatom cutoff, plus a pure-trace upset layer-cake bound
+    (cubes, singletons, and all non-trivial |U(G_0)| <= 4 bases), k = 3 seesaw bounds (9|F| < 16 M_0, 9|F|
+    < 128|G_0|), and all-universe minimality |F| >= 19. Companion paper:
+    https://mathdiscoveries.org/results/frankl-union-closed
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05B07", "90C35", "68V20"]
+
+sources:
+  - title: "Frankl Union-Closed Picard-FC Theory: Upper-Layer Dichotomy, 3-Set Star Separation, Steiner Transition, Minimax Floors, and Cross-Fiber Seesaw Barriers"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/frankl-union-closed"
+    type: paper
+    location: "https://mathdiscoveries.org/results/frankl-union-closed"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Pure-kernel Lean 4 formalization over Mathlib v4.35.0 (364 verified public declarations across 4 library modules; 9 .lean files / 13,733 lines in the package, zero sorry, zero native_decide, standard axioms only). Exposes all 78 compared theorems across 10 of 10 main proved sub-claims (Foundations and Theorems 1-3). Frankl's 1979 conjecture itself remains open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud VM"
+      prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via FranklUnionClosed/Verify.lean (364 verified declarations) and FranklUnionClosed/Sanity.lean (208 public named sanity theorems: 56 non-vacuity witnesses + 76 affirmative + 76 negative definition tests; zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "FranklUnionClosed"
+  theorems:
+    - name: "frankl_three_formulations_equiv"
+      informal: "Logical equivalence of the three standard formulations of Frankl's union-closed condition on any decidable ground type."
+    - name: "weightedAvg_ge_half_implies_frankl"
+      informal: "A rational weight simplex achieving weighted average frequency at least 1/2 on A guarantees SatisfiesFranklOn A."
+    - name: "isFC_of_ucmLowerBound_half"
+      informal: "Poonen sufficiency: UCMLowerBound B (1 / 2) implies IsFC B over arbitrary finite extensions."
+    - name: "isFC_of_modLowerBound_half"
+      informal: "Picard FC soundness: ModLowerBound B (1 / 2) implies IsFC B."
+    - name: "not_isFC_of_farkas_ucm"
+      informal: "Constructive Farkas refutation: a finite integer combination of UCM(B) modules with every atom frequency strictly below 1/2 implies not IsFC B."
+    - name: "isFC_permFamily_iff"
+      informal: "Frankl-completeness is invariant under coordinate permutations on Fin k."
+    - name: "isFC_insert_empty_iff"
+      informal: "Adjoining the empty set preserves Frankl-completeness."
+    - name: "isFC_iff_of_generated"
+      informal: "Replacing a raw generator family by its union-closure with empty set preserves Frankl-completeness."
+    - name: "sum_excess_nonneg_of_picardFlow"
+      informal: "A nonnegative rational Picard flow along closure arcs with nonnegative nodal balance forces nonnegative excess sum on every A in Mod(B)."
+    - name: "modLowerBound_of_picardFlow"
+      informal: "A balanced nonnegative Picard flow for simplex weight w and threshold tau certifies ModLowerBound B tau."
+    - name: "upperLayer_picard_dichotomy"
+      informal: "For all k >= 2 and 1 <= r <= k, ModLowerBound (upperLayer k r) (1 / 2) holds iff r <= k / 2 + 1."
+    - name: "upperLayer_isFC"
+      informal: "For all k >= 2 and r <= k / 2 + 1, upperLayer k r is Frankl-complete."
+    - name: "picard_fc_of_contains_middle_layer"
+      informal: "Any union-closed family on Fin k (k >= 2) containing empty set and all (k / 2 + 1)-subsets has exact Mod value 1/2 and is FC."
+    - name: "star3_card"
+      informal: "For all d, the 3-set star S_{d+1} has cardinality C(d, 2)."
+    - name: "star3Closure_isUnionClosed"
+      informal: "star3Closure d is union-closed for every d."
+    - name: "star3Closure_generated"
+      informal: "star3Closure d is contained in every union-closed family containing empty set and star3 d."
+    - name: "cStar_lt_half"
+      informal: "For every d >= 3, cStar d < 1 / 2."
+    - name: "star3_hasExactModValue"
+      informal: "For every d >= 3 (k = d + 1 >= 4), star3Closure d has exact Mod minimax value cStar d."
+    - name: "star3_exact_values_k4_to_k9"
+      informal: "Exact Mod minimax values 10/21, 36/73, 108/217, 290/581, 726/1453, 1736/3473 for the 3-set stars at k = 4..9."
+    - name: "fcMod_3_quadratic_separation"
+      informal: "For all k >= 3, there exist C(k - 1, 2) triples on Fin k whose union-closure with empty set fails ModLowerBound B (1 / 2)."
+    - name: "fcMod_3_4_exact"
+      informal: "Exact Picard 3-set threshold FC_Mod(3, 4) = 4."
+    - name: "b7Triples_card"
+      informal: "The K_4^(3)-free Turan triple family b7Triples on Fin 5 has 7 triples."
+    - name: "b7Closure_isUnionClosed"
+      informal: "b7Closure is union-closed."
+    - name: "b7Closure_generated"
+      informal: "b7Closure is generated by b7Triples and the empty set."
+    - name: "b7_hasExactModValue"
+      informal: "b7Closure has exact Mod minimax value 41 / 83."
+    - name: "eight_triples_fin5_modLowerBound_half"
+      informal: "Every union-closed family on Fin 5 containing 8 distinct 3-sets satisfies ModLowerBound B (1 / 2)."
+    - name: "fcMod_3_5_exact"
+      informal: "Exact Picard 3-set threshold FC_Mod(3, 5) = 8."
+    - name: "fano_basic_counts"
+      informal: "Fano plane STS(7) has 7 blocks, union-closure size 37 with zero 4-sets, and hyperoval-complement cut size 121."
+    - name: "fanoClosure_isUnionClosed"
+      informal: "fanoClosure is union-closed."
+    - name: "fanoClosure_generated"
+      informal: "fanoClosure is generated by fanoBlocks and the empty set."
+    - name: "fano_hasExactModValue"
+      informal: "fanoClosure has exact Mod minimax value 60 / 121."
+    - name: "fano_hasExactUCMValue"
+      informal: "fanoClosure has exact Poonen UCM minimax value 1 / 2."
+    - name: "fano_isFC"
+      informal: "The 7-block Fano plane fanoBlocks is Frankl-complete."
+    - name: "ag23_is_steiner_triple_system"
+      informal: "ag23Blocks consists of 12 affine lines of F_3^2 on Fin 9 with every distinct pair covered by a unique block."
+    - name: "ag23Closure_isUnionClosed"
+      informal: "ag23Closure is union-closed."
+    - name: "ag23Closure_generated"
+      informal: "ag23Closure is generated by ag23Blocks and the empty set."
+    - name: "ag23_closure_size_197"
+      informal: "The union-closure (with empty set) of AG(2, 3) has exact size 197."
+    - name: "ag23_hasExactModValue"
+      informal: "ag23Blocks has exact Mod minimax value 1 / 2."
+    - name: "ag23_hasExactUCMValue"
+      informal: "ag23Blocks has exact Poonen UCM minimax value 1 / 2."
+    - name: "ag23_isFC"
+      informal: "The 12-line affine plane AG(2, 3) is Frankl-complete."
+    - name: "steiner_sts7_vs_sts9_phase_transition"
+      informal: "Steiner triple system phase transition contrasting Fano STS(7) (c_Mod = 60/121 < 1/2, c_Poonen = 1/2, FC) with AG(2, 3) = STS(9) (12 lines, c_Mod = 1/2, FC)."
+    - name: "spanning_base_monotone"
+      informal: "Among all spanning union-closed bases containing empty set, baseMin k minimizes Mod, UCM, and UCMPlus lower bounds."
+    - name: "baseMin_hasExactModValue"
+      informal: "For all k >= 2, baseMin k has exact Mod minimax value 2 / (k + 2)."
+    - name: "baseMin_unique_mod_minimizer"
+      informal: "For all k >= 3, baseMin k is the unique spanning union-closed base containing the empty set that attains Mod value 2 / (k + 2)."
+    - name: "k2_spanning_base_mod_tie"
+      informal: "At k = 2, every spanning union-closed base containing empty set has exact Mod value 1 / 2."
+    - name: "baseMin_ucmUpperBound_subcube"
+      informal: "All-k subcube upper bound c_Poonen(baseMin k) <= (m * 2^(m-1) + k) / (k * (2^m + 1)) for 1 <= m < k."
+    - name: "baseMin_ucmPlusUpperBound_subcube"
+      informal: "All-k subcube upper bound c_Poonen^+(baseMin k) <= (m * 2^(m-1) + k) / (k * 2^m) for 1 <= m < k."
+    - name: "baseMin_ucmPlusUpperBound_full"
+      informal: "All-k full-cube upper bound c_Poonen^+(baseMin k) <= 2^(k-1) / (2^k - 1) for k >= 2."
+    - name: "minima_spectrum_k2_to_k8"
+      informal: "All 14 exact values of HasExactUCMValue (baseMin k) and HasExactUCMPlusValue (baseMin k) across k = 2..8."
+    - name: "k8Closure25_isUnionClosed"
+      informal: "k8Closure25 H is union-closed for any family H of 2-element edges on Fin 8."
+    - name: "k8Closure25_generated"
+      informal: "For any 3-edge graph H on Fin 8, k8Closure25 H is generated by k8SixSets H and the empty set."
+    - name: "k8_five_orbits_farkas_certs"
+      informal: "Solver-free subcube Farkas upper bounds (2369/4741, 2959/5922, 987/1975, 893/1787, 2707/5420) and non-FC proofs for all 5 missing-3-edge orbits at k = 8."
+    - name: "k8_eight_coatom_only_suffices"
+      informal: "All 5 canonical missing-3-edge 25-element 6-set families on Fin 8 fail IsFC (proof-method note: MinimaxAndCodim2.lean constructs each refutation using only the 8 coatom subcubes)."
+    - name: "k8_three_edge_graph_classification"
+      informal: "Every 3-edge graph on Fin 8 is S_8-isomorphic to one of 3K2, P3+K2, K1,3, P4, or K3."
+    - name: "k8_all_25_sixSets_not_isFC"
+      informal: "Every 25-element family of 6-subsets of Fin 8 fails IsFC (solver-free proof of FC(6, 8) >= 26)."
+    - name: "k9_u79_moduleA173_refutation"
+      informal: "Nine cyclic shifts of the 173-set moduleA173 (total 1557, uniform degree 774) certify UCMUpperBound (upperLayer 9 7) (86 / 173) and refute IsFC for U_{7,9} and C([9], 7)."
+    - name: "k9_moduleA293_comparison"
+      informal: "Size comparison: moduleA293 has 293 sets (120 more than moduleA173) and 431 / 879 < 86 / 173 < 1 / 2."
+    - name: "k5_coatoms_isFC"
+      informal: "upperLayer 5 4 (the empty set, all 4-subsets of Fin 5, and Fin 5 itself) has exact UCM value 1 / 2 and is FC."
+    - name: "k6_coatoms_not_isFC"
+      informal: "Six shifts of the 38-set moduleA38 (total 228, uniform degree 111) prove UCMUpperBound (upperLayer 6 5) (37 / 76) and refute IsFC (upperLayer 6 5)."
+    - name: "pureTrace_isUnionClosed"
+      informal: "For any union-closed family F on Fin k + W, the pure-trace subfamily pureTrace F is union-closed."
+    - name: "fiber_subset_union_pureTrace"
+      informal: "Cross-fiber shift monotonicity: for Y in traceFamily F and Z in pureTrace F, fiber F Y is a subset of fiber F (Y union Z)."
+    - name: "fiberCard_mono_on_pureTrace"
+      informal: "Fiber cardinality is monotone with respect to subset inclusion on pureTrace F."
+    - name: "superlevel_isUpset_and_isUnionClosed"
+      informal: "Every superlevel set of fiber cardinalities on pureTrace F is a union-closed upset of pureTrace F."
+    - name: "pureTrace_upset_layer_cake"
+      informal: "Any nonnegative upset-Frankl weight v on pureTrace F forces outside weighted frequency at least (1 / 2) * M0 F."
+    - name: "upset_frankl_boolean_cube"
+      informal: "Every upset U of a Boolean cube W0.powerset satisfies U.card <= 2 * elementFreq U y for every y in W0."
+    - name: "upset_frankl_of_singleton_mem"
+      informal: "If a union-closed base G0 contains a singleton {a}, every upset U of G0 satisfies U.card <= 2 * elementFreq U a."
+    - name: "upset_frankl_card_universe_le_four"
+      informal: "Every non-trivial union-closed base G0 with empty set and universe size <= 4 admits a single atom a in familyUniverse G0 that is upset-Frankl on every upset of G0."
+    - name: "upset_frankl_all_w3_bases"
+      informal: "Every union-closed base G0 on Fin 3 with empty set and |G0| >= 2 admits an atom a : Fin 3 satisfying U.card <= 2 * elementFreq U a on every upset U of G0."
+    - name: "upset_frankl_all_w4_bases"
+      informal: "Every union-closed base G0 on Fin 4 with empty set and |G0| >= 2 admits an atom a : Fin 4 satisfying U.card <= 2 * elementFreq U a on every upset U of G0."
+    - name: "two_regime_seesaw_bound"
+      informal: "For UCM floor c0 and empty-free UCMPlus floor cPlus under weight w, c0 * M0 F + cPlus * MPlus F <= sum_i w_i * d_F(inl i)."
+    - name: "two_regime_seesaw_M0_lower"
+      informal: "If every inside atom has frequency strictly below |F| / 2, then (cPlus - 1 / 2) * |F| < (cPlus - c0) * M0 F."
+    - name: "ucm3_complete_spectrum"
+      informal: "Every A in UCM(baseMin 3) satisfies 4*|A| <= 3*sum|S|, empty notin A -> 12*|A| <= 7*sum|S|, twoS3 A >= -1, and twoS3 A < 0 -> twoS3 A = -1 and (|A| = 3 or |A| = 5)."
+    - name: "k3_seesaw_constant_fraction"
+      informal: "For any union-closed extension F of baseMin 3 over any W with all inside frequencies < |F| / 2, 9 * |F| < 16 * M0 F and 9 * |F| < 128 * |pureTrace F|."
+    - name: "pairwise_excess_k3_forces_empty_and_singleton"
+      informal: "If [3] belongs to A and twoE3 A j1 + twoE3 A j2 < 0 for distinct j1, j2, j3 in Fin 3, then empty set and {j3} both belong to A."
+    - name: "all_universe_minimality_19"
+      informal: "Over any finite universe Fin 3 + W, any union-closed extension F of baseMin 3 with all inside frequencies < |F| / 2 has base fiber baseMin 3, nonempty pure-trace max Zmax with fiber Finset.univ, at least 3 negative-excess fibers, and |F| >= 19."
+    - name: "witnessF19_certified"
+      informal: "Certified sharp 19-set extension witnessF19 of baseMin 3 with inside degrees 9 and outside degrees 14."
+    - name: "witnessF21_certified"
+      informal: "Certified 21-set extension witnessF21 of baseMin 3 with cardinality 21 and all three inside degrees equal to 10."
+    - name: "witnessF29_certified"
+      informal: "Certified 29-set boundary extension witnessF29 with inside degrees 14, global top fiber size 1, and pure-trace max fiber size 8."

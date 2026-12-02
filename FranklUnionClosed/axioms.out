@@ -1,0 +1,1265 @@
+@FranklUnionClosed.IsUnionClosed : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Prop
+'FranklUnionClosed.IsUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.elementFreq : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → α → ℕ
+'FranklUnionClosed.elementFreq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.familyUniverse : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Finset α
+'FranklUnionClosed.familyUniverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.SatisfiesFrankl : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Prop
+'FranklUnionClosed.SatisfiesFrankl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.SatisfiesFranklOn : {k : ℕ} → Finset (Finset (Fin k)) → Prop
+'FranklUnionClosed.SatisfiesFranklOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.mem_familyUniverse_iff : ∀ {α : Type u_1} [inst : DecidableEq α] {F : Finset (Finset α)} {x : α},
+  x ∈ FranklUnionClosed.familyUniverse F ↔ ∃ A ∈ F, x ∈ A
+'FranklUnionClosed.mem_familyUniverse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.card_filter_add_card_filter_not : ∀ {α : Type u_1} [DecidableEq α] (s : Finset α) (p : α → Prop)
+  [inst : DecidablePred p], (Finset.filter p s).card + {x ∈ s | ¬p x}.card = s.card
+'FranklUnionClosed.card_filter_add_card_filter_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isUnionClosed_insert_empty : ∀ {α : Type u_1} [inst : DecidableEq α] {F : Finset (Finset α)},
+  FranklUnionClosed.IsUnionClosed F → FranklUnionClosed.IsUnionClosed (insert ∅ F)
+'FranklUnionClosed.isUnionClosed_insert_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.elementFreq_insert_empty : ∀ {α : Type u_1} [inst : DecidableEq α] (F : Finset (Finset α)) (x : α),
+  FranklUnionClosed.elementFreq (insert ∅ F) x = FranklUnionClosed.elementFreq F x
+'FranklUnionClosed.elementFreq_insert_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.familyUniverse_insert_empty : ∀ {α : Type u_1} [inst : DecidableEq α] (F : Finset (Finset α)),
+  FranklUnionClosed.familyUniverse (insert ∅ F) = FranklUnionClosed.familyUniverse F
+'FranklUnionClosed.familyUniverse_insert_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.frankl_empty_normalization_iff : ∀ {α : Type u_1} [inst : DecidableEq α] {F : Finset (Finset α)},
+  ∅ ∉ F →
+    ∀ (x : α),
+      F.card < 2 * FranklUnionClosed.elementFreq F x ↔
+        (insert ∅ F).card ≤ 2 * FranklUnionClosed.elementFreq (insert ∅ F) x
+'FranklUnionClosed.frankl_empty_normalization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.frankl_three_formulations_equiv : ∀ (α : Type u_1) [inst : DecidableEq α],
+  ((∀ (F : Finset (Finset α)),
+        FranklUnionClosed.IsUnionClosed F → (∃ A ∈ F, A.Nonempty) → FranklUnionClosed.SatisfiesFrankl F) ↔
+      ∀ (F : Finset (Finset α)),
+        FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → 2 ≤ F.card → FranklUnionClosed.SatisfiesFrankl F) ∧
+    ((∀ (F : Finset (Finset α)),
+        FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → 2 ≤ F.card → FranklUnionClosed.SatisfiesFrankl F) ↔
+      ∀ (F : Finset (Finset α)),
+        FranklUnionClosed.IsUnionClosed F →
+          F.Nonempty → ∅ ∉ F → ∃ x ∈ FranklUnionClosed.familyUniverse F, F.card < 2 * FranklUnionClosed.elementFreq F x)
+'FranklUnionClosed.frankl_three_formulations_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.elementFreq_le_card : ∀ {α : Type u_1} [inst : DecidableEq α] (F : Finset (Finset α)) (x : α),
+  FranklUnionClosed.elementFreq F x ≤ F.card
+'FranklUnionClosed.elementFreq_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.sum_elementFreq_eq_sum_card : ∀ {k : ℕ} (A : Finset (Finset (Fin k))),
+  ∑ i, FranklUnionClosed.elementFreq A i = ∑ S ∈ A, S.card
+'FranklUnionClosed.sum_elementFreq_eq_sum_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.biUnion_subset_mem_of_isUnionClosed : ∀ {α : Type u_1} [inst : DecidableEq α]
+  {F : Finset (Finset α)}, FranklUnionClosed.IsUnionClosed F → ∀ T ⊆ F, T.Nonempty → T.biUnion id ∈ F
+'FranklUnionClosed.biUnion_subset_mem_of_isUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.biUnion_mem_of_isUnionClosed : ∀ {α : Type u_1} [inst : DecidableEq α] {F : Finset (Finset α)},
+  FranklUnionClosed.IsUnionClosed F → F.Nonempty → F.biUnion id ∈ F
+'FranklUnionClosed.biUnion_mem_of_isUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.univ_mem_of_isUnionClosed_spanning : ∀ {k : ℕ} {B : Finset (Finset (Fin k))},
+  FranklUnionClosed.IsUnionClosed B → B.Nonempty → FranklUnionClosed.familyUniverse B = Finset.univ → Finset.univ ∈ B
+'FranklUnionClosed.univ_mem_of_isUnionClosed_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.baseMin : (k : ℕ) → Finset (Finset (Fin k))
+'FranklUnionClosed.baseMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsMod : {k : ℕ} → Finset (Finset (Fin k)) → Finset (Finset (Fin k)) → Prop
+'FranklUnionClosed.IsMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsUCM : {k : ℕ} → Finset (Finset (Fin k)) → Finset (Finset (Fin k)) → Prop
+'FranklUnionClosed.IsUCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsUCMPlus : {k : ℕ} → Finset (Finset (Fin k)) → Finset (Finset (Fin k)) → Prop
+'FranklUnionClosed.IsUCMPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsEqMod : {k : ℕ} → Finset (Finset (Fin k)) → Finset (Finset (Fin k)) → Prop
+'FranklUnionClosed.IsEqMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsEqMod.toUCM : ∀ {k : ℕ} {B A : Finset (Finset (Fin k))},
+  FranklUnionClosed.IsEqMod B A → FranklUnionClosed.IsUCM B A
+'FranklUnionClosed.IsEqMod.toUCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsUCM.toMod : ∀ {k : ℕ} {B A : Finset (Finset (Fin k))},
+  FranklUnionClosed.IsUCM B A → FranklUnionClosed.IsMod B A
+'FranklUnionClosed.IsUCM.toMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsUCMPlus.toUCM : ∀ {k : ℕ} {B A : Finset (Finset (Fin k))},
+  FranklUnionClosed.IsUCMPlus B A → FranklUnionClosed.IsUCM B A
+'FranklUnionClosed.IsUCMPlus.toUCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsMod.anti : ∀ {k : ℕ} {B₁ B₂ A : Finset (Finset (Fin k))},
+  B₁ ⊆ B₂ → FranklUnionClosed.IsMod B₂ A → FranklUnionClosed.IsMod B₁ A
+'FranklUnionClosed.IsMod.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsUCM.anti : ∀ {k : ℕ} {B₁ B₂ A : Finset (Finset (Fin k))},
+  B₁ ⊆ B₂ → FranklUnionClosed.IsUCM B₂ A → FranklUnionClosed.IsUCM B₁ A
+'FranklUnionClosed.IsUCM.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsUCMPlus.anti : ∀ {k : ℕ} {B₁ B₂ A : Finset (Finset (Fin k))},
+  B₁ ⊆ B₂ → FranklUnionClosed.IsUCMPlus B₂ A → FranklUnionClosed.IsUCMPlus B₁ A
+'FranklUnionClosed.IsUCMPlus.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.univ_mem_of_isMod_univ : ∀ {k : ℕ} {B A : Finset (Finset (Fin k))},
+  Finset.univ ∈ B → FranklUnionClosed.IsMod B A → Finset.univ ∈ A
+'FranklUnionClosed.univ_mem_of_isMod_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.baseMin_subset_of_spanning : ∀ {k : ℕ} {B : Finset (Finset (Fin k))},
+  FranklUnionClosed.IsUnionClosed B →
+    ∅ ∈ B → FranklUnionClosed.familyUniverse B = Finset.univ → FranklUnionClosed.baseMin k ⊆ B
+'FranklUnionClosed.baseMin_subset_of_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isMod_baseMin_iff : ∀ {k : ℕ} (A : Finset (Finset (Fin k))),
+  FranklUnionClosed.IsMod (FranklUnionClosed.baseMin k) A ↔ Finset.univ ∈ A
+'FranklUnionClosed.isMod_baseMin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isUCM_baseMin_iff : ∀ {k : ℕ} (A : Finset (Finset (Fin k))),
+  FranklUnionClosed.IsUCM (FranklUnionClosed.baseMin k) A ↔ Finset.univ ∈ A ∧ FranklUnionClosed.IsUnionClosed A
+'FranklUnionClosed.isUCM_baseMin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isUCMPlus_baseMin_iff : ∀ {k : ℕ} (A : Finset (Finset (Fin k))),
+  FranklUnionClosed.IsUCMPlus (FranklUnionClosed.baseMin k) A ↔
+    Finset.univ ∈ A ∧ FranklUnionClosed.IsUnionClosed A ∧ ∅ ∉ A
+'FranklUnionClosed.isUCMPlus_baseMin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isUCM_univ : ∀ {k : ℕ} (B : Finset (Finset (Fin k))), FranklUnionClosed.IsUCM B Finset.univ
+'FranklUnionClosed.isUCM_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isMod_univ : ∀ {k : ℕ} (B : Finset (Finset (Fin k))), FranklUnionClosed.IsMod B Finset.univ
+'FranklUnionClosed.isMod_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsWeightSimplex : {k : ℕ} → (Fin k → ℚ) → Prop
+'FranklUnionClosed.IsWeightSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.uniformWeight : (k : ℕ) → Fin k → ℚ
+'FranklUnionClosed.uniformWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isWeightSimplex_uniformWeight : ∀ {k : ℕ},
+  0 < k → FranklUnionClosed.IsWeightSimplex (FranklUnionClosed.uniformWeight k)
+'FranklUnionClosed.isWeightSimplex_uniformWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.setWeight : {k : ℕ} → (Fin k → ℚ) → Finset (Fin k) → ℚ
+'FranklUnionClosed.setWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.weightedFreqSum : {k : ℕ} → (Fin k → ℚ) → Finset (Finset (Fin k)) → ℚ
+'FranklUnionClosed.weightedFreqSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.weightedFreqSum_eq_sum_setWeight : ∀ {k : ℕ} (w : Fin k → ℚ) (A : Finset (Finset (Fin k))),
+  FranklUnionClosed.weightedFreqSum w A = ∑ S ∈ A, FranklUnionClosed.setWeight w S
+'FranklUnionClosed.weightedFreqSum_eq_sum_setWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.weightedFreqSum_uniformWeight : ∀ {k : ℕ} (A : Finset (Finset (Fin k))),
+  FranklUnionClosed.weightedFreqSum (FranklUnionClosed.uniformWeight k) A = (∑ S ∈ A, ↑S.card) / ↑k
+'FranklUnionClosed.weightedFreqSum_uniformWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.setWeight_uniformWeight : ∀ {k : ℕ} (S : Finset (Fin k)),
+  FranklUnionClosed.setWeight (FranklUnionClosed.uniformWeight k) S = ↑S.card / ↑k
+'FranklUnionClosed.setWeight_uniformWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.exists_freq_ge_of_weightedFreqSum_ge : ∀ {k : ℕ} {w : Fin k → ℚ},
+  FranklUnionClosed.IsWeightSimplex w →
+    ∀ {A : Finset (Finset (Fin k))} {c : ℚ},
+      c * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A → ∃ i, c * ↑A.card ≤ ↑(FranklUnionClosed.elementFreq A i)
+'FranklUnionClosed.exists_freq_ge_of_weightedFreqSum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.weightedAvg_ge_half_implies_frankl : ∀ {k : ℕ} {w : Fin k → ℚ},
+  FranklUnionClosed.IsWeightSimplex w →
+    ∀ {A : Finset (Finset (Fin k))},
+      1 / 2 * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A → FranklUnionClosed.SatisfiesFranklOn A
+'FranklUnionClosed.weightedAvg_ge_half_implies_frankl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.elementFreq_univ : ∀ {k : ℕ} (i : Fin k), FranklUnionClosed.elementFreq Finset.univ i = 2 ^ (k - 1)
+'FranklUnionClosed.elementFreq_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.two_mul_elementFreq_univ : ∀ {k : ℕ} (i : Fin k),
+  2 * FranklUnionClosed.elementFreq Finset.univ i = Finset.univ.card
+'FranklUnionClosed.two_mul_elementFreq_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.weightedFreqSum_powerset_univ : ∀ {k : ℕ} {w : Fin k → ℚ},
+  FranklUnionClosed.IsWeightSimplex w → FranklUnionClosed.weightedFreqSum w Finset.univ = 1 / 2 * ↑Finset.univ.card
+'FranklUnionClosed.weightedFreqSum_powerset_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.ModLowerBound : {k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop
+'FranklUnionClosed.ModLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.ModUpperBound : {k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop
+'FranklUnionClosed.ModUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.HasExactModValue : {k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop
+'FranklUnionClosed.HasExactModValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.UCMLowerBound : {k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop
+'FranklUnionClosed.UCMLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.UCMUpperBound : {k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop
+'FranklUnionClosed.UCMUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.HasExactUCMValue : {k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop
+'FranklUnionClosed.HasExactUCMValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.UCMPlusLowerBound : {k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop
+'FranklUnionClosed.UCMPlusLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.UCMPlusUpperBound : {k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop
+'FranklUnionClosed.UCMPlusUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.HasExactUCMPlusValue : {k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop
+'FranklUnionClosed.HasExactUCMPlusValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.ModLowerBound.toUCM : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c : ℚ},
+  FranklUnionClosed.ModLowerBound B c → FranklUnionClosed.UCMLowerBound B c
+'FranklUnionClosed.ModLowerBound.toUCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.UCMLowerBound.toUCMPlus : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c : ℚ},
+  FranklUnionClosed.UCMLowerBound B c → FranklUnionClosed.UCMPlusLowerBound B c
+'FranklUnionClosed.UCMLowerBound.toUCMPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.UCMUpperBound.toMod : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c : ℚ},
+  FranklUnionClosed.UCMUpperBound B c → FranklUnionClosed.ModUpperBound B c
+'FranklUnionClosed.UCMUpperBound.toMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.UCMPlusUpperBound.toUCM : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c : ℚ},
+  FranklUnionClosed.UCMPlusUpperBound B c → FranklUnionClosed.UCMUpperBound B c
+'FranklUnionClosed.UCMPlusUpperBound.toUCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.ModLowerBound.mono : ∀ {k : ℕ} {B₁ B₂ : Finset (Finset (Fin k))} {c : ℚ},
+  B₁ ⊆ B₂ → FranklUnionClosed.ModLowerBound B₁ c → FranklUnionClosed.ModLowerBound B₂ c
+'FranklUnionClosed.ModLowerBound.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.UCMLowerBound.mono : ∀ {k : ℕ} {B₁ B₂ : Finset (Finset (Fin k))} {c : ℚ},
+  B₁ ⊆ B₂ → FranklUnionClosed.UCMLowerBound B₁ c → FranklUnionClosed.UCMLowerBound B₂ c
+'FranklUnionClosed.UCMLowerBound.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.UCMPlusLowerBound.mono : ∀ {k : ℕ} {B₁ B₂ : Finset (Finset (Fin k))} {c : ℚ},
+  B₁ ⊆ B₂ → FranklUnionClosed.UCMPlusLowerBound B₁ c → FranklUnionClosed.UCMPlusLowerBound B₂ c
+'FranklUnionClosed.UCMPlusLowerBound.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.ucmUpperBound_half : ∀ {k : ℕ} (B : Finset (Finset (Fin k))),
+  FranklUnionClosed.UCMUpperBound B (1 / 2)
+'FranklUnionClosed.ucmUpperBound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.modUpperBound_half : ∀ {k : ℕ} (B : Finset (Finset (Fin k))),
+  FranklUnionClosed.ModUpperBound B (1 / 2)
+'FranklUnionClosed.modUpperBound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.modLowerBound_le_upperBound : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c₁ c₂ : ℚ},
+  FranklUnionClosed.ModLowerBound B c₁ → FranklUnionClosed.ModUpperBound B c₂ → c₁ ≤ c₂
+'FranklUnionClosed.modLowerBound_le_upperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.ucmLowerBound_le_upperBound : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c₁ c₂ : ℚ},
+  FranklUnionClosed.UCMLowerBound B c₁ → FranklUnionClosed.UCMUpperBound B c₂ → c₁ ≤ c₂
+'FranklUnionClosed.ucmLowerBound_le_upperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.ucmPlusLowerBound_le_upperBound : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c₁ c₂ : ℚ},
+  FranklUnionClosed.UCMPlusLowerBound B c₁ → FranklUnionClosed.UCMPlusUpperBound B c₂ → c₁ ≤ c₂
+'FranklUnionClosed.ucmPlusLowerBound_le_upperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.HasExactModValue.unique : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c₁ c₂ : ℚ},
+  FranklUnionClosed.HasExactModValue B c₁ → FranklUnionClosed.HasExactModValue B c₂ → c₁ = c₂
+'FranklUnionClosed.HasExactModValue.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.HasExactUCMValue.unique : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c₁ c₂ : ℚ},
+  FranklUnionClosed.HasExactUCMValue B c₁ → FranklUnionClosed.HasExactUCMValue B c₂ → c₁ = c₂
+'FranklUnionClosed.HasExactUCMValue.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.HasExactUCMPlusValue.unique : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c₁ c₂ : ℚ},
+  FranklUnionClosed.HasExactUCMPlusValue B c₁ → FranklUnionClosed.HasExactUCMPlusValue B c₂ → c₁ = c₂
+'FranklUnionClosed.HasExactUCMPlusValue.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.not_modLowerBound_of_upperBound_lt : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} {c₁ c₂ : ℚ},
+  FranklUnionClosed.ModUpperBound B c₁ → c₁ < c₂ → ¬FranklUnionClosed.ModLowerBound B c₂
+'FranklUnionClosed.not_modLowerBound_of_upperBound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.exists_ratio_le_of_farkas : ∀ {k : ℕ} {ι : Type u_1} (s : Finset ι)
+  (P : Finset (Finset (Fin k)) → Prop) (M : ι → Finset (Finset (Fin k))) (lam : ι → ℕ),
+  (∀ r ∈ s, lam r ≠ 0 → P (M r)) →
+    (∃ r ∈ s, 0 < lam r) →
+      ∀ {c : ℚ},
+        (∀ (i : Fin k),
+            ∑ r ∈ s, ↑(lam r) * ↑(FranklUnionClosed.elementFreq (M r) i) ≤ c * ∑ r ∈ s, ↑(lam r) * ↑(M r).card) →
+          ∀ {w : Fin k → ℚ},
+            FranklUnionClosed.IsWeightSimplex w → ∃ A, P A ∧ FranklUnionClosed.weightedFreqSum w A ≤ c * ↑A.card
+'FranklUnionClosed.exists_ratio_le_of_farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.modUpperBound_of_farkas : ∀ {k : ℕ} {ι : Type u_1} (s : Finset ι) {B : Finset (Finset (Fin k))}
+  (M : ι → Finset (Finset (Fin k))) (lam : ι → ℕ),
+  (∀ r ∈ s, lam r ≠ 0 → FranklUnionClosed.IsMod B (M r)) →
+    (∃ r ∈ s, 0 < lam r) →
+      ∀ {c : ℚ},
+        (∀ (i : Fin k),
+            ∑ r ∈ s, ↑(lam r) * ↑(FranklUnionClosed.elementFreq (M r) i) ≤ c * ∑ r ∈ s, ↑(lam r) * ↑(M r).card) →
+          FranklUnionClosed.ModUpperBound B c
+'FranklUnionClosed.modUpperBound_of_farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.ucmUpperBound_of_farkas : ∀ {k : ℕ} {ι : Type u_1} (s : Finset ι) {B : Finset (Finset (Fin k))}
+  (M : ι → Finset (Finset (Fin k))) (lam : ι → ℕ),
+  (∀ r ∈ s, lam r ≠ 0 → FranklUnionClosed.IsUCM B (M r)) →
+    (∃ r ∈ s, 0 < lam r) →
+      ∀ {c : ℚ},
+        (∀ (i : Fin k),
+            ∑ r ∈ s, ↑(lam r) * ↑(FranklUnionClosed.elementFreq (M r) i) ≤ c * ∑ r ∈ s, ↑(lam r) * ↑(M r).card) →
+          FranklUnionClosed.UCMUpperBound B c
+'FranklUnionClosed.ucmUpperBound_of_farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.ucmPlusUpperBound_of_farkas : ∀ {k : ℕ} {ι : Type u_1} (s : Finset ι) {B : Finset (Finset (Fin k))}
+  (M : ι → Finset (Finset (Fin k))) (lam : ι → ℕ),
+  (∀ r ∈ s, lam r ≠ 0 → FranklUnionClosed.IsUCMPlus B (M r)) →
+    (∃ r ∈ s, 0 < lam r) →
+      ∀ {c : ℚ},
+        (∀ (i : Fin k),
+            ∑ r ∈ s, ↑(lam r) * ↑(FranklUnionClosed.elementFreq (M r) i) ≤ c * ∑ r ∈ s, ↑(lam r) * ↑(M r).card) →
+          FranklUnionClosed.UCMPlusUpperBound B c
+'FranklUnionClosed.ucmPlusUpperBound_of_farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.embedLeft : {k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Fin k) → Finset (Fin k ⊕ W)
+'FranklUnionClosed.embedLeft' depends on axioms: [propext, Quot.sound]
+@FranklUnionClosed.leftPart : {k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Fin k ⊕ W) → Finset (Fin k)
+'FranklUnionClosed.leftPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.rightPart : {k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Fin k ⊕ W) → Finset W
+'FranklUnionClosed.rightPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.mem_embedLeft_inl : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (S : Finset (Fin k)) (i : Fin k),
+  Sum.inl i ∈ FranklUnionClosed.embedLeft S ↔ i ∈ S
+'FranklUnionClosed.mem_embedLeft_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.not_mem_embedLeft_inr : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (S : Finset (Fin k)) (w : W),
+  Sum.inr w ∉ FranklUnionClosed.embedLeft S
+'FranklUnionClosed.not_mem_embedLeft_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.embedLeft_empty : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W], FranklUnionClosed.embedLeft ∅ = ∅
+'FranklUnionClosed.embedLeft_empty' depends on axioms: [propext, Quot.sound]
+@FranklUnionClosed.embedLeft_union : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (S T : Finset (Fin k)),
+  FranklUnionClosed.embedLeft (S ∪ T) = FranklUnionClosed.embedLeft S ∪ FranklUnionClosed.embedLeft T
+'FranklUnionClosed.embedLeft_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.mem_leftPart : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (X : Finset (Fin k ⊕ W)) (i : Fin k),
+  i ∈ FranklUnionClosed.leftPart X ↔ Sum.inl i ∈ X
+'FranklUnionClosed.mem_leftPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.mem_rightPart : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (X : Finset (Fin k ⊕ W)) (w : W),
+  w ∈ FranklUnionClosed.rightPart X ↔ Sum.inr w ∈ X
+'FranklUnionClosed.mem_rightPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.leftPart_disjSum : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (S : Finset (Fin k))
+  (Y : Finset W), FranklUnionClosed.leftPart (S.disjSum Y) = S
+'FranklUnionClosed.leftPart_disjSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.rightPart_disjSum : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (S : Finset (Fin k))
+  (Y : Finset W), FranklUnionClosed.rightPart (S.disjSum Y) = Y
+'FranklUnionClosed.rightPart_disjSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.disjSum_leftPart_rightPart : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  (X : Finset (Fin k ⊕ W)), (FranklUnionClosed.leftPart X).disjSum (FranklUnionClosed.rightPart X) = X
+'FranklUnionClosed.disjSum_leftPart_rightPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.disjSum_union_disjSum : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (S₁ S₂ : Finset (Fin k))
+  (Y₁ Y₂ : Finset W), S₁.disjSum Y₁ ∪ S₂.disjSum Y₂ = (S₁ ∪ S₂).disjSum (Y₁ ∪ Y₂)
+'FranklUnionClosed.disjSum_union_disjSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.disjSum_empty_eq_embedLeft : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (S : Finset (Fin k)),
+  S.disjSum ∅ = FranklUnionClosed.embedLeft S
+'FranklUnionClosed.disjSum_empty_eq_embedLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.leftPart_union : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (X₁ X₂ : Finset (Fin k ⊕ W)),
+  FranklUnionClosed.leftPart (X₁ ∪ X₂) = FranklUnionClosed.leftPart X₁ ∪ FranklUnionClosed.leftPart X₂
+'FranklUnionClosed.leftPart_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.rightPart_union : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] (X₁ X₂ : Finset (Fin k ⊕ W)),
+  FranklUnionClosed.rightPart (X₁ ∪ X₂) = FranklUnionClosed.rightPart X₁ ∪ FranklUnionClosed.rightPart X₂
+'FranklUnionClosed.rightPart_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.traceFamily : {k : ℕ} →
+  {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → Finset (Finset W)
+'FranklUnionClosed.traceFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.fiber : {k : ℕ} →
+  {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → Finset W → Finset (Finset (Fin k))
+'FranklUnionClosed.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.mem_fiber_iff : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {F : Finset (Finset (Fin k ⊕ W))}
+  {Y : Finset W} {S : Finset (Fin k)}, S ∈ FranklUnionClosed.fiber F Y ↔ S.disjSum Y ∈ F
+'FranklUnionClosed.mem_fiber_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.fiber_card_eq_filter_card : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  (F : Finset (Finset (Fin k ⊕ W))) (Y : Finset W),
+  (FranklUnionClosed.fiber F Y).card = {X ∈ F | FranklUnionClosed.rightPart X = Y}.card
+'FranklUnionClosed.fiber_card_eq_filter_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.card_eq_sum_fiber_card : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  (F : Finset (Finset (Fin k ⊕ W))), F.card = ∑ Y ∈ FranklUnionClosed.traceFamily F, (FranklUnionClosed.fiber F Y).card
+'FranklUnionClosed.card_eq_sum_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.elementFreq_inl_eq_sum_fiber : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  (F : Finset (Finset (Fin k ⊕ W))) (i : Fin k),
+  FranklUnionClosed.elementFreq F (Sum.inl i) =
+    ∑ Y ∈ FranklUnionClosed.traceFamily F, FranklUnionClosed.elementFreq (FranklUnionClosed.fiber F Y) i
+'FranklUnionClosed.elementFreq_inl_eq_sum_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.elementFreq_inr_eq_sum_fiber : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  (F : Finset (Finset (Fin k ⊕ W))) (w : W),
+  FranklUnionClosed.elementFreq F (Sum.inr w) =
+    ∑ Y ∈ FranklUnionClosed.traceFamily F with w ∈ Y, (FranklUnionClosed.fiber F Y).card
+'FranklUnionClosed.elementFreq_inr_eq_sum_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsFCExtension : {k : ℕ} →
+  {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k)) → Finset (Finset (Fin k ⊕ W)) → Prop
+'FranklUnionClosed.IsFCExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsFC : {k : ℕ} → Finset (Finset (Fin k)) → Prop
+'FranklUnionClosed.IsFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.fiber_isUCM_of_isFCExtension : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  {B : Finset (Finset (Fin k))} {F : Finset (Finset (Fin k ⊕ W))},
+  FranklUnionClosed.IsFCExtension B F →
+    ∀ {Y : Finset W}, Y ∈ FranklUnionClosed.traceFamily F → FranklUnionClosed.IsUCM B (FranklUnionClosed.fiber F Y)
+'FranklUnionClosed.fiber_isUCM_of_isFCExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isFC_of_ucmLowerBound_half : ∀ {k : ℕ} {B : Finset (Finset (Fin k))},
+  FranklUnionClosed.UCMLowerBound B (1 / 2) → FranklUnionClosed.IsFC B
+'FranklUnionClosed.isFC_of_ucmLowerBound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isFC_of_modLowerBound_half : ∀ {k : ℕ} {B : Finset (Finset (Fin k))},
+  FranklUnionClosed.ModLowerBound B (1 / 2) → FranklUnionClosed.IsFC B
+'FranklUnionClosed.isFC_of_modLowerBound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isFC_mono : ∀ {k : ℕ} {B₁ B₂ : Finset (Finset (Fin k))},
+  B₁ ⊆ B₂ → FranklUnionClosed.IsFC B₁ → FranklUnionClosed.IsFC B₂
+'FranklUnionClosed.isFC_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isFC_insert_empty_iff : ∀ {k : ℕ} (B : Finset (Finset (Fin k))),
+  FranklUnionClosed.IsFC (insert ∅ B) ↔ FranklUnionClosed.IsFC B
+'FranklUnionClosed.isFC_insert_empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.not_isFC_of_farkas_ucm_list : ∀ {k : ℕ} {B : Finset (Finset (Fin k))},
+  FranklUnionClosed.IsUnionClosed B →
+    ∀ {N : ℕ},
+      0 < N →
+        ∀ (M : Fin N → Finset (Finset (Fin k))),
+          (∀ (t : Fin N), FranklUnionClosed.IsUCM B (M t)) →
+            (∀ (i : Fin k), 2 * ∑ t, FranklUnionClosed.elementFreq (M t) i < ∑ t, (M t).card) →
+              ¬FranklUnionClosed.IsFC B
+'FranklUnionClosed.not_isFC_of_farkas_ucm_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.not_isFC_of_farkas_ucm : ∀ {k : ℕ} {ι : Type u_1} (s : Finset ι) {B : Finset (Finset (Fin k))},
+  FranklUnionClosed.IsUnionClosed B →
+    ∀ (M : ι → Finset (Finset (Fin k))) (lam : ι → ℕ),
+      (∀ r ∈ s, lam r ≠ 0 → FranklUnionClosed.IsUCM B (M r)) →
+        (∀ (i : Fin k), 2 * ∑ r ∈ s, lam r * FranklUnionClosed.elementFreq (M r) i < ∑ r ∈ s, lam r * (M r).card) →
+          ¬FranklUnionClosed.IsFC B
+'FranklUnionClosed.not_isFC_of_farkas_ucm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.permSet : {k : ℕ} → Equiv.Perm (Fin k) → Finset (Fin k) → Finset (Fin k)
+'FranklUnionClosed.permSet' depends on axioms: [propext, Quot.sound]
+@FranklUnionClosed.permFamily : {k : ℕ} → Equiv.Perm (Fin k) → Finset (Finset (Fin k)) → Finset (Finset (Fin k))
+'FranklUnionClosed.permFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.permSet_inj : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)), Function.Injective (FranklUnionClosed.permSet σ)
+'FranklUnionClosed.permSet_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.permSet_union : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (S T : Finset (Fin k)),
+  FranklUnionClosed.permSet σ (S ∪ T) = FranklUnionClosed.permSet σ S ∪ FranklUnionClosed.permSet σ T
+'FranklUnionClosed.permSet_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.permSet_card : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (S : Finset (Fin k)),
+  (FranklUnionClosed.permSet σ S).card = S.card
+'FranklUnionClosed.permSet_card' depends on axioms: [propext, Quot.sound]
+@FranklUnionClosed.permFamily_card : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (F : Finset (Finset (Fin k))),
+  (FranklUnionClosed.permFamily σ F).card = F.card
+'FranklUnionClosed.permFamily_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.mem_permFamily_iff : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (F : Finset (Finset (Fin k)))
+  (S : Finset (Fin k)), S ∈ FranklUnionClosed.permFamily σ F ↔ FranklUnionClosed.permSet (Equiv.symm σ) S ∈ F
+'FranklUnionClosed.mem_permFamily_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.elementFreq_permFamily : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (F : Finset (Finset (Fin k)))
+  (i : Fin k),
+  FranklUnionClosed.elementFreq (FranklUnionClosed.permFamily σ F) (σ i) = FranklUnionClosed.elementFreq F i
+'FranklUnionClosed.elementFreq_permFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isFC_permFamily_iff : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (B : Finset (Finset (Fin k))),
+  FranklUnionClosed.IsFC (FranklUnionClosed.permFamily σ B) ↔ FranklUnionClosed.IsFC B
+'FranklUnionClosed.isFC_permFamily_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.sum_excess_nonneg_of_picardFlow : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} (e : Finset (Fin k) → ℚ)
+  (f : Finset (Fin k) → Finset (Fin k) → ℚ),
+  (∀ (S T : Finset (Fin k)), 0 ≤ f S T) →
+    (∀ (S T : Finset (Fin k)),
+        f S T ≠ 0 → ∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsMod B A → S ∈ A → T ∈ A) →
+      (∀ (S : Finset (Fin k)), 0 ≤ e S + ∑ T, f S T - ∑ T, f T S) →
+        ∀ {A : Finset (Finset (Fin k))}, FranklUnionClosed.IsMod B A → 0 ≤ ∑ S ∈ A, e S
+'FranklUnionClosed.sum_excess_nonneg_of_picardFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.modLowerBound_of_picardFlow : ∀ {k : ℕ} {B : Finset (Finset (Fin k))} (w : Fin k → ℚ),
+  FranklUnionClosed.IsWeightSimplex w →
+    ∀ (τ : ℚ) (f : Finset (Fin k) → Finset (Fin k) → ℚ),
+      (∀ (S T : Finset (Fin k)), 0 ≤ f S T) →
+        (∀ (S T : Finset (Fin k)),
+            f S T ≠ 0 → ∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsMod B A → S ∈ A → T ∈ A) →
+          (∀ (S : Finset (Fin k)), 0 ≤ FranklUnionClosed.setWeight w S - τ + ∑ T, f S T - ∑ T, f T S) →
+            FranklUnionClosed.ModLowerBound B τ
+'FranklUnionClosed.modLowerBound_of_picardFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.finsetOfMask : (k : ℕ) → ℕ → Finset (Fin k)
+'FranklUnionClosed.finsetOfMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.maskOfFinset : {k : ℕ} → Finset (Fin k) → ℕ
+'FranklUnionClosed.maskOfFinset' depends on axioms: [propext, Quot.sound]
+@FranklUnionClosed.mem_finsetOfMask : ∀ {k m : ℕ} {i : Fin k},
+  i ∈ FranklUnionClosed.finsetOfMask k m ↔ m.testBit ↑i = true
+'FranklUnionClosed.mem_finsetOfMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.maskOfFinset_lt : ∀ {k : ℕ} (S : Finset (Fin k)), FranklUnionClosed.maskOfFinset S < 2 ^ k
+'FranklUnionClosed.maskOfFinset_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.testBit_maskOfFinset : ∀ {k : ℕ} (S : Finset (Fin k)) (j : ℕ),
+  (FranklUnionClosed.maskOfFinset S).testBit j = if h : j < k then decide (⟨j, h⟩ ∈ S) else false
+'FranklUnionClosed.testBit_maskOfFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.finsetOfMask_maskOfFinset : ∀ {k : ℕ} (S : Finset (Fin k)),
+  FranklUnionClosed.finsetOfMask k (FranklUnionClosed.maskOfFinset S) = S
+'FranklUnionClosed.finsetOfMask_maskOfFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.maskOfFinset_finsetOfMask : ∀ {k m : ℕ},
+  m < 2 ^ k → FranklUnionClosed.maskOfFinset (FranklUnionClosed.finsetOfMask k m) = m
+'FranklUnionClosed.maskOfFinset_finsetOfMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.maskOfFinset_inj : ∀ {k : ℕ}, Function.Injective FranklUnionClosed.maskOfFinset
+'FranklUnionClosed.maskOfFinset_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.maskOfFinset_union : ∀ {k : ℕ} (S T : Finset (Fin k)),
+  FranklUnionClosed.maskOfFinset (S ∪ T) = FranklUnionClosed.maskOfFinset S ||| FranklUnionClosed.maskOfFinset T
+'FranklUnionClosed.maskOfFinset_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.or_lt_two_pow : ∀ {k a b : ℕ}, a < 2 ^ k → b < 2 ^ k → a ||| b < 2 ^ k
+'FranklUnionClosed.or_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.BTree : ℕ → Type
+'FranklUnionClosed.BTree' does not depend on any axioms
+@FranklUnionClosed.BTree.get : {n : ℕ} → FranklUnionClosed.BTree n → ℕ → ℤ
+'FranklUnionClosed.BTree.get' does not depend on any axioms
+@FranklUnionClosed.BTree.addAt : {n : ℕ} → FranklUnionClosed.BTree n → ℕ → ℤ → FranklUnionClosed.BTree n
+'FranklUnionClosed.BTree.addAt' depends on axioms: [propext]
+@FranklUnionClosed.BTree.mergeAdd : {n : ℕ} →
+  FranklUnionClosed.BTree n → FranklUnionClosed.BTree n → FranklUnionClosed.BTree n
+'FranklUnionClosed.BTree.mergeAdd' depends on axioms: [propext]
+FranklUnionClosed.BTree.ofFn : (n : ℕ) → (ℕ → ℤ) → FranklUnionClosed.BTree n
+'FranklUnionClosed.BTree.ofFn' does not depend on any axioms
+@FranklUnionClosed.BTree.allNonneg : {n : ℕ} → FranklUnionClosed.BTree n → Bool
+'FranklUnionClosed.BTree.allNonneg' does not depend on any axioms
+@FranklUnionClosed.BTree.get_ofFn : ∀ {n : ℕ} (f : ℕ → ℤ), ∀ m < 2 ^ n, (FranklUnionClosed.BTree.ofFn n f).get m = f m
+'FranklUnionClosed.BTree.get_ofFn' depends on axioms: [propext, Quot.sound]
+@FranklUnionClosed.BTree.get_addAt : ∀ {n : ℕ} (t : FranklUnionClosed.BTree n) (m x : ℕ),
+  m < 2 ^ n → x < 2 ^ n → ∀ (δ : ℤ), (t.addAt m δ).get x = t.get x + if x = m then δ else 0
+'FranklUnionClosed.BTree.get_addAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.BTree.get_mergeAdd : ∀ {n : ℕ} (t₁ t₂ : FranklUnionClosed.BTree n) (m : ℕ),
+  (t₁.mergeAdd t₂).get m = t₁.get m + t₂.get m
+'FranklUnionClosed.BTree.get_mergeAdd' depends on axioms: [propext]
+@FranklUnionClosed.BTree.allNonneg_eq_true_iff : ∀ {n : ℕ} (t : FranklUnionClosed.BTree n),
+  t.allNonneg = true ↔ ∀ m < 2 ^ n, 0 ≤ t.get m
+'FranklUnionClosed.BTree.allNonneg_eq_true_iff' depends on axioms: [propext, Quot.sound]
+@FranklUnionClosed.applySparseArcs : {k : ℕ} →
+  List ℕ → List (ℕ × ℕ × ℕ) → FranklUnionClosed.BTree k → FranklUnionClosed.BTree k
+'FranklUnionClosed.applySparseArcs' depends on axioms: [propext]
+FranklUnionClosed.verifySparsePicardFlow : ℕ → (ℕ → ℤ) → List ℕ → List (ℕ × ℕ × ℕ) → Bool
+'FranklUnionClosed.verifySparsePicardFlow' depends on axioms: [propext]
+@FranklUnionClosed.sum_applySparseArcs_le : ∀ {k : ℕ} (gens : List ℕ),
+  (∀ g ∈ gens, g < 2 ^ k) →
+    ∀ {A : Finset (Finset (Fin k))},
+      (∀ g ∈ gens, ∀ S ∈ A, S ∪ FranklUnionClosed.finsetOfMask k g ∈ A) →
+        ∀ (arcs : List (ℕ × ℕ × ℕ)),
+          (∀ arc ∈ arcs, arc.1 < 2 ^ k) →
+            ∀ (t : FranklUnionClosed.BTree k),
+              ∑ S ∈ A, (FranklUnionClosed.applySparseArcs gens arcs t).get (FranklUnionClosed.maskOfFinset S) ≤
+                ∑ S ∈ A, t.get (FranklUnionClosed.maskOfFinset S)
+'FranklUnionClosed.sum_applySparseArcs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.sum_eInt_nonneg_of_verifySparsePicardFlow : ∀ {k : ℕ} (eInt : ℕ → ℤ) (gens : List ℕ)
+  (arcs : List (ℕ × ℕ × ℕ)),
+  FranklUnionClosed.verifySparsePicardFlow k eInt gens arcs = true →
+    ∀ {A : Finset (Finset (Fin k))},
+      (∀ g ∈ gens, ∀ S ∈ A, S ∪ FranklUnionClosed.finsetOfMask k g ∈ A) →
+        0 ≤ ∑ S ∈ A, eInt (FranklUnionClosed.maskOfFinset S)
+'FranklUnionClosed.sum_eInt_nonneg_of_verifySparsePicardFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ArcTree : Type
+'FranklUnionClosed.ArcTree' does not depend on any axioms
+FranklUnionClosed.ArcTree.allLt : ℕ → FranklUnionClosed.ArcTree → Bool
+'FranklUnionClosed.ArcTree.allLt' depends on axioms: [propext]
+FranklUnionClosed.ArcTree.eval : (k : ℕ) → List ℕ → FranklUnionClosed.ArcTree → FranklUnionClosed.BTree k
+'FranklUnionClosed.ArcTree.eval' depends on axioms: [propext]
+FranklUnionClosed.verifyArcTreePicardFlow : ℕ → (ℕ → ℤ) → List ℕ → FranklUnionClosed.ArcTree → Bool
+'FranklUnionClosed.verifyArcTreePicardFlow' depends on axioms: [propext]
+@FranklUnionClosed.sum_eInt_nonneg_of_verifyArcTreePicardFlow : ∀ {k : ℕ} (eInt : ℕ → ℤ) (gens : List ℕ)
+  (tree : FranklUnionClosed.ArcTree),
+  FranklUnionClosed.verifyArcTreePicardFlow k eInt gens tree = true →
+    ∀ {A : Finset (Finset (Fin k))},
+      (∀ g ∈ gens, ∀ S ∈ A, S ∪ FranklUnionClosed.finsetOfMask k g ∈ A) →
+        0 ≤ ∑ S ∈ A, eInt (FranklUnionClosed.maskOfFinset S)
+'FranklUnionClosed.sum_eInt_nonneg_of_verifyArcTreePicardFlow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FranklUnionClosed.BTree.sum : {n : ℕ} → FranklUnionClosed.BTree n → ℤ
+'FranklUnionClosed.BTree.sum' does not depend on any axioms
+FranklUnionClosed.BTree.sum_ofFn_range : ∀ (n : ℕ) (f : ℕ → ℤ),
+  (FranklUnionClosed.BTree.ofFn n f).sum = ∑ m ∈ Finset.range (2 ^ n), f m
+'FranklUnionClosed.BTree.sum_ofFn_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.BTree.sum_ofFn_finset : ∀ (n : ℕ) (f : ℕ → ℤ),
+  (FranklUnionClosed.BTree.ofFn n f).sum = ∑ S, f (FranklUnionClosed.maskOfFinset S)
+'FranklUnionClosed.BTree.sum_ofFn_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isFC_iff_of_generated : ∀ {k : ℕ} {B_raw B : Finset (Finset (Fin k))},
+  B_raw ⊆ B →
+    (∀ (F : Finset (Finset (Fin k))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → B_raw ⊆ F → B ⊆ F) →
+      (FranklUnionClosed.IsFC B_raw ↔ FranklUnionClosed.IsFC B)
+'FranklUnionClosed.isFC_iff_of_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.natPopcount : ℕ → ℕ → ℕ
+'FranklUnionClosed.natPopcount' does not depend on any axioms
+FranklUnionClosed.natPopcount_eq_card_finsetOfMask : ∀ (k m : ℕ),
+  FranklUnionClosed.natPopcount k m = (FranklUnionClosed.finsetOfMask k m).card
+'FranklUnionClosed.natPopcount_eq_card_finsetOfMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.natPopcount_maskOfFinset : ∀ {k : ℕ} (S : Finset (Fin k)),
+  FranklUnionClosed.natPopcount k (FranklUnionClosed.maskOfFinset S) = S.card
+'FranklUnionClosed.natPopcount_maskOfFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.upperLayer : (k : ℕ) → ℕ → Finset (Finset (Fin k))
+'FranklUnionClosed.upperLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.empty_mem_upperLayer : ∀ (k r : ℕ), ∅ ∈ FranklUnionClosed.upperLayer k r
+'FranklUnionClosed.empty_mem_upperLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.mem_upperLayer_iff : ∀ {k r : ℕ} {S : Finset (Fin k)},
+  S ∈ FranklUnionClosed.upperLayer k r ↔ S = ∅ ∨ r ≤ S.card
+'FranklUnionClosed.mem_upperLayer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.upperLayer_isUnionClosed : ∀ (k r : ℕ),
+  FranklUnionClosed.IsUnionClosed (FranklUnionClosed.upperLayer k r)
+'FranklUnionClosed.upperLayer_isUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.upperLayerFlow : (k : ℕ) → Finset (Fin k) → Finset (Fin k) → ℚ
+'FranklUnionClosed.upperLayerFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upperLayer_uniform_modLowerBound_half : ∀ {k r : ℕ},
+  2 ≤ k →
+    r ≤ k / 2 + 1 →
+      ∀ {A : Finset (Finset (Fin k))},
+        FranklUnionClosed.IsMod (FranklUnionClosed.upperLayer k r) A →
+          1 / 2 * ↑A.card ≤ FranklUnionClosed.weightedFreqSum (FranklUnionClosed.uniformWeight k) A
+'FranklUnionClosed.upperLayer_uniform_modLowerBound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upperLayer_modLowerBound_half : ∀ {k r : ℕ},
+  2 ≤ k → r ≤ k / 2 + 1 → FranklUnionClosed.ModLowerBound (FranklUnionClosed.upperLayer k r) (1 / 2)
+'FranklUnionClosed.upperLayer_modLowerBound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upperLayer_isFC : ∀ {k r : ℕ},
+  2 ≤ k → r ≤ k / 2 + 1 → FranklUnionClosed.IsFC (FranklUnionClosed.upperLayer k r)
+'FranklUnionClosed.upperLayer_isFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.upperLayerCut : (k : ℕ) → ℕ → Finset (Finset (Fin k))
+'FranklUnionClosed.upperLayerCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upperLayerCut_isMod : ∀ {k r : ℕ},
+  r ≤ k → FranklUnionClosed.IsMod (FranklUnionClosed.upperLayer k r) (FranklUnionClosed.upperLayerCut k r)
+'FranklUnionClosed.upperLayerCut_isMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upperLayerCut_freq_symm : ∀ {k r : ℕ} (i j : Fin k),
+  FranklUnionClosed.elementFreq (FranklUnionClosed.upperLayerCut k r) i =
+    FranklUnionClosed.elementFreq (FranklUnionClosed.upperLayerCut k r) j
+'FranklUnionClosed.upperLayerCut_freq_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upperLayer_not_modLowerBound_half : ∀ {k r : ℕ},
+  2 ≤ k → k / 2 + 2 ≤ r → r ≤ k → ¬FranklUnionClosed.ModLowerBound (FranklUnionClosed.upperLayer k r) (1 / 2)
+'FranklUnionClosed.upperLayer_not_modLowerBound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upperLayer_picard_dichotomy : ∀ {k r : ℕ},
+  2 ≤ k → 1 ≤ r → r ≤ k → (FranklUnionClosed.ModLowerBound (FranklUnionClosed.upperLayer k r) (1 / 2) ↔ r ≤ k / 2 + 1)
+'FranklUnionClosed.upperLayer_picard_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.picard_fc_of_contains_middle_layer : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {B : Finset (Finset (Fin k))},
+      FranklUnionClosed.IsUnionClosed B →
+        ∅ ∈ B →
+          (∀ (S : Finset (Fin k)), S.card = k / 2 + 1 → S ∈ B) →
+            FranklUnionClosed.HasExactModValue B (1 / 2) ∧ FranklUnionClosed.IsFC B
+'FranklUnionClosed.picard_fc_of_contains_middle_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3 : (d : ℕ) → Finset (Finset (Fin (d + 1)))
+'FranklUnionClosed.star3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3Closure : (d : ℕ) → Finset (Finset (Fin (d + 1)))
+'FranklUnionClosed.star3Closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3_card : ∀ (d : ℕ), (FranklUnionClosed.star3 d).card = d.choose 2
+'FranklUnionClosed.star3_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3_subset_star3Closure : ∀ (d : ℕ), FranklUnionClosed.star3 d ⊆ FranklUnionClosed.star3Closure d
+'FranklUnionClosed.star3_subset_star3Closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3Closure_isUnionClosed : ∀ (d : ℕ),
+  FranklUnionClosed.IsUnionClosed (FranklUnionClosed.star3Closure d)
+'FranklUnionClosed.star3Closure_isUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3Closure_generated : ∀ (d : ℕ) (F : Finset (Finset (Fin (d + 1)))),
+  FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → FranklUnionClosed.star3 d ⊆ F → FranklUnionClosed.star3Closure d ⊆ F
+'FranklUnionClosed.star3Closure_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3Num : ℕ → ℚ
+'FranklUnionClosed.star3Num' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3Denom : ℕ → ℚ
+'FranklUnionClosed.star3Denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.cStar : ℕ → ℚ
+'FranklUnionClosed.cStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.two_pow_gt_sq_sub : ∀ {d : ℕ}, 3 ≤ d → d ^ 2 < 2 ^ d + d
+'FranklUnionClosed.two_pow_gt_sq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3Denom_pos : ∀ {d : ℕ}, 3 ≤ d → 0 < FranklUnionClosed.star3Denom d
+'FranklUnionClosed.star3Denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.cStar_lt_half : ∀ {d : ℕ}, 3 ≤ d → FranklUnionClosed.cStar d < 1 / 2
+'FranklUnionClosed.cStar_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3ALow : (d : ℕ) → Finset (Finset (Fin (d + 1)))
+'FranklUnionClosed.star3ALow' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3AHigh : (d : ℕ) → Finset (Finset (Fin (d + 1)))
+'FranklUnionClosed.star3AHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3ALow_isMod : ∀ {d : ℕ},
+  FranklUnionClosed.IsMod (FranklUnionClosed.star3Closure d) (FranklUnionClosed.star3ALow d)
+'FranklUnionClosed.star3ALow_isMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3AHigh_isMod : ∀ {d : ℕ},
+  FranklUnionClosed.IsMod (FranklUnionClosed.star3Closure d) (FranklUnionClosed.star3AHigh d)
+'FranklUnionClosed.star3AHigh_isMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3ALow_card : ∀ {d : ℕ}, 3 ≤ d → (FranklUnionClosed.star3ALow d).card = 2 ^ (d + 1) - 2 * d - 1
+'FranklUnionClosed.star3ALow_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3AHigh_card : ∀ {d : ℕ}, 3 ≤ d → (FranklUnionClosed.star3AHigh d).card = 2 ^ (d + 1) - d - 1
+'FranklUnionClosed.star3AHigh_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3ALow_freq_apex : ∀ {d : ℕ},
+  3 ≤ d → FranklUnionClosed.elementFreq (FranklUnionClosed.star3ALow d) 0 = 2 ^ d - d
+'FranklUnionClosed.star3ALow_freq_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3AHigh_freq_apex : ∀ {d : ℕ},
+  3 ≤ d → FranklUnionClosed.elementFreq (FranklUnionClosed.star3AHigh d) 0 = 2 ^ d - d
+'FranklUnionClosed.star3AHigh_freq_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3ALow_freq_leaf : ∀ {d : ℕ},
+  3 ≤ d → ∀ {j : Fin (d + 1)}, j ≠ 0 → FranklUnionClosed.elementFreq (FranklUnionClosed.star3ALow d) j = 2 ^ d - d - 1
+'FranklUnionClosed.star3ALow_freq_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3AHigh_freq_leaf : ∀ {d : ℕ},
+  3 ≤ d → ∀ {j : Fin (d + 1)}, j ≠ 0 → FranklUnionClosed.elementFreq (FranklUnionClosed.star3AHigh d) j = 2 ^ d - 2
+'FranklUnionClosed.star3AHigh_freq_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3_modUpperBound : ∀ {d : ℕ},
+  3 ≤ d → FranklUnionClosed.ModUpperBound (FranklUnionClosed.star3Closure d) (FranklUnionClosed.cStar d)
+'FranklUnionClosed.star3_modUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3LeafWeight : ℕ → ℚ
+'FranklUnionClosed.star3LeafWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3ApexWeight : ℕ → ℚ
+'FranklUnionClosed.star3ApexWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3Weight : (d : ℕ) → Fin (d + 1) → ℚ
+'FranklUnionClosed.star3Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.isWeightSimplex_star3Weight : ∀ {d : ℕ},
+  3 ≤ d → FranklUnionClosed.IsWeightSimplex (FranklUnionClosed.star3Weight d)
+'FranklUnionClosed.isWeightSimplex_star3Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3ChainResidual : ℕ → ℕ → ℚ
+'FranklUnionClosed.star3ChainResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3Flow : (d : ℕ) → Finset (Fin (d + 1)) → Finset (Fin (d + 1)) → ℚ
+'FranklUnionClosed.star3Flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3_modLowerBound : ∀ {d : ℕ},
+  3 ≤ d → FranklUnionClosed.ModLowerBound (FranklUnionClosed.star3Closure d) (FranklUnionClosed.cStar d)
+'FranklUnionClosed.star3_modLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.star3_hasExactModValue : ∀ {d : ℕ},
+  3 ≤ d → FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure d) (FranklUnionClosed.cStar d)
+'FranklUnionClosed.star3_hasExactModValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.star3_exact_values_k4_to_k9 : FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 3)
+    (10 / 21) ∧
+  FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 4) (36 / 73) ∧
+    FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 5) (108 / 217) ∧
+      FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 6) (290 / 581) ∧
+        FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 7) (726 / 1453) ∧
+          FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 8) (1736 / 3473)
+'FranklUnionClosed.star3_exact_values_k4_to_k9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.fcMod_3_quadratic_separation : ∀ {k : ℕ},
+  3 ≤ k →
+    ∃ T B,
+      (∀ S ∈ T, S.card = 3) ∧
+        T.card = (k - 1).choose 2 ∧
+          T ⊆ B ∧
+            ∅ ∈ B ∧
+              FranklUnionClosed.IsUnionClosed B ∧
+                (∀ (F : Finset (Finset (Fin k))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → T ⊆ F → B ⊆ F) ∧
+                  ¬FranklUnionClosed.ModLowerBound B (1 / 2)
+'FranklUnionClosed.fcMod_3_quadratic_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fcMod_3_4_exact : (∃ T B,
+    (∀ S ∈ T, S.card = 3) ∧
+      T.card = 3 ∧
+        T ⊆ B ∧
+          ∅ ∈ B ∧
+            FranklUnionClosed.IsUnionClosed B ∧
+              (∀ (F : Finset (Finset (Fin 4))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → T ⊆ F → B ⊆ F) ∧
+                ¬FranklUnionClosed.ModLowerBound B (1 / 2)) ∧
+  ∀ (T B : Finset (Finset (Fin 4))),
+    (∀ S ∈ T, S.card = 3) →
+      T.card = 4 → T ⊆ B → ∅ ∈ B → FranklUnionClosed.IsUnionClosed B → FranklUnionClosed.ModLowerBound B (1 / 2)
+'FranklUnionClosed.fcMod_3_4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7Missing : Finset (Finset (Fin 5))
+'FranklUnionClosed.b7Missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7Triples : Finset (Finset (Fin 5))
+'FranklUnionClosed.b7Triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7Closure : Finset (Finset (Fin 5))
+'FranklUnionClosed.b7Closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7DualC29 : Finset (Finset (Fin 5))
+'FranklUnionClosed.b7DualC29' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7DualC25 : Finset (Finset (Fin 5))
+'FranklUnionClosed.b7DualC25' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7Triples_card : FranklUnionClosed.b7Triples.card = 7
+'FranklUnionClosed.b7Triples_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7Closure_isUnionClosed : FranklUnionClosed.IsUnionClosed FranklUnionClosed.b7Closure
+'FranklUnionClosed.b7Closure_isUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7Triples_subset_b7Closure : FranklUnionClosed.b7Triples ⊆ FranklUnionClosed.b7Closure
+'FranklUnionClosed.b7Triples_subset_b7Closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7Closure_generated : ∀ (F : Finset (Finset (Fin 5))),
+  FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → FranklUnionClosed.b7Triples ⊆ F → FranklUnionClosed.b7Closure ⊆ F
+'FranklUnionClosed.b7Closure_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7Dual_isMod : FranklUnionClosed.IsMod FranklUnionClosed.b7Closure FranklUnionClosed.b7DualC25 ∧
+  FranklUnionClosed.IsMod FranklUnionClosed.b7Closure FranklUnionClosed.b7DualC29
+'FranklUnionClosed.b7Dual_isMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7_modUpperBound : FranklUnionClosed.ModUpperBound FranklUnionClosed.b7Closure (41 / 83)
+'FranklUnionClosed.b7_modUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7GensMasks : List ℕ
+'FranklUnionClosed.b7GensMasks' does not depend on any axioms
+FranklUnionClosed.b7FlowArcs : List (ℕ × ℕ × ℕ)
+'FranklUnionClosed.b7FlowArcs' does not depend on any axioms
+FranklUnionClosed.b7ExcessInt : ℕ → ℤ
+'FranklUnionClosed.b7ExcessInt' depends on axioms: [propext]
+FranklUnionClosed.b7_flow_verified : FranklUnionClosed.verifySparsePicardFlow 5 FranklUnionClosed.b7ExcessInt
+    FranklUnionClosed.b7GensMasks FranklUnionClosed.b7FlowArcs =
+  true
+'FranklUnionClosed.b7_flow_verified' depends on axioms: [propext]
+FranklUnionClosed.b7_modLowerBound : FranklUnionClosed.ModLowerBound FranklUnionClosed.b7Closure (41 / 83)
+'FranklUnionClosed.b7_modLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.b7_hasExactModValue : FranklUnionClosed.HasExactModValue FranklUnionClosed.b7Closure (41 / 83)
+'FranklUnionClosed.b7_hasExactModValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.eight_triples_fin5_modLowerBound_half : ∀ {T B : Finset (Finset (Fin 5))},
+  (∀ S ∈ T, S.card = 3) →
+    T.card = 8 → T ⊆ B → FranklUnionClosed.IsUnionClosed B → FranklUnionClosed.ModLowerBound B (1 / 2)
+'FranklUnionClosed.eight_triples_fin5_modLowerBound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fcMod_3_5_exact : (FranklUnionClosed.b7Triples.card = 7 ∧
+    (∀ S ∈ FranklUnionClosed.b7Triples, S.card = 3) ∧
+      FranklUnionClosed.HasExactModValue FranklUnionClosed.b7Closure (41 / 83) ∧
+        ¬FranklUnionClosed.ModLowerBound FranklUnionClosed.b7Closure (1 / 2)) ∧
+  ∀ (T B : Finset (Finset (Fin 5))),
+    (∀ S ∈ T, S.card = 3) →
+      T.card = 8 → T ⊆ B → FranklUnionClosed.IsUnionClosed B → FranklUnionClosed.ModLowerBound B (1 / 2)
+'FranklUnionClosed.fcMod_3_5_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoGensMasks : List ℕ
+'FranklUnionClosed.fanoGensMasks' does not depend on any axioms
+FranklUnionClosed.fanoBlocks : Finset (Finset (Fin 7))
+'FranklUnionClosed.fanoBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoHyperovals : Finset (Finset (Fin 7))
+'FranklUnionClosed.fanoHyperovals' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoClosure : Finset (Finset (Fin 7))
+'FranklUnionClosed.fanoClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoCut121 : Finset (Finset (Fin 7))
+'FranklUnionClosed.fanoCut121' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoHyperovals_card : FranklUnionClosed.fanoHyperovals.card = 7
+'FranklUnionClosed.fanoHyperovals_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fano_basic_counts : FranklUnionClosed.fanoBlocks.card = 7 ∧
+  FranklUnionClosed.fanoClosure.card = 37 ∧
+    {S ∈ FranklUnionClosed.fanoClosure | S.card = 4}.card = 0 ∧ FranklUnionClosed.fanoCut121.card = 121
+'FranklUnionClosed.fano_basic_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoClosure_isUnionClosed : FranklUnionClosed.IsUnionClosed FranklUnionClosed.fanoClosure
+'FranklUnionClosed.fanoClosure_isUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoBlocks_subset_fanoClosure : FranklUnionClosed.fanoBlocks ⊆ FranklUnionClosed.fanoClosure
+'FranklUnionClosed.fanoBlocks_subset_fanoClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoClosure_generated : ∀ (F : Finset (Finset (Fin 7))),
+  FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → FranklUnionClosed.fanoBlocks ⊆ F → FranklUnionClosed.fanoClosure ⊆ F
+'FranklUnionClosed.fanoClosure_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoCut121_isMod : FranklUnionClosed.IsMod FranklUnionClosed.fanoClosure FranklUnionClosed.fanoCut121
+'FranklUnionClosed.fanoCut121_isMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fano_modUpperBound_60_121 : FranklUnionClosed.ModUpperBound FranklUnionClosed.fanoClosure (60 / 121)
+'FranklUnionClosed.fano_modUpperBound_60_121' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoModFlowTree : FranklUnionClosed.ArcTree
+'FranklUnionClosed.fanoModFlowTree' does not depend on any axioms
+FranklUnionClosed.fanoModExcessInt : ℕ → ℤ
+'FranklUnionClosed.fanoModExcessInt' does not depend on any axioms
+FranklUnionClosed.fanoMod_flow_verified : FranklUnionClosed.verifyArcTreePicardFlow 7 FranklUnionClosed.fanoModExcessInt
+    FranklUnionClosed.fanoGensMasks FranklUnionClosed.fanoModFlowTree =
+  true
+'FranklUnionClosed.fanoMod_flow_verified' depends on axioms: [propext]
+FranklUnionClosed.fano_modLowerBound_60_121 : FranklUnionClosed.ModLowerBound FranklUnionClosed.fanoClosure (60 / 121)
+'FranklUnionClosed.fano_modLowerBound_60_121' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fano_hasExactModValue : FranklUnionClosed.HasExactModValue FranklUnionClosed.fanoClosure (60 / 121)
+'FranklUnionClosed.fano_hasExactModValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.fano_hyperoval_pair_ineq : ∀ {A : Finset (Finset (Fin 7))},
+  FranklUnionClosed.IsUnionClosed A →
+    0 ≤ 21 - 2 * ↑{S ∈ A | S.card = 2}.card + 3 * ↑{S ∈ A | S ∈ FranklUnionClosed.fanoHyperovals}.card
+'FranklUnionClosed.fano_hyperoval_pair_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fanoHypMasks : List ℕ
+'FranklUnionClosed.fanoHypMasks' does not depend on any axioms
+FranklUnionClosed.fanoUcmExcessInt : ℕ → ℤ
+'FranklUnionClosed.fanoUcmExcessInt' does not depend on any axioms
+FranklUnionClosed.fanoUcmFlowTree : FranklUnionClosed.ArcTree
+'FranklUnionClosed.fanoUcmFlowTree' does not depend on any axioms
+FranklUnionClosed.fanoUcm_flow_verified : FranklUnionClosed.verifyArcTreePicardFlow 7 FranklUnionClosed.fanoUcmExcessInt
+    FranklUnionClosed.fanoGensMasks FranklUnionClosed.fanoUcmFlowTree =
+  true
+'FranklUnionClosed.fanoUcm_flow_verified' depends on axioms: [propext]
+FranklUnionClosed.fano_ucmLowerBound_half : FranklUnionClosed.UCMLowerBound FranklUnionClosed.fanoClosure (1 / 2)
+'FranklUnionClosed.fano_ucmLowerBound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fano_hasExactUCMValue : FranklUnionClosed.HasExactUCMValue FranklUnionClosed.fanoClosure (1 / 2)
+'FranklUnionClosed.fano_hasExactUCMValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.fano_isFC : FranklUnionClosed.IsFC FranklUnionClosed.fanoBlocks
+'FranklUnionClosed.fano_isFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23GensMasks : List ℕ
+'FranklUnionClosed.ag23GensMasks' does not depend on any axioms
+FranklUnionClosed.ag23Blocks : Finset (Finset (Fin 9))
+'FranklUnionClosed.ag23Blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23_is_steiner_triple_system : FranklUnionClosed.ag23Blocks.card = 12 ∧
+  (∀ L ∈ FranklUnionClosed.ag23Blocks, L.card = 3 ∧ (∑ i ∈ L, ↑i / 3) % 3 = 0 ∧ (∑ i ∈ L, ↑i % 3) % 3 = 0) ∧
+    ∀ (a b : Fin 9), a ≠ b → {L ∈ FranklUnionClosed.ag23Blocks | a ∈ L ∧ b ∈ L}.card = 1
+'FranklUnionClosed.ag23_is_steiner_triple_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23MaskInClosure : ℕ → Bool
+'FranklUnionClosed.ag23MaskInClosure' depends on axioms: [propext]
+FranklUnionClosed.ag23Closure : Finset (Finset (Fin 9))
+'FranklUnionClosed.ag23Closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.mem_ag23Closure_iff : ∀ {S : Finset (Fin 9)},
+  S ∈ FranklUnionClosed.ag23Closure ↔ ∀ x ∈ S, ∃ L ∈ FranklUnionClosed.ag23Blocks, x ∈ L ∧ L ⊆ S
+'FranklUnionClosed.mem_ag23Closure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23Closure_isUnionClosed : FranklUnionClosed.IsUnionClosed FranklUnionClosed.ag23Closure
+'FranklUnionClosed.ag23Closure_isUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23Closure_generated : ∀ (F : Finset (Finset (Fin 9))),
+  FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → FranklUnionClosed.ag23Blocks ⊆ F → FranklUnionClosed.ag23Closure ⊆ F
+'FranklUnionClosed.ag23Closure_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23_closure_size_197 : FranklUnionClosed.ag23Closure.card = 197
+'FranklUnionClosed.ag23_closure_size_197' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23Q0 : FranklUnionClosed.ArcTree
+'FranklUnionClosed.ag23Q0' does not depend on any axioms
+FranklUnionClosed.ag23Q1 : FranklUnionClosed.ArcTree
+'FranklUnionClosed.ag23Q1' does not depend on any axioms
+FranklUnionClosed.ag23Q2 : FranklUnionClosed.ArcTree
+'FranklUnionClosed.ag23Q2' does not depend on any axioms
+FranklUnionClosed.ag23Q3 : FranklUnionClosed.ArcTree
+'FranklUnionClosed.ag23Q3' does not depend on any axioms
+FranklUnionClosed.ag23FlowTree : FranklUnionClosed.ArcTree
+'FranklUnionClosed.ag23FlowTree' does not depend on any axioms
+FranklUnionClosed.ag23ExcessInt : ℕ → ℤ
+'FranklUnionClosed.ag23ExcessInt' does not depend on any axioms
+FranklUnionClosed.ag23_flow_verified : FranklUnionClosed.verifyArcTreePicardFlow 9 FranklUnionClosed.ag23ExcessInt
+    FranklUnionClosed.ag23GensMasks FranklUnionClosed.ag23FlowTree =
+  true
+'FranklUnionClosed.ag23_flow_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23_modLowerBound_half : FranklUnionClosed.ModLowerBound FranklUnionClosed.ag23Blocks (1 / 2)
+'FranklUnionClosed.ag23_modLowerBound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23_hasExactModValue : FranklUnionClosed.HasExactModValue FranklUnionClosed.ag23Blocks (1 / 2)
+'FranklUnionClosed.ag23_hasExactModValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23_hasExactUCMValue : FranklUnionClosed.HasExactUCMValue FranklUnionClosed.ag23Blocks (1 / 2)
+'FranklUnionClosed.ag23_hasExactUCMValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ag23_isFC : FranklUnionClosed.IsFC FranklUnionClosed.ag23Blocks
+'FranklUnionClosed.ag23_isFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.steiner_sts7_vs_sts9_phase_transition : FranklUnionClosed.HasExactModValue
+    FranklUnionClosed.fanoClosure (60 / 121) ∧
+  ¬FranklUnionClosed.ModLowerBound FranklUnionClosed.fanoClosure (1 / 2) ∧
+    FranklUnionClosed.HasExactUCMValue FranklUnionClosed.fanoClosure (1 / 2) ∧
+      FranklUnionClosed.IsFC FranklUnionClosed.fanoBlocks ∧
+        FranklUnionClosed.ag23Blocks.card = 12 ∧
+          FranklUnionClosed.HasExactModValue FranklUnionClosed.ag23Blocks (1 / 2) ∧
+            FranklUnionClosed.IsFC FranklUnionClosed.ag23Blocks
+'FranklUnionClosed.steiner_sts7_vs_sts9_phase_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.spanning_base_monotone : ∀ {k : ℕ} {B : Finset (Finset (Fin k))},
+  FranklUnionClosed.IsUnionClosed B →
+    ∅ ∈ B →
+      FranklUnionClosed.familyUniverse B = Finset.univ →
+        (∀ (c : ℚ),
+            FranklUnionClosed.ModLowerBound (FranklUnionClosed.baseMin k) c → FranklUnionClosed.ModLowerBound B c) ∧
+          (∀ (c : ℚ),
+              FranklUnionClosed.UCMLowerBound (FranklUnionClosed.baseMin k) c → FranklUnionClosed.UCMLowerBound B c) ∧
+            ∀ (c : ℚ),
+              FranklUnionClosed.UCMPlusLowerBound (FranklUnionClosed.baseMin k) c →
+                FranklUnionClosed.UCMPlusLowerBound B c
+'FranklUnionClosed.spanning_base_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.picardMinWitness : (k : ℕ) → Finset (Finset (Fin k))
+'FranklUnionClosed.picardMinWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.picardMinWitness_isMod : ∀ {k : ℕ},
+  FranklUnionClosed.IsMod (FranklUnionClosed.baseMin k) (FranklUnionClosed.picardMinWitness k)
+'FranklUnionClosed.picardMinWitness_isMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.picardMinWitness_card : ∀ {k : ℕ}, 2 ≤ k → (FranklUnionClosed.picardMinWitness k).card = k + 2
+'FranklUnionClosed.picardMinWitness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.picardMinWitness_freq : ∀ {k : ℕ},
+  2 ≤ k → ∀ (i : Fin k), FranklUnionClosed.elementFreq (FranklUnionClosed.picardMinWitness k) i = 2
+'FranklUnionClosed.picardMinWitness_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.baseMin_modLowerBound : ∀ {k : ℕ},
+  2 ≤ k → FranklUnionClosed.ModLowerBound (FranklUnionClosed.baseMin k) (2 / (↑k + 2))
+'FranklUnionClosed.baseMin_modLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.baseMin_modUpperBound : ∀ {k : ℕ},
+  2 ≤ k → FranklUnionClosed.ModUpperBound (FranklUnionClosed.baseMin k) (2 / (↑k + 2))
+'FranklUnionClosed.baseMin_modUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.baseMin_hasExactModValue : ∀ {k : ℕ},
+  2 ≤ k → FranklUnionClosed.HasExactModValue (FranklUnionClosed.baseMin k) (2 / (↑k + 2))
+'FranklUnionClosed.baseMin_hasExactModValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.baseMin_unique_mod_minimizer : ∀ {k : ℕ},
+  3 ≤ k →
+    ∀ {B : Finset (Finset (Fin k))},
+      FranklUnionClosed.IsUnionClosed B →
+        ∅ ∈ B →
+          FranklUnionClosed.familyUniverse B = Finset.univ →
+            B ≠ FranklUnionClosed.baseMin k →
+              FranklUnionClosed.ModLowerBound B (2 / (↑k + 2) + 1 / (↑k * (↑k + 2) * 2 ^ k)) ∧
+                ¬FranklUnionClosed.HasExactModValue B (2 / (↑k + 2))
+'FranklUnionClosed.baseMin_unique_mod_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k2_spanning_base_mod_tie : ∀ {B : Finset (Finset (Fin 2))},
+  FranklUnionClosed.IsUnionClosed B →
+    ∅ ∈ B → FranklUnionClosed.familyUniverse B = Finset.univ → FranklUnionClosed.HasExactModValue B (1 / 2)
+'FranklUnionClosed.k2_spanning_base_mod_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.cyclicInterval : (k : ℕ) → ℕ → Fin k → Finset (Fin k)
+'FranklUnionClosed.cyclicInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.subcubeMod : (k : ℕ) → ℕ → Fin k → Finset (Finset (Fin k))
+'FranklUnionClosed.subcubeMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.subcubeModPlus : (k : ℕ) → ℕ → Fin k → Finset (Finset (Fin k))
+'FranklUnionClosed.subcubeModPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.baseMin_ucmUpperBound_subcube : ∀ {k m : ℕ},
+  2 ≤ k →
+    1 ≤ m →
+      m < k →
+        FranklUnionClosed.UCMUpperBound (FranklUnionClosed.baseMin k) ((↑m * 2 ^ (m - 1) + ↑k) / (↑k * (2 ^ m + 1)))
+'FranklUnionClosed.baseMin_ucmUpperBound_subcube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.baseMin_ucmPlusUpperBound_subcube : ∀ {k m : ℕ},
+  2 ≤ k →
+    1 ≤ m →
+      m < k → FranklUnionClosed.UCMPlusUpperBound (FranklUnionClosed.baseMin k) ((↑m * 2 ^ (m - 1) + ↑k) / (↑k * 2 ^ m))
+'FranklUnionClosed.baseMin_ucmPlusUpperBound_subcube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.baseMin_ucmPlusUpperBound_full : ∀ {k : ℕ},
+  2 ≤ k → FranklUnionClosed.UCMPlusUpperBound (FranklUnionClosed.baseMin k) (2 ^ (k - 1) / (2 ^ k - 1))
+'FranklUnionClosed.baseMin_ucmPlusUpperBound_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.baseSubcubeExcess : ℕ → ℚ → Bool → ℕ → ℚ
+'FranklUnionClosed.baseSubcubeExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.minima_spectrum_k2_to_k8 : (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 2) (1 / 2) ∧
+    FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 2) (2 / 3)) ∧
+  (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 3) (4 / 9) ∧
+      FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 3) (4 / 7)) ∧
+    (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 4) (2 / 5) ∧
+        FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 4) (1 / 2)) ∧
+      (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 5) (9 / 25) ∧
+          FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 5) (17 / 40)) ∧
+        (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 6) (1 / 3) ∧
+            FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 6) (3 / 8)) ∧
+          (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 7) (19 / 63) ∧
+              FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 7) (19 / 56)) ∧
+            FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 8) (5 / 18) ∧
+              FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 8) (5 / 16)
+'FranklUnionClosed.minima_spectrum_k2_to_k8' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k8SixSets : Finset (Finset (Fin 8)) → Finset (Finset (Fin 8))
+'FranklUnionClosed.k8SixSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k8Closure25 : Finset (Finset (Fin 8)) → Finset (Finset (Fin 8))
+'FranklUnionClosed.k8Closure25' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k8SubcubeMod : Finset (Finset (Fin 8)) → Finset (Fin 8) → Finset (Finset (Fin 8))
+'FranklUnionClosed.k8SubcubeMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k8Closure25_isUnionClosed : ∀ {H : Finset (Finset (Fin 8))},
+  (∀ e ∈ H, e.card = 2) → FranklUnionClosed.IsUnionClosed (FranklUnionClosed.k8Closure25 H)
+'FranklUnionClosed.k8Closure25_isUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k8SubcubeMod_isUCM : ∀ {H : Finset (Finset (Fin 8))},
+  (∀ e ∈ H, e.card = 2) →
+    ∀ (U : Finset (Fin 8)),
+      FranklUnionClosed.IsUCM (FranklUnionClosed.k8Closure25 H) (FranklUnionClosed.k8SubcubeMod H U)
+'FranklUnionClosed.k8SubcubeMod_isUCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k8Closure25_generated : ∀ {H : Finset (Finset (Fin 8))},
+  (∀ e ∈ H, e.card = 2) →
+    H.card = 3 →
+      ∀ (F : Finset (Finset (Fin 8))),
+        FranklUnionClosed.IsUnionClosed F →
+          ∅ ∈ F → FranklUnionClosed.k8SixSets H ⊆ F → FranklUnionClosed.k8Closure25 H ⊆ F
+'FranklUnionClosed.k8Closure25_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k8SubcubeMod_card_coatom : ∀ {H : Finset (Finset (Fin 8))},
+  (∀ e ∈ H, e.card = 2) →
+    H.card = 3 →
+      ∀ (j : Fin 8), (FranklUnionClosed.k8SubcubeMod H (Finset.univ.erase j)).card = 154 + {e ∈ H | j ∈ e}.card
+'FranklUnionClosed.k8SubcubeMod_card_coatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k8SubcubeMod_freq_coatom : ∀ {H : Finset (Finset (Fin 8))},
+  (∀ e ∈ H, e.card = 2) →
+    H.card = 3 →
+      ∀ (j i : Fin 8),
+        FranklUnionClosed.elementFreq (FranklUnionClosed.k8SubcubeMod H (Finset.univ.erase j)) i =
+          if i = j then 26 + {e ∈ H | j ∈ e}.card else 86 - {e ∈ H | i ∉ e ∧ j ∉ e}.card
+'FranklUnionClosed.k8SubcubeMod_freq_coatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k8SubcubeMod_card_codim2 : ∀ {H : Finset (Finset (Fin 8))},
+  (∀ e ∈ H, e.card = 2) →
+    H.card = 3 →
+      ∀ {a b : Fin 8},
+        a ≠ b →
+          (FranklUnionClosed.k8SubcubeMod H ((Finset.univ.erase a).erase b)).card = 97 + if {a, b} ∈ H then 1 else 0
+'FranklUnionClosed.k8SubcubeMod_card_codim2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k8SubcubeMod_freq_codim2 : ∀ {H : Finset (Finset (Fin 8))},
+  (∀ e ∈ H, e.card = 2) →
+    H.card = 3 →
+      ∀ {a b : Fin 8},
+        a ≠ b →
+          ∀ (i : Fin 8),
+            FranklUnionClosed.elementFreq (FranklUnionClosed.k8SubcubeMod H ((Finset.univ.erase a).erase b)) i =
+              26 + {e ∈ H | i ∈ e}.card + if i ≠ a ∧ i ≠ b then 31 + if {a, b} ∈ H then 1 else 0 else 0
+'FranklUnionClosed.k8SubcubeMod_freq_codim2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k8Graph3K2 : Finset (Finset (Fin 8))
+'FranklUnionClosed.k8Graph3K2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k8GraphP3K2 : Finset (Finset (Fin 8))
+'FranklUnionClosed.k8GraphP3K2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k8GraphK13 : Finset (Finset (Fin 8))
+'FranklUnionClosed.k8GraphK13' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k8GraphP4 : Finset (Finset (Fin 8))
+'FranklUnionClosed.k8GraphP4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k8GraphK3 : Finset (Finset (Fin 8))
+'FranklUnionClosed.k8GraphK3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k8_five_orbits_farkas_certs : (FranklUnionClosed.UCMUpperBound
+      (FranklUnionClosed.k8Closure25 FranklUnionClosed.k8Graph3K2) (2369 / 4741) ∧
+    ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8Graph3K2)) ∧
+  (FranklUnionClosed.UCMUpperBound (FranklUnionClosed.k8Closure25 FranklUnionClosed.k8GraphP3K2) (2959 / 5922) ∧
+      ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphP3K2)) ∧
+    (FranklUnionClosed.UCMUpperBound (FranklUnionClosed.k8Closure25 FranklUnionClosed.k8GraphK13) (987 / 1975) ∧
+        ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphK13)) ∧
+      (FranklUnionClosed.UCMUpperBound (FranklUnionClosed.k8Closure25 FranklUnionClosed.k8GraphP4) (893 / 1787) ∧
+          ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphP4)) ∧
+        FranklUnionClosed.UCMUpperBound (FranklUnionClosed.k8Closure25 FranklUnionClosed.k8GraphK3) (2707 / 5420) ∧
+          ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphK3)
+'FranklUnionClosed.k8_five_orbits_farkas_certs' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k8_eight_coatom_only_suffices : ¬FranklUnionClosed.IsFC
+      (FranklUnionClosed.k8SixSets FranklUnionClosed.k8Graph3K2) ∧
+  ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphP3K2) ∧
+    ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphK13) ∧
+      ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphP4) ∧
+        ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphK3)
+'FranklUnionClosed.k8_eight_coatom_only_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k8_three_edge_graph_classification : ∀ {H : Finset (Finset (Fin 8))},
+  (∀ e ∈ H, e.card = 2) →
+    H.card = 3 →
+      ∃ σ,
+        FranklUnionClosed.permFamily σ FranklUnionClosed.k8Graph3K2 = H ∨
+          FranklUnionClosed.permFamily σ FranklUnionClosed.k8GraphP3K2 = H ∨
+            FranklUnionClosed.permFamily σ FranklUnionClosed.k8GraphK13 = H ∨
+              FranklUnionClosed.permFamily σ FranklUnionClosed.k8GraphP4 = H ∨
+                FranklUnionClosed.permFamily σ FranklUnionClosed.k8GraphK3 = H
+'FranklUnionClosed.k8_three_edge_graph_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k8_all_25_sixSets_not_isFC : ∀ {T : Finset (Finset (Fin 8))},
+  (∀ S ∈ T, S.card = 6) → T.card = 25 → ¬FranklUnionClosed.IsFC T
+'FranklUnionClosed.k8_all_25_sixSets_not_isFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.moduleA173 : Fin 9 → Finset (Finset (Fin 9))
+'FranklUnionClosed.moduleA173' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.moduleA293 : Fin 9 → Finset (Finset (Fin 9))
+'FranklUnionClosed.moduleA293' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.moduleA173_isUCM : ∀ (shift : Fin 9),
+  FranklUnionClosed.IsUCM (FranklUnionClosed.upperLayer 9 7) (FranklUnionClosed.moduleA173 shift)
+'FranklUnionClosed.moduleA173_isUCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.moduleA173_card : ∀ (shift : Fin 9), (FranklUnionClosed.moduleA173 shift).card = 173
+'FranklUnionClosed.moduleA173_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.moduleA173_freq : ∀ (shift i : Fin 9),
+  FranklUnionClosed.elementFreq (FranklUnionClosed.moduleA173 shift) i =
+    37 + if i ∈ FranklUnionClosed.cyclicInterval 9 7 shift then 63 else 0
+'FranklUnionClosed.moduleA173_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k9_u79_moduleA173_refutation : (∀ (shift : Fin 9),
+    FranklUnionClosed.IsUCM (FranklUnionClosed.upperLayer 9 7) (FranklUnionClosed.moduleA173 shift) ∧
+      (FranklUnionClosed.moduleA173 shift).card = 173) ∧
+  ∑ shift, (FranklUnionClosed.moduleA173 shift).card = 1557 ∧
+    (∀ (i : Fin 9), ∑ shift, FranklUnionClosed.elementFreq (FranklUnionClosed.moduleA173 shift) i = 774) ∧
+      FranklUnionClosed.UCMUpperBound (FranklUnionClosed.upperLayer 9 7) (86 / 173) ∧
+        ¬FranklUnionClosed.IsFC (FranklUnionClosed.upperLayer 9 7) ∧
+          ¬FranklUnionClosed.IsFC (Finset.powersetCard 7 Finset.univ)
+'FranklUnionClosed.k9_u79_moduleA173_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k9_moduleA293_comparison : ∀ (shift : Fin 9),
+  (FranklUnionClosed.moduleA293 shift).card = 293 ∧
+    (FranklUnionClosed.moduleA173 shift).card + 120 = (FranklUnionClosed.moduleA293 shift).card ∧
+      431 / 879 < 86 / 173 ∧ 86 / 173 < 1 / 2
+'FranklUnionClosed.k9_moduleA293_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k5_coatoms_isFC : FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.upperLayer 5 4) (1 / 2) ∧
+  FranklUnionClosed.IsFC (FranklUnionClosed.upperLayer 5 4)
+'FranklUnionClosed.k5_coatoms_isFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.moduleA38 : Fin 6 → Finset (Finset (Fin 6))
+'FranklUnionClosed.moduleA38' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.k6_coatoms_not_isFC : (∀ (j : Fin 6),
+    FranklUnionClosed.IsUCM (FranklUnionClosed.upperLayer 6 5) (FranklUnionClosed.moduleA38 j) ∧
+      (FranklUnionClosed.moduleA38 j).card = 38) ∧
+  ∑ j, (FranklUnionClosed.moduleA38 j).card = 228 ∧
+    (∀ (i : Fin 6), ∑ j, FranklUnionClosed.elementFreq (FranklUnionClosed.moduleA38 j) i = 111) ∧
+      FranklUnionClosed.UCMUpperBound (FranklUnionClosed.upperLayer 6 5) (37 / 76) ∧
+        ¬FranklUnionClosed.IsFC (FranklUnionClosed.upperLayer 6 5)
+'FranklUnionClosed.k6_coatoms_not_isFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.pureTrace : {k : ℕ} →
+  {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → Finset (Finset W)
+'FranklUnionClosed.pureTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.emptyFreeTrace : {k : ℕ} →
+  {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → Finset (Finset W)
+'FranklUnionClosed.emptyFreeTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.M0 : {k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → ℕ
+'FranklUnionClosed.M0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.MPlus : {k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → ℕ
+'FranklUnionClosed.MPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.mem_pureTrace_iff : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {F : Finset (Finset (Fin k ⊕ W))}
+  {Y : Finset W}, Y ∈ FranklUnionClosed.pureTrace F ↔ ∅.disjSum Y ∈ F
+'FranklUnionClosed.mem_pureTrace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.empty_mem_pureTrace : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  {F : Finset (Finset (Fin k ⊕ W))}, ∅ ∈ F → ∅ ∈ FranklUnionClosed.pureTrace F
+'FranklUnionClosed.empty_mem_pureTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.pureTrace_isUnionClosed : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  {F : Finset (Finset (Fin k ⊕ W))},
+  FranklUnionClosed.IsUnionClosed F → FranklUnionClosed.IsUnionClosed (FranklUnionClosed.pureTrace F)
+'FranklUnionClosed.pureTrace_isUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.card_eq_M0_add_MPlus : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  (F : Finset (Finset (Fin k ⊕ W))), F.card = FranklUnionClosed.M0 F + FranklUnionClosed.MPlus F
+'FranklUnionClosed.card_eq_M0_add_MPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.fiber_isUCMPlus_of_mem_emptyFreeTrace : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  {B : Finset (Finset (Fin k))} {F : Finset (Finset (Fin k ⊕ W))},
+  FranklUnionClosed.IsFCExtension B F →
+    ∀ {Y : Finset W},
+      Y ∈ FranklUnionClosed.emptyFreeTrace F → FranklUnionClosed.IsUCMPlus B (FranklUnionClosed.fiber F Y)
+'FranklUnionClosed.fiber_isUCMPlus_of_mem_emptyFreeTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.fiber_subset_union_pureTrace : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  {F : Finset (Finset (Fin k ⊕ W))},
+  FranklUnionClosed.IsUnionClosed F →
+    ∀ {Y Z : Finset W},
+      Y ∈ FranklUnionClosed.traceFamily F →
+        Z ∈ FranklUnionClosed.pureTrace F →
+          Y ∪ Z ∈ FranklUnionClosed.traceFamily F ∧
+            FranklUnionClosed.fiber F Y ⊆ FranklUnionClosed.fiber F (Y ∪ Z) ∧
+              (FranklUnionClosed.fiber F Y).card ≤ (FranklUnionClosed.fiber F (Y ∪ Z)).card
+'FranklUnionClosed.fiber_subset_union_pureTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.fiberCard_mono_on_pureTrace : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  {F : Finset (Finset (Fin k ⊕ W))},
+  FranklUnionClosed.IsUnionClosed F →
+    ∀ {Y₁ Y₂ : Finset W},
+      Y₁ ∈ FranklUnionClosed.pureTrace F →
+        Y₂ ∈ FranklUnionClosed.pureTrace F →
+          Y₁ ⊆ Y₂ → (FranklUnionClosed.fiber F Y₁).card ≤ (FranklUnionClosed.fiber F Y₂).card
+'FranklUnionClosed.fiberCard_mono_on_pureTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.IsUpset : {W : Type u_1} → [DecidableEq W] → Finset (Finset W) → Finset (Finset W) → Prop
+'FranklUnionClosed.IsUpset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.superlevel : {k : ℕ} →
+  {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → ℕ → Finset (Finset W)
+'FranklUnionClosed.superlevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.superlevel_isUpset_and_isUnionClosed : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  {F : Finset (Finset (Fin k ⊕ W))},
+  FranklUnionClosed.IsUnionClosed F →
+    ∀ (t : ℕ),
+      FranklUnionClosed.IsUpset (FranklUnionClosed.pureTrace F) (FranklUnionClosed.superlevel F t) ∧
+        FranklUnionClosed.IsUnionClosed (FranklUnionClosed.superlevel F t)
+'FranklUnionClosed.superlevel_isUpset_and_isUnionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.pureTrace_upset_layer_cake : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  {F : Finset (Finset (Fin k ⊕ W))},
+  FranklUnionClosed.IsUnionClosed F →
+    ∀ (S_W : Finset W) (v : W → ℚ),
+      (∀ w ∈ S_W, 0 ≤ v w) →
+        (∀ (U : Finset (Finset W)),
+            U.Nonempty →
+              FranklUnionClosed.IsUpset (FranklUnionClosed.pureTrace F) U →
+                1 / 2 * ↑U.card ≤ ∑ w ∈ S_W, v w * ↑(FranklUnionClosed.elementFreq U w)) →
+          1 / 2 * ↑(FranklUnionClosed.M0 F) ≤
+              ∑ w ∈ S_W, v w * ∑ Y ∈ FranklUnionClosed.pureTrace F with w ∈ Y, ↑(FranklUnionClosed.fiber F Y).card ∧
+            1 / 2 * ↑(FranklUnionClosed.M0 F) ≤ ∑ w ∈ S_W, v w * ↑(FranklUnionClosed.elementFreq F (Sum.inr w))
+'FranklUnionClosed.pureTrace_upset_layer_cake' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upset_frankl_boolean_cube : ∀ {W : Type u_1} [inst : DecidableEq W] (W0 : Finset W) {y : W},
+  y ∈ W0 →
+    ∀ {U : Finset (Finset W)}, FranklUnionClosed.IsUpset W0.powerset U → U.card ≤ 2 * FranklUnionClosed.elementFreq U y
+'FranklUnionClosed.upset_frankl_boolean_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upset_frankl_of_singleton_mem : ∀ {W : Type u_1} [inst : DecidableEq W] {G0 : Finset (Finset W)},
+  FranklUnionClosed.IsUnionClosed G0 →
+    ∀ {a : W},
+      {a} ∈ G0 →
+        ∀ {U : Finset (Finset W)}, FranklUnionClosed.IsUpset G0 U → U.card ≤ 2 * FranklUnionClosed.elementFreq U a
+'FranklUnionClosed.upset_frankl_of_singleton_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upset_frankl_card_universe_le_four : ∀ {W : Type u_1} [inst : DecidableEq W]
+  {G0 : Finset (Finset W)},
+  FranklUnionClosed.IsUnionClosed G0 →
+    ∅ ∈ G0 →
+      2 ≤ G0.card →
+        (FranklUnionClosed.familyUniverse G0).card ≤ 4 →
+          ∃ a ∈ FranklUnionClosed.familyUniverse G0,
+            ∀ (U : Finset (Finset W)), FranklUnionClosed.IsUpset G0 U → U.card ≤ 2 * FranklUnionClosed.elementFreq U a
+'FranklUnionClosed.upset_frankl_card_universe_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upset_frankl_all_w3_bases : ∀ {G0 : Finset (Finset (Fin 3))},
+  FranklUnionClosed.IsUnionClosed G0 →
+    ∅ ∈ G0 →
+      2 ≤ G0.card →
+        ∃ a,
+          ∀ (U : Finset (Finset (Fin 3))),
+            FranklUnionClosed.IsUpset G0 U → U.card ≤ 2 * FranklUnionClosed.elementFreq U a
+'FranklUnionClosed.upset_frankl_all_w3_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.upset_frankl_all_w4_bases : ∀ {G0 : Finset (Finset (Fin 4))},
+  FranklUnionClosed.IsUnionClosed G0 →
+    ∅ ∈ G0 →
+      2 ≤ G0.card →
+        ∃ a,
+          ∀ (U : Finset (Finset (Fin 4))),
+            FranklUnionClosed.IsUpset G0 U → U.card ≤ 2 * FranklUnionClosed.elementFreq U a
+'FranklUnionClosed.upset_frankl_all_w4_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.allRange256 : (ℕ → Bool) → Bool
+'FranklUnionClosed.allRange256' does not depend on any axioms
+FranklUnionClosed.countPRange256 : (ℕ → Bool) → ℕ
+'FranklUnionClosed.countPRange256' depends on axioms: [propext]
+FranklUnionClosed.allRange256_eq_true_iff : ∀ (p : ℕ → Bool),
+  FranklUnionClosed.allRange256 p = true ↔ ∀ m < 256, p m = true
+'FranklUnionClosed.allRange256_eq_true_iff' depends on axioms: [propext, Quot.sound]
+FranklUnionClosed.w3IsUCBase : ℕ → Bool
+'FranklUnionClosed.w3IsUCBase' depends on axioms: [propext]
+FranklUnionClosed.w3IsUpset : ℕ → ℕ → Bool
+'FranklUnionClosed.w3IsUpset' depends on axioms: [propext]
+FranklUnionClosed.w3AtomWorksOnUpset : ℕ → ℕ → Bool
+'FranklUnionClosed.w3AtomWorksOnUpset' depends on axioms: [propext]
+FranklUnionClosed.w3BaseHasSingleAtomUpsetFrankl : ℕ → Bool
+'FranklUnionClosed.w3BaseHasSingleAtomUpsetFrankl' depends on axioms: [propext]
+FranklUnionClosed.upset_frankl_all_w3_bases_bitmask : FranklUnionClosed.countPRange256 FranklUnionClosed.w3IsUCBase =
+    60 ∧
+  ∀ gMask < 256,
+    FranklUnionClosed.w3IsUCBase gMask = true → FranklUnionClosed.w3BaseHasSingleAtomUpsetFrankl gMask = true
+'FranklUnionClosed.upset_frankl_all_w3_bases_bitmask' depends on axioms: [propext, Quot.sound]
+@FranklUnionClosed.two_regime_seesaw_bound : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  {B : Finset (Finset (Fin k))} {F : Finset (Finset (Fin k ⊕ W))},
+  FranklUnionClosed.IsFCExtension B F →
+    ∀ {w : Fin k → ℚ} {c0 cPlus : ℚ},
+      (∀ (A : Finset (Finset (Fin k))),
+          FranklUnionClosed.IsUCM B A → c0 * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A) →
+        (∀ (A : Finset (Finset (Fin k))),
+            FranklUnionClosed.IsUCMPlus B A → cPlus * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A) →
+          c0 * ↑(FranklUnionClosed.M0 F) + cPlus * ↑(FranklUnionClosed.MPlus F) ≤
+            ∑ i, w i * ↑(FranklUnionClosed.elementFreq F (Sum.inl i))
+'FranklUnionClosed.two_regime_seesaw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.two_regime_seesaw_M0_lower : ∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W]
+  {B : Finset (Finset (Fin k))} {F : Finset (Finset (Fin k ⊕ W))},
+  FranklUnionClosed.IsFCExtension B F →
+    ∀ {w : Fin k → ℚ},
+      FranklUnionClosed.IsWeightSimplex w →
+        ∀ {c0 cPlus : ℚ},
+          (∀ (A : Finset (Finset (Fin k))),
+              FranklUnionClosed.IsUCM B A → c0 * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A) →
+            (∀ (A : Finset (Finset (Fin k))),
+                FranklUnionClosed.IsUCMPlus B A → cPlus * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A) →
+              (∀ (i : Fin k), 2 * FranklUnionClosed.elementFreq F (Sum.inl i) < F.card) →
+                (cPlus - 1 / 2) * ↑F.card < (cPlus - c0) * ↑(FranklUnionClosed.M0 F)
+'FranklUnionClosed.two_regime_seesaw_M0_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.twoE3 : Finset (Finset (Fin 3)) → Fin 3 → ℤ
+'FranklUnionClosed.twoE3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.twoS3 : Finset (Finset (Fin 3)) → ℤ
+'FranklUnionClosed.twoS3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.twoS3_eq : ∀ (A : Finset (Finset (Fin 3))),
+  FranklUnionClosed.twoS3 A = 2 * ∑ S ∈ A, ↑S.card - 3 * ↑A.card
+'FranklUnionClosed.twoS3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.ucm3_complete_spectrum : ∀ (A : Finset (Finset (Fin 3))),
+  FranklUnionClosed.IsUCM (FranklUnionClosed.baseMin 3) A →
+    4 * A.card ≤ 3 * ∑ S ∈ A, S.card ∧
+      (∅ ∉ A → 12 * A.card ≤ 7 * ∑ S ∈ A, S.card) ∧
+        -1 ≤ FranklUnionClosed.twoS3 A ∧
+          (FranklUnionClosed.twoS3 A < 0 → FranklUnionClosed.twoS3 A = -1 ∧ (A.card = 3 ∨ A.card = 5))
+'FranklUnionClosed.ucm3_complete_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.k3_seesaw_constant_fraction : ∀ {W : Type u_1} [inst : DecidableEq W]
+  {F : Finset (Finset (Fin 3 ⊕ W))},
+  FranklUnionClosed.IsFCExtension (FranklUnionClosed.baseMin 3) F →
+    (∀ (i : Fin 3), 2 * FranklUnionClosed.elementFreq F (Sum.inl i) < F.card) →
+      9 * F.card < 16 * FranklUnionClosed.M0 F ∧ 9 * F.card < 128 * (FranklUnionClosed.pureTrace F).card
+'FranklUnionClosed.k3_seesaw_constant_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.pairwise_excess_k3_forces_empty_and_singleton : ∀ {A : Finset (Finset (Fin 3))},
+  Finset.univ ∈ A →
+    ∀ {j1 j2 j3 : Fin 3},
+      j1 ≠ j2 → j1 ≠ j3 → j2 ≠ j3 → FranklUnionClosed.twoE3 A j1 + FranklUnionClosed.twoE3 A j2 < 0 → ∅ ∈ A ∧ {j3} ∈ A
+'FranklUnionClosed.pairwise_excess_k3_forces_empty_and_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FranklUnionClosed.all_universe_minimality_19 : ∀ {W : Type u_1} [inst : DecidableEq W]
+  {F : Finset (Finset (Fin 3 ⊕ W))},
+  FranklUnionClosed.IsFCExtension (FranklUnionClosed.baseMin 3) F →
+    (∀ (i : Fin 3), 2 * FranklUnionClosed.elementFreq F (Sum.inl i) < F.card) →
+      FranklUnionClosed.fiber F ∅ = FranklUnionClosed.baseMin 3 ∧
+        have Zmax := (FranklUnionClosed.pureTrace F).biUnion id;
+        Zmax ∈ FranklUnionClosed.pureTrace F ∧
+          Zmax ≠ ∅ ∧
+            FranklUnionClosed.fiber F Zmax = Finset.univ ∧
+              3 ≤
+                  {Y ∈ FranklUnionClosed.traceFamily F |
+                      FranklUnionClosed.twoS3 (FranklUnionClosed.fiber F Y) < 0}.card ∧
+                19 ≤ F.card
+'FranklUnionClosed.all_universe_minimality_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FranklUnionClosed.familyOfFibers : {k m : ℕ} →
+  List (Finset (Finset (Fin k)) × Finset (Fin m)) → Finset (Finset (Fin k ⊕ Fin m))
+'FranklUnionClosed.familyOfFibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.decodeFam3 : ℕ → Finset (Finset (Fin 3))
+'FranklUnionClosed.decodeFam3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.witnessF19Spec : List (ℕ × ℕ)
+'FranklUnionClosed.witnessF19Spec' does not depend on any axioms
+FranklUnionClosed.witnessF19 : Finset (Finset (Fin 3 ⊕ Fin 3))
+'FranklUnionClosed.witnessF19' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.witnessF19_certified : FranklUnionClosed.IsFCExtension (FranklUnionClosed.baseMin 3)
+    FranklUnionClosed.witnessF19 ∧
+  FranklUnionClosed.witnessF19.card = 19 ∧
+    (∀ (i : Fin 3), FranklUnionClosed.elementFreq FranklUnionClosed.witnessF19 (Sum.inl i) = 9) ∧
+      ∀ (j : Fin 3), FranklUnionClosed.elementFreq FranklUnionClosed.witnessF19 (Sum.inr j) = 14
+'FranklUnionClosed.witnessF19_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.witnessF21Spec : List (ℕ × ℕ)
+'FranklUnionClosed.witnessF21Spec' does not depend on any axioms
+FranklUnionClosed.witnessF21 : Finset (Finset (Fin 3 ⊕ Fin 3))
+'FranklUnionClosed.witnessF21' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.witnessF21_certified : FranklUnionClosed.IsFCExtension (FranklUnionClosed.baseMin 3)
+    FranklUnionClosed.witnessF21 ∧
+  FranklUnionClosed.witnessF21.card = 21 ∧
+    ∀ (i : Fin 3), FranklUnionClosed.elementFreq FranklUnionClosed.witnessF21 (Sum.inl i) = 10
+'FranklUnionClosed.witnessF21_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.witnessF29Spec : List (ℕ × ℕ)
+'FranklUnionClosed.witnessF29Spec' does not depend on any axioms
+FranklUnionClosed.witnessF29 : Finset (Finset (Fin 3 ⊕ Fin 7))
+'FranklUnionClosed.witnessF29' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranklUnionClosed.witnessF29_certified : FranklUnionClosed.IsFCExtension (FranklUnionClosed.baseMin 3)
+    FranklUnionClosed.witnessF29 ∧
+  FranklUnionClosed.witnessF29.card = 29 ∧
+    (∀ (i : Fin 3), FranklUnionClosed.elementFreq FranklUnionClosed.witnessF29 (Sum.inl i) = 14) ∧
+      (FranklUnionClosed.fiber FranklUnionClosed.witnessF29 Finset.univ).card = 1 ∧
+        (FranklUnionClosed.fiber FranklUnionClosed.witnessF29
+              ((FranklUnionClosed.pureTrace FranklUnionClosed.witnessF29).biUnion id)).card =
+          8
+'FranklUnionClosed.witnessF29_certified' depends on axioms: [propext, Classical.choice, Quot.sound]

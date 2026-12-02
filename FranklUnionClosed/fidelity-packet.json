@@ -1,0 +1,1287 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.HasExactModValue",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop",
+      "value": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  FranklUnionClosed.ModLowerBound B c ∧ FranklUnionClosed.ModUpperBound B c"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.HasExactUCMPlusValue",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop",
+      "value": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  FranklUnionClosed.UCMPlusLowerBound B c ∧ FranklUnionClosed.UCMPlusUpperBound B c"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.HasExactUCMValue",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop",
+      "value": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  FranklUnionClosed.UCMLowerBound B c ∧ FranklUnionClosed.UCMUpperBound B c"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.IsFC",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → Prop",
+      "value": "fun {k : ℕ} (B : Finset (Finset (Fin k))) =>\n  ∀ (W : Type) [inst : DecidableEq W] (F : Finset (Finset (Fin k ⊕ W))),\n    FranklUnionClosed.IsFCExtension B F →\n      (∃ X ∈ F, X.Nonempty) → ∃ (i : Fin k), F.card ≤ 2 * FranklUnionClosed.elementFreq F (Sum.inl i)"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.IsFCExtension",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k)) → Finset (Finset (Fin k ⊕ W)) → Prop",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (B : Finset (Finset (Fin k))) (F : Finset (Finset (Fin k ⊕ W))) =>\n  FranklUnionClosed.IsUnionClosed F ∧ ∀ S ∈ B, FranklUnionClosed.embedLeft S ∈ F"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.IsMod",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → Finset (Finset (Fin k)) → Prop",
+      "value": "fun {k : ℕ} (B A : Finset (Finset (Fin k))) => A.Nonempty ∧ ∀ X ∈ A, ∀ Y ∈ B, X ∪ Y ∈ A"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.IsUCM",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → Finset (Finset (Fin k)) → Prop",
+      "value": "fun {k : ℕ} (B A : Finset (Finset (Fin k))) => FranklUnionClosed.IsMod B A ∧ FranklUnionClosed.IsUnionClosed A"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.IsUCMPlus",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → Finset (Finset (Fin k)) → Prop",
+      "value": "fun {k : ℕ} (B A : Finset (Finset (Fin k))) => FranklUnionClosed.IsUCM B A ∧ ∅ ∉ A"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.IsUnionClosed",
+      "type": "{α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Prop",
+      "value": "fun {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) => ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.IsUpset",
+      "type": "{W : Type u_1} → [DecidableEq W] → Finset (Finset W) → Finset (Finset W) → Prop",
+      "value": "fun {W : Type u_1} [DecidableEq W] (G U : Finset (Finset W)) => U ⊆ G ∧ ∀ Y ∈ U, ∀ Z ∈ G, Y ⊆ Z → Z ∈ U"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.IsWeightSimplex",
+      "type": "{k : ℕ} → (Fin k → ℚ) → Prop",
+      "value": "fun {k : ℕ} (w : Fin k → ℚ) => (∀ (i : Fin k), 0 ≤ w i) ∧ ∑ i : Fin k, w i = 1"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.M0",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → ℕ",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (F : Finset (Finset (Fin k ⊕ W))) =>\n  ∑ Y ∈ FranklUnionClosed.pureTrace F, (FranklUnionClosed.fiber F Y).card"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.MPlus",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → ℕ",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (F : Finset (Finset (Fin k ⊕ W))) =>\n  ∑ Y ∈ FranklUnionClosed.emptyFreeTrace F, (FranklUnionClosed.fiber F Y).card"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.ModLowerBound",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop",
+      "value": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∃ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w ∧\n      ∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsMod B A → c * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A",
+      "value_typed": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∃ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w ∧\n      ∀ (A : Finset (Finset (Fin k))),\n        FranklUnionClosed.IsMod B A → c * (↑A.card : ℚ) ≤ FranklUnionClosed.weightedFreqSum w A"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.ModUpperBound",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop",
+      "value": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∀ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w →\n      ∃ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsMod B A ∧ FranklUnionClosed.weightedFreqSum w A ≤ c * ↑A.card",
+      "value_typed": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∀ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w →\n      ∃ (A : Finset (Finset (Fin k))),\n        FranklUnionClosed.IsMod B A ∧ FranklUnionClosed.weightedFreqSum w A ≤ c * (↑A.card : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.SatisfiesFrankl",
+      "type": "{α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Prop",
+      "value": "fun {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) =>\n  ∃ x ∈ FranklUnionClosed.familyUniverse F, F.card ≤ 2 * FranklUnionClosed.elementFreq F x"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.SatisfiesFranklOn",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → Prop",
+      "value": "fun {k : ℕ} (F : Finset (Finset (Fin k))) => ∃ (i : Fin k), F.card ≤ 2 * FranklUnionClosed.elementFreq F i"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.UCMLowerBound",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop",
+      "value": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∃ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w ∧\n      ∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsUCM B A → c * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A",
+      "value_typed": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∃ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w ∧\n      ∀ (A : Finset (Finset (Fin k))),\n        FranklUnionClosed.IsUCM B A → c * (↑A.card : ℚ) ≤ FranklUnionClosed.weightedFreqSum w A"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.UCMPlusLowerBound",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop",
+      "value": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∃ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w ∧\n      ∀ (A : Finset (Finset (Fin k))),\n        FranklUnionClosed.IsUCMPlus B A → c * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A",
+      "value_typed": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∃ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w ∧\n      ∀ (A : Finset (Finset (Fin k))),\n        FranklUnionClosed.IsUCMPlus B A → c * (↑A.card : ℚ) ≤ FranklUnionClosed.weightedFreqSum w A"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.UCMPlusUpperBound",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop",
+      "value": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∀ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w →\n      ∃ (A : Finset (Finset (Fin k))),\n        FranklUnionClosed.IsUCMPlus B A ∧ FranklUnionClosed.weightedFreqSum w A ≤ c * ↑A.card",
+      "value_typed": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∀ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w →\n      ∃ (A : Finset (Finset (Fin k))),\n        FranklUnionClosed.IsUCMPlus B A ∧ FranklUnionClosed.weightedFreqSum w A ≤ c * (↑A.card : ℚ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.UCMUpperBound",
+      "type": "{k : ℕ} → Finset (Finset (Fin k)) → ℚ → Prop",
+      "value": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∀ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w →\n      ∃ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsUCM B A ∧ FranklUnionClosed.weightedFreqSum w A ≤ c * ↑A.card",
+      "value_typed": "fun {k : ℕ} (B : Finset (Finset (Fin k))) (c : ℚ) =>\n  ∀ (w : Fin k → ℚ),\n    FranklUnionClosed.IsWeightSimplex w →\n      ∃ (A : Finset (Finset (Fin k))),\n        FranklUnionClosed.IsUCM B A ∧ FranklUnionClosed.weightedFreqSum w A ≤ c * (↑A.card : ℚ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "FranklUnionClosed.ag23Blocks.eq_1",
+          "statement": "FranklUnionClosed.ag23Blocks = {{0, 1, 2}, {0, 3, 6}, {0, 4, 8}, {0, 5, 7}, {1, 3, 8}, {1, 4, 7}, {1, 5, 6}, {2, 3, 7}, {2, 4, 6}, {2, 5, 8}, {3, 4, 5}, {6, 7, 8}}"
+        }
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.ag23Blocks",
+      "type": "Finset (Finset (Fin 9))",
+      "value": "{{0, 1, 2}, {0, 3, 6}, {0, 4, 8}, {0, 5, 7}, {1, 3, 8}, {1, 4, 7}, {1, 5, 6}, {2, 3, 7}, {2, 4, 6}, {2, 5, 8},\n  {3, 4, 5}, {6, 7, 8}}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.ag23Closure",
+      "type": "Finset (Finset (Fin 9))",
+      "value": "{S : Finset (Fin 9) | FranklUnionClosed.ag23MaskInClosure (FranklUnionClosed.maskOfFinset S) = true}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.ag23GensMasks",
+      "type": "List ℕ",
+      "value": "[7, 73, 273, 161, 266, 146, 98, 140, 84, 292, 56, 448]"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.ag23MaskInClosure",
+      "type": "ℕ → Bool",
+      "value": "fun (m : ℕ) =>\n  List.foldl (fun (acc g : ℕ) => if (g &&& m == g) = true then acc ||| g else acc) 0 FranklUnionClosed.ag23GensMasks ==\n    m"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.b7Closure",
+      "type": "Finset (Finset (Fin 5))",
+      "value": "insert ∅ {S : Finset (Fin 5) | 3 ≤ S.card ∧ S ∉ FranklUnionClosed.b7Missing}"
+    },
+    {
+      "equations": [
+        {
+          "name": "FranklUnionClosed.b7Missing.eq_1",
+          "statement": "FranklUnionClosed.b7Missing = {{0, 3, 4}, {1, 2, 3}, {1, 2, 4}}"
+        }
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.b7Missing",
+      "type": "Finset (Finset (Fin 5))",
+      "value": "{{0, 3, 4}, {1, 2, 3}, {1, 2, 4}}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.b7Triples",
+      "type": "Finset (Finset (Fin 5))",
+      "value": "Finset.powersetCard 3 Finset.univ \\ FranklUnionClosed.b7Missing"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.baseMin",
+      "type": "(k : ℕ) → Finset (Finset (Fin k))",
+      "value": "fun (k : ℕ) => {∅, Finset.univ}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.cStar",
+      "type": "ℕ → ℚ",
+      "value": "fun (d : ℕ) => FranklUnionClosed.star3Num d / FranklUnionClosed.star3Denom d"
+    },
+    {
+      "equations": [
+        {
+          "name": "FranklUnionClosed.cyclicInterval.eq_1",
+          "statement": "∀ (k m : ℕ) (shift : Fin k), FranklUnionClosed.cyclicInterval k m shift = Finset.image (fun (r : ℕ) => ⟨((↑shift : ℕ) + r) % k, ⋯⟩) (Finset.range m)"
+        }
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.cyclicInterval",
+      "type": "(k : ℕ) → ℕ → Fin k → Finset (Fin k)",
+      "value": "fun (k m : ℕ) (shift : Fin k) => Finset.image (fun (r : ℕ) => ⟨(↑shift + r) % k, ⋯⟩) (Finset.range m)",
+      "value_typed": "fun (k m : ℕ) (shift : Fin k) => Finset.image (fun (r : ℕ) => ⟨((↑shift : ℕ) + r) % k, ⋯⟩) (Finset.range m)"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.decodeFam3",
+      "type": "ℕ → Finset (Finset (Fin 3))",
+      "value": "fun (fm : ℕ) => {S : Finset (Fin 3) | fm.testBit (FranklUnionClosed.maskOfFinset S) = true}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.elementFreq",
+      "type": "{α : Type u_1} → [DecidableEq α] → Finset (Finset α) → α → ℕ",
+      "value": "fun {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (x : α) => {A ∈ F | x ∈ A}.card"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.embedLeft",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Fin k) → Finset (Fin k ⊕ W)",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (S : Finset (Fin k)) => Finset.map Function.Embedding.inl S"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.emptyFreeTrace",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → Finset (Finset W)",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (F : Finset (Finset (Fin k ⊕ W))) =>\n  {Y ∈ FranklUnionClosed.traceFamily F | ∅ ∉ FranklUnionClosed.fiber F Y}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.familyOfFibers",
+      "type": "{k m : ℕ} → List (Finset (Finset (Fin k)) × Finset (Fin m)) → Finset (Finset (Fin k ⊕ Fin m))",
+      "value": "fun {k m : ℕ} (pairs : List (Finset (Finset (Fin k)) × Finset (Fin m))) =>\n  List.foldl\n    (fun (acc : Finset (Finset (Fin k ⊕ Fin m))) (p : Finset (Finset (Fin k)) × Finset (Fin m)) =>\n      acc ∪ Finset.image (fun (S : Finset (Fin k)) => S.disjSum p.2) p.1)\n    ∅ pairs"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.familyUniverse",
+      "type": "{α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Finset α",
+      "value": "fun {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) => F.biUnion id"
+    },
+    {
+      "equations": [
+        {
+          "name": "FranklUnionClosed.fanoBlocks.eq_1",
+          "statement": "FranklUnionClosed.fanoBlocks = {{0, 1, 3}, {1, 2, 4}, {2, 3, 5}, {3, 4, 6}, {4, 5, 0}, {5, 6, 1}, {6, 0, 2}}"
+        }
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.fanoBlocks",
+      "type": "Finset (Finset (Fin 7))",
+      "value": "{{0, 1, 3}, {1, 2, 4}, {2, 3, 5}, {3, 4, 6}, {4, 5, 0}, {5, 6, 1}, {6, 0, 2}}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.fanoClosure",
+      "type": "Finset (Finset (Fin 7))",
+      "value": "insert ∅ (FranklUnionClosed.fanoBlocks ∪ {S : Finset (Fin 7) | 5 ≤ S.card})"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.fanoCut121",
+      "type": "Finset (Finset (Fin 7))",
+      "value": "Finset.univ \\ FranklUnionClosed.fanoHyperovals"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.fanoHyperovals",
+      "type": "Finset (Finset (Fin 7))",
+      "value": "Finset.image compl FranklUnionClosed.fanoBlocks"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.fiber",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → Finset W → Finset (Finset (Fin k))",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (F : Finset (Finset (Fin k ⊕ W))) (Y : Finset W) =>\n  Finset.image FranklUnionClosed.leftPart ({X ∈ F | FranklUnionClosed.rightPart X = Y})"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.finsetOfMask",
+      "type": "(k : ℕ) → ℕ → Finset (Fin k)",
+      "value": "fun (k m : ℕ) => {i : Fin k | m.testBit ↑i = true}",
+      "value_typed": "fun (k m : ℕ) => {i : Fin k | m.testBit (↑i : ℕ) = true}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.k8Closure25",
+      "type": "Finset (Finset (Fin 8)) → Finset (Finset (Fin 8))",
+      "value": "fun (H : Finset (Finset (Fin 8))) => insert ∅ {S : Finset (Fin 8) | 6 ≤ S.card ∧ Sᶜ ∉ H}"
+    },
+    {
+      "equations": [
+        {
+          "name": "FranklUnionClosed.k8Graph3K2.eq_1",
+          "statement": "FranklUnionClosed.k8Graph3K2 = {{0, 1}, {2, 3}, {4, 5}}"
+        }
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.k8Graph3K2",
+      "type": "Finset (Finset (Fin 8))",
+      "value": "{{0, 1}, {2, 3}, {4, 5}}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.k8GraphK13",
+      "type": "Finset (Finset (Fin 8))",
+      "value": "{{0, 1}, {0, 2}, {0, 3}}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.k8GraphK3",
+      "type": "Finset (Finset (Fin 8))",
+      "value": "{{0, 1}, {1, 2}, {0, 2}}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.k8GraphP3K2",
+      "type": "Finset (Finset (Fin 8))",
+      "value": "{{0, 1}, {1, 2}, {3, 4}}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.k8GraphP4",
+      "type": "Finset (Finset (Fin 8))",
+      "value": "{{0, 1}, {1, 2}, {2, 3}}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.k8SixSets",
+      "type": "Finset (Finset (Fin 8)) → Finset (Finset (Fin 8))",
+      "value": "fun (H : Finset (Finset (Fin 8))) => {S ∈ Finset.powersetCard 6 Finset.univ | Sᶜ ∉ H}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.leftPart",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Fin k ⊕ W) → Finset (Fin k)",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (X : Finset (Fin k ⊕ W)) => {i : Fin k | Sum.inl i ∈ X}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.maskOfFinset",
+      "type": "{k : ℕ} → Finset (Fin k) → ℕ",
+      "value": "fun {k : ℕ} (S : Finset (Fin k)) => ∑ i ∈ S, 2 ^ ↑i",
+      "value_typed": "fun {k : ℕ} (S : Finset (Fin k)) => ∑ i ∈ S, 2 ^ (↑i : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.moduleA173",
+      "type": "Fin 9 → Finset (Finset (Fin 9))",
+      "value": "fun (shift : Fin 9) => {S : Finset (Fin 9) | S ⊆ FranklUnionClosed.cyclicInterval 9 7 shift ∨ 7 ≤ S.card}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.moduleA293",
+      "type": "Fin 9 → Finset (Finset (Fin 9))",
+      "value": "fun (shift : Fin 9) => {S : Finset (Fin 9) | S ⊆ FranklUnionClosed.cyclicInterval 9 8 shift ∨ 7 ≤ S.card}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.moduleA38",
+      "type": "Fin 6 → Finset (Finset (Fin 6))",
+      "value": "fun (j : Fin 6) => {S : Finset (Fin 6) | S ⊆ Finset.univ.erase j ∨ 5 ≤ S.card}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.permFamily",
+      "type": "{k : ℕ} → Equiv.Perm (Fin k) → Finset (Finset (Fin k)) → Finset (Finset (Fin k))",
+      "value": "fun {k : ℕ} (σ : Equiv.Perm (Fin k)) (F : Finset (Finset (Fin k))) => Finset.image (FranklUnionClosed.permSet σ) F"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.permSet",
+      "type": "{k : ℕ} → Equiv.Perm (Fin k) → Finset (Fin k) → Finset (Fin k)",
+      "value": "fun {k : ℕ} (σ : Equiv.Perm (Fin k)) (S : Finset (Fin k)) => Finset.map (Equiv.toEmbedding σ) S"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.pureTrace",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → Finset (Finset W)",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (F : Finset (Finset (Fin k ⊕ W))) =>\n  {Y ∈ FranklUnionClosed.traceFamily F | ∅ ∈ FranklUnionClosed.fiber F Y}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.rightPart",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Fin k ⊕ W) → Finset W",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (X : Finset (Fin k ⊕ W)) =>\n  X.biUnion fun (u : Fin k ⊕ W) =>\n    match u with\n    | Sum.inl val => ∅\n    | Sum.inr w => {w}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.setWeight",
+      "type": "{k : ℕ} → (Fin k → ℚ) → Finset (Fin k) → ℚ",
+      "value": "fun {k : ℕ} (w : Fin k → ℚ) (S : Finset (Fin k)) => ∑ i ∈ S, w i"
+    },
+    {
+      "equations": [
+        {
+          "name": "FranklUnionClosed.star3.eq_1",
+          "statement": "∀ (d : ℕ), FranklUnionClosed.star3 d = {T : Finset (Fin (d + 1)) | T.card = 3 ∧ 0 ∈ T}"
+        }
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.star3",
+      "type": "(d : ℕ) → Finset (Finset (Fin (d + 1)))",
+      "value": "fun (d : ℕ) => {T : Finset (Fin (d + 1)) | T.card = 3 ∧ 0 ∈ T}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.star3Closure",
+      "type": "(d : ℕ) → Finset (Finset (Fin (d + 1)))",
+      "value": "fun (d : ℕ) => insert ∅ {S : Finset (Fin (d + 1)) | 0 ∈ S ∧ 3 ≤ S.card}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.star3Denom",
+      "type": "ℕ → ℚ",
+      "value": "fun (d : ℕ) => (↑d - 1) * 2 ^ (d + 1) - 2 * ↑d ^ 2 + 2 * ↑d + 1",
+      "value_typed": "fun (d : ℕ) => ((↑d : ℚ) - 1) * 2 ^ (d + 1) - 2 * (↑d : ℚ) ^ 2 + 2 * (↑d : ℚ) + 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.star3Num",
+      "type": "ℕ → ℚ",
+      "value": "fun (d : ℕ) => (↑d - 1) * 2 ^ d - ↑d ^ 2 + ↑d",
+      "value_typed": "fun (d : ℕ) => ((↑d : ℚ) - 1) * 2 ^ d - (↑d : ℚ) ^ 2 + (↑d : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.superlevel",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → ℕ → Finset (Finset W)",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (F : Finset (Finset (Fin k ⊕ W))) (t : ℕ) =>\n  {Y ∈ FranklUnionClosed.pureTrace F | t ≤ (FranklUnionClosed.fiber F Y).card}"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.traceFamily",
+      "type": "{k : ℕ} → {W : Type u_1} → [DecidableEq W] → Finset (Finset (Fin k ⊕ W)) → Finset (Finset W)",
+      "value": "fun {k : ℕ} {W : Type u_1} [DecidableEq W] (F : Finset (Finset (Fin k ⊕ W))) =>\n  Finset.image FranklUnionClosed.rightPart F"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.twoE3",
+      "type": "Finset (Finset (Fin 3)) → Fin 3 → ℤ",
+      "value": "fun (A : Finset (Finset (Fin 3))) (i : Fin 3) => 2 * ↑(FranklUnionClosed.elementFreq A i) - ↑A.card",
+      "value_typed": "fun (A : Finset (Finset (Fin 3))) (i : Fin 3) => 2 * (↑(FranklUnionClosed.elementFreq A i) : ℤ) - (↑A.card : ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.twoS3",
+      "type": "Finset (Finset (Fin 3)) → ℤ",
+      "value": "fun (A : Finset (Finset (Fin 3))) => ∑ i : Fin 3, FranklUnionClosed.twoE3 A i"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.upperLayer",
+      "type": "(k : ℕ) → ℕ → Finset (Finset (Fin k))",
+      "value": "fun (k r : ℕ) => insert ∅ {S : Finset (Fin k) | r ≤ S.card}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "FranklUnionClosed.weightedFreqSum",
+      "type": "{k : ℕ} → (Fin k → ℚ) → Finset (Finset (Fin k)) → ℚ",
+      "value": "fun {k : ℕ} (w : Fin k → ℚ) (A : Finset (Finset (Fin k))) => ∑ i : Fin k, w i * ↑(FranklUnionClosed.elementFreq A i)",
+      "value_typed": "fun {k : ℕ} (w : Fin k → ℚ) (A : Finset (Finset (Fin k))) =>\n  ∑ i : Fin k, w i * (↑(FranklUnionClosed.elementFreq A i) : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.witnessF19",
+      "type": "Finset (Finset (Fin 3 ⊕ Fin 3))",
+      "value": "FranklUnionClosed.familyOfFibers\n  (List.map (fun (p : ℕ × ℕ) => (FranklUnionClosed.decodeFam3 p.1, FranklUnionClosed.finsetOfMask 3 p.2))\n    FranklUnionClosed.witnessF19Spec)"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.witnessF19Spec",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(129, 0), (131, 6), (133, 5), (145, 3), (255, 7)]"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.witnessF21",
+      "type": "Finset (Finset (Fin 3 ⊕ Fin 3))",
+      "value": "FranklUnionClosed.familyOfFibers\n  (List.map (fun (p : ℕ × ℕ) => (FranklUnionClosed.decodeFam3 p.1, FranklUnionClosed.finsetOfMask 3 p.2))\n    FranklUnionClosed.witnessF21Spec)"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.witnessF21Spec",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(129, 0), (131, 6), (131, 5), (213, 3), (255, 7)]"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.witnessF29",
+      "type": "Finset (Finset (Fin 3 ⊕ Fin 7))",
+      "value": "FranklUnionClosed.familyOfFibers\n  (List.map (fun (p : ℕ × ℕ) => (FranklUnionClosed.decodeFam3 p.1, FranklUnionClosed.finsetOfMask 7 p.2))\n    FranklUnionClosed.witnessF29Spec)"
+    },
+    {
+      "kind": "def",
+      "name": "FranklUnionClosed.witnessF29Spec",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(129, 0), (131, 62), (133, 61), (145, 59), (131, 55), (133, 47), (145, 31), (255, 63), (128, 127)]"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "FranklUnionClosed.ag23_hasExactModValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.ag23_hasExactUCMValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.ag23_is_steiner_triple_system",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.ag23_is_steiner_triple_system",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.b7_hasExactModValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.baseMin_hasExactModValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.baseMin_ucmPlusUpperBound_full",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.baseMin_ucmPlusUpperBound_full",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "FranklUnionClosed.baseMin_ucmPlusUpperBound_subcube",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.baseMin_ucmPlusUpperBound_subcube",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "FranklUnionClosed.baseMin_ucmUpperBound_subcube",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.baseMin_ucmUpperBound_subcube",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "FranklUnionClosed.baseMin_unique_mod_minimizer",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.cStar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.cStar_lt_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.cyclicInterval",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.eight_triples_fin5_modLowerBound_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.fano_hasExactModValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.fano_hasExactUCMValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.fcMod_3_4_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.fcMod_3_5_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.fcMod_3_quadratic_separation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.fcMod_3_quadratic_separation",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "FranklUnionClosed.isFC_of_modLowerBound_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.isFC_of_ucmLowerBound_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.k2_spanning_base_mod_tie",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.k5_coatoms_isFC",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.k6_coatoms_not_isFC",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.k8_five_orbits_farkas_certs",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.k9_moduleA293_comparison",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.k9_u79_moduleA173_refutation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.minima_spectrum_k2_to_k8",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.picard_fc_of_contains_middle_layer",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.pureTrace_upset_layer_cake",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.star3_exact_values_k4_to_k9",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.steiner_sts7_vs_sts9_phase_transition",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.two_regime_seesaw_M0_lower",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.upperLayer_isFC",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.upperLayer_picard_dichotomy",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FranklUnionClosed.weightedAvg_ge_half_implies_frankl",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "FranklUnionClosed.ag23Closure_generated",
+      "statement": "∀ (F : Finset (Finset (Fin 9))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → FranklUnionClosed.ag23Blocks ⊆ F → FranklUnionClosed.ag23Closure ⊆ F",
+      "statement_sha256": "c7fd8e3d4c59fa446db4be11975d81d87471b8f55c710a3237fbddffef866cdd"
+    },
+    {
+      "name": "FranklUnionClosed.ag23Closure_isUnionClosed",
+      "statement": "FranklUnionClosed.IsUnionClosed FranklUnionClosed.ag23Closure",
+      "statement_sha256": "17d35baff4528a73f81c22103432239172aeea676fb5ef4ea5d7e5b1dc5e30df"
+    },
+    {
+      "name": "FranklUnionClosed.ag23_closure_size_197",
+      "statement": "FranklUnionClosed.ag23Closure.card = 197",
+      "statement_sha256": "884a7ea5fdfb564842303e70a60b13234d9bf0abeecc011604b83ba846307861"
+    },
+    {
+      "name": "FranklUnionClosed.ag23_hasExactModValue",
+      "statement": "FranklUnionClosed.HasExactModValue FranklUnionClosed.ag23Blocks (1 / 2)",
+      "statement_sha256": "d10b7db042c2886214466a75e27f138e0e55ef668fe51d44a37a0f9ff61539b2"
+    },
+    {
+      "name": "FranklUnionClosed.ag23_hasExactUCMValue",
+      "statement": "FranklUnionClosed.HasExactUCMValue FranklUnionClosed.ag23Blocks (1 / 2)",
+      "statement_sha256": "b4dd282b3f734c1ea39e8564110893be6c69b7b51ee3408790c28d5662e34cb3"
+    },
+    {
+      "name": "FranklUnionClosed.ag23_isFC",
+      "statement": "FranklUnionClosed.IsFC FranklUnionClosed.ag23Blocks",
+      "statement_sha256": "c6897b034bac1a9160f2da3ce2bae4787d5f9df5d66214b1fad0fe73de317d8c"
+    },
+    {
+      "name": "FranklUnionClosed.ag23_is_steiner_triple_system",
+      "statement": "FranklUnionClosed.ag23Blocks.card = 12 ∧ (∀ L ∈ FranklUnionClosed.ag23Blocks, L.card = 3 ∧ (∑ i ∈ L, ↑i / 3) % 3 = 0 ∧ (∑ i ∈ L, ↑i % 3) % 3 = 0) ∧ ∀ (a b : Fin 9), a ≠ b → {L ∈ FranklUnionClosed.ag23Blocks | a ∈ L ∧ b ∈ L}.card = 1",
+      "statement_sha256": "a9871076a723d944d6df07cb0977c502dbe43d4d65fb3b2a0cbae2dd972b8d67",
+      "statement_typed": "FranklUnionClosed.ag23Blocks.card = 12 ∧ (∀ L ∈ FranklUnionClosed.ag23Blocks, L.card = 3 ∧ (∑ i ∈ L, (↑i : ℕ) / 3) % 3 = 0 ∧ (∑ i ∈ L, (↑i : ℕ) % 3) % 3 = 0) ∧ ∀ (a b : Fin 9), a ≠ b → {L ∈ FranklUnionClosed.ag23Blocks | a ∈ L ∧ b ∈ L}.card = 1"
+    },
+    {
+      "name": "FranklUnionClosed.all_universe_minimality_19",
+      "statement": "∀ {W : Type u_1} [inst : DecidableEq W] {F : Finset (Finset (Fin 3 ⊕ W))},\n  FranklUnionClosed.IsFCExtension (FranklUnionClosed.baseMin 3) F →\n    (∀ (i : Fin 3), 2 * FranklUnionClosed.elementFreq F (Sum.inl i) < F.card) →\n      FranklUnionClosed.fiber F ∅ = FranklUnionClosed.baseMin 3 ∧\n        have Zmax := (FranklUnionClosed.pureTrace F).biUnion id;\n        Zmax ∈ FranklUnionClosed.pureTrace F ∧ Zmax ≠ ∅ ∧ FranklUnionClosed.fiber F Zmax = Finset.univ ∧ 3 ≤ {Y ∈ FranklUnionClosed.traceFamily F | FranklUnionClosed.twoS3 (FranklUnionClosed.fiber F Y) < 0}.card ∧ 19 ≤ F.card",
+      "statement_sha256": "44839f001970c58d8ea5455ba5cf1710b3df53643bbc08e7fa9fa2cdcd735260"
+    },
+    {
+      "name": "FranklUnionClosed.b7Closure_generated",
+      "statement": "∀ (F : Finset (Finset (Fin 5))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → FranklUnionClosed.b7Triples ⊆ F → FranklUnionClosed.b7Closure ⊆ F",
+      "statement_sha256": "aa24c22e57d3016cbfcb17d4e97b2925d9b3a76db3e5ecc352ff6bd5d98970ee"
+    },
+    {
+      "name": "FranklUnionClosed.b7Closure_isUnionClosed",
+      "statement": "FranklUnionClosed.IsUnionClosed FranklUnionClosed.b7Closure",
+      "statement_sha256": "09b37729f309b127c1d1a06e5ee05b484077c512530f6abf43ae89e6db1fd85d"
+    },
+    {
+      "name": "FranklUnionClosed.b7Triples_card",
+      "statement": "FranklUnionClosed.b7Triples.card = 7",
+      "statement_sha256": "6d1a0bcf9efe12285cd88e99ff354e85c11e68980d686ec54d99b8ebebf48542"
+    },
+    {
+      "name": "FranklUnionClosed.b7_hasExactModValue",
+      "statement": "FranklUnionClosed.HasExactModValue FranklUnionClosed.b7Closure (41 / 83)",
+      "statement_sha256": "adbea63f028b525b4a4574f2d31f895c035fd49e9049f447af8af5a32ff525cf"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "FranklUnionClosed.baseMin_hasExactModValue",
+      "statement": "∀ {k : ℕ}, 2 ≤ k → FranklUnionClosed.HasExactModValue (FranklUnionClosed.baseMin k) (2 / (↑k + 2))",
+      "statement_sha256": "5f8648dbaf909ee1bf52336b38ee024013d0d3567fb701977c694dd466fff046",
+      "statement_typed": "∀ {k : ℕ}, 2 ≤ k → FranklUnionClosed.HasExactModValue (FranklUnionClosed.baseMin k) (2 / ((↑k : ℚ) + 2))"
+    },
+    {
+      "name": "FranklUnionClosed.baseMin_ucmPlusUpperBound_full",
+      "statement": "∀ {k : ℕ}, 2 ≤ k → FranklUnionClosed.UCMPlusUpperBound (FranklUnionClosed.baseMin k) (2 ^ (k - 1) / (2 ^ k - 1))",
+      "statement_sha256": "85b7d22b1fc7f47e06524efa9c686d1182c7852d94bff44e82adcc48f5ac6c85"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "FranklUnionClosed.baseMin_ucmPlusUpperBound_subcube",
+      "statement": "∀ {k m : ℕ}, 2 ≤ k → 1 ≤ m → m < k → FranklUnionClosed.UCMPlusUpperBound (FranklUnionClosed.baseMin k) ((↑m * 2 ^ (m - 1) + ↑k) / (↑k * 2 ^ m))",
+      "statement_sha256": "d38438eff57ddc5a57a6e86035f394976d79c8e284e54d96593a9762ce975192",
+      "statement_typed": "∀ {k m : ℕ}, 2 ≤ k → 1 ≤ m → m < k → FranklUnionClosed.UCMPlusUpperBound (FranklUnionClosed.baseMin k) (((↑m : ℚ) * 2 ^ (m - 1) + (↑k : ℚ)) / ((↑k : ℚ) * 2 ^ m))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "FranklUnionClosed.baseMin_ucmUpperBound_subcube",
+      "statement": "∀ {k m : ℕ}, 2 ≤ k → 1 ≤ m → m < k → FranklUnionClosed.UCMUpperBound (FranklUnionClosed.baseMin k) ((↑m * 2 ^ (m - 1) + ↑k) / (↑k * (2 ^ m + 1)))",
+      "statement_sha256": "9ab6470926e72c0c202c8d2eb9fcdad592591dd2223db83c1d825fb5939f63a2",
+      "statement_typed": "∀ {k m : ℕ}, 2 ≤ k → 1 ≤ m → m < k → FranklUnionClosed.UCMUpperBound (FranklUnionClosed.baseMin k) (((↑m : ℚ) * 2 ^ (m - 1) + (↑k : ℚ)) / ((↑k : ℚ) * (2 ^ m + 1)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "FranklUnionClosed.baseMin_unique_mod_minimizer",
+      "statement": "∀ {k : ℕ}, 3 ≤ k → ∀ {B : Finset (Finset (Fin k))}, FranklUnionClosed.IsUnionClosed B → ∅ ∈ B → FranklUnionClosed.familyUniverse B = Finset.univ → B ≠ FranklUnionClosed.baseMin k → FranklUnionClosed.ModLowerBound B (2 / (↑k + 2) + 1 / (↑k * (↑k + 2) * 2 ^ k)) ∧ ¬FranklUnionClosed.HasExactModValue B (2 / (↑k + 2))",
+      "statement_sha256": "fc053b435b74d9db480ace2f6e8bcdf646c75e662b3f5e876a5d2abde6f17696",
+      "statement_typed": "∀ {k : ℕ}, 3 ≤ k → ∀ {B : Finset (Finset (Fin k))}, FranklUnionClosed.IsUnionClosed B → ∅ ∈ B → FranklUnionClosed.familyUniverse B = Finset.univ → B ≠ FranklUnionClosed.baseMin k → FranklUnionClosed.ModLowerBound B (2 / ((↑k : ℚ) + 2) + 1 / ((↑k : ℚ) * ((↑k : ℚ) + 2) * 2 ^ k)) ∧ ¬FranklUnionClosed.HasExactModValue B (2 / ((↑k : ℚ) + 2))"
+    },
+    {
+      "name": "FranklUnionClosed.cStar_lt_half",
+      "statement": "∀ {d : ℕ}, 3 ≤ d → FranklUnionClosed.cStar d < 1 / 2",
+      "statement_sha256": "9a29884ff54be88d675a3c562d25e06b22736bc7d5dde431853e771d24b680da"
+    },
+    {
+      "name": "FranklUnionClosed.eight_triples_fin5_modLowerBound_half",
+      "statement": "∀ {T B : Finset (Finset (Fin 5))}, (∀ S ∈ T, S.card = 3) → T.card = 8 → T ⊆ B → FranklUnionClosed.IsUnionClosed B → FranklUnionClosed.ModLowerBound B (1 / 2)",
+      "statement_sha256": "55808d701a12f0e66d2beb4a2e7e983ca6d68887333cf970f82687a3415bd225"
+    },
+    {
+      "name": "FranklUnionClosed.fanoClosure_generated",
+      "statement": "∀ (F : Finset (Finset (Fin 7))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → FranklUnionClosed.fanoBlocks ⊆ F → FranklUnionClosed.fanoClosure ⊆ F",
+      "statement_sha256": "e35cb40c8558f340e210b1ef5caa2931a52a7563f5033bf574601c77702bc6b9"
+    },
+    {
+      "name": "FranklUnionClosed.fanoClosure_isUnionClosed",
+      "statement": "FranklUnionClosed.IsUnionClosed FranklUnionClosed.fanoClosure",
+      "statement_sha256": "78fdc19b2088a90ada6c71e5ae82fa7d774faaafb3d91096f6a4dd9a3879d519"
+    },
+    {
+      "name": "FranklUnionClosed.fano_basic_counts",
+      "statement": "FranklUnionClosed.fanoBlocks.card = 7 ∧ FranklUnionClosed.fanoClosure.card = 37 ∧ {S ∈ FranklUnionClosed.fanoClosure | S.card = 4}.card = 0 ∧ FranklUnionClosed.fanoCut121.card = 121",
+      "statement_sha256": "68c9dc5f318c75dd9e6e8be0ffa62627a9a87db4a7e75b3a9ed751c0b26cedf6"
+    },
+    {
+      "name": "FranklUnionClosed.fano_hasExactModValue",
+      "statement": "FranklUnionClosed.HasExactModValue FranklUnionClosed.fanoClosure (60 / 121)",
+      "statement_sha256": "6bf725e60795cf9c994979ac70b3f9e872fc4ff014f7b4a51d620b20f1b2e756"
+    },
+    {
+      "name": "FranklUnionClosed.fano_hasExactUCMValue",
+      "statement": "FranklUnionClosed.HasExactUCMValue FranklUnionClosed.fanoClosure (1 / 2)",
+      "statement_sha256": "a33231e66115eb2391d5ebc55360e96cf10fc8bd51636b56099b751673863487"
+    },
+    {
+      "name": "FranklUnionClosed.fano_isFC",
+      "statement": "FranklUnionClosed.IsFC FranklUnionClosed.fanoBlocks",
+      "statement_sha256": "40a638db062370cf9abb425263891edb4bb9b5e08d210cff765adbf7cf407682"
+    },
+    {
+      "name": "FranklUnionClosed.fcMod_3_4_exact",
+      "statement": "(∃ (T : Finset (Finset (Fin 4))) (B : Finset (Finset (Fin 4))), (∀ S ∈ T, S.card = 3) ∧ T.card = 3 ∧ T ⊆ B ∧ ∅ ∈ B ∧ FranklUnionClosed.IsUnionClosed B ∧ (∀ (F : Finset (Finset (Fin 4))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → T ⊆ F → B ⊆ F) ∧ ¬FranklUnionClosed.ModLowerBound B (1 / 2)) ∧ ∀ (T B : Finset (Finset (Fin 4))), (∀ S ∈ T, S.card = 3) → T.card = 4 → T ⊆ B → ∅ ∈ B → FranklUnionClosed.IsUnionClosed B → FranklUnionClosed.ModLowerBound B (1 / 2)",
+      "statement_sha256": "ec6a372ed8c2cddac040c8c19ddf7c97e51ccf10fb7a9ad9ecf7c42f373c97e9"
+    },
+    {
+      "name": "FranklUnionClosed.fcMod_3_5_exact",
+      "statement": "(FranklUnionClosed.b7Triples.card = 7 ∧ (∀ S ∈ FranklUnionClosed.b7Triples, S.card = 3) ∧ FranklUnionClosed.HasExactModValue FranklUnionClosed.b7Closure (41 / 83) ∧ ¬FranklUnionClosed.ModLowerBound FranklUnionClosed.b7Closure (1 / 2)) ∧ ∀ (T B : Finset (Finset (Fin 5))), (∀ S ∈ T, S.card = 3) → T.card = 8 → T ⊆ B → FranklUnionClosed.IsUnionClosed B → FranklUnionClosed.ModLowerBound B (1 / 2)",
+      "statement_sha256": "233c1b8e262a4d1fc53435551f0be993c172d46e34aface03447ad14226d43f7"
+    },
+    {
+      "name": "FranklUnionClosed.fcMod_3_quadratic_separation",
+      "statement": "∀ {k : ℕ}, 3 ≤ k → ∃ (T : Finset (Finset (Fin k))) (B : Finset (Finset (Fin k))), (∀ S ∈ T, S.card = 3) ∧ T.card = (k - 1).choose 2 ∧ T ⊆ B ∧ ∅ ∈ B ∧ FranklUnionClosed.IsUnionClosed B ∧ (∀ (F : Finset (Finset (Fin k))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → T ⊆ F → B ⊆ F) ∧ ¬FranklUnionClosed.ModLowerBound B (1 / 2)",
+      "statement_sha256": "f5f62c02d8eec3276f84ed8004d87dd043e0848b38864375f7a9acb0dc7ee2f9"
+    },
+    {
+      "name": "FranklUnionClosed.fiberCard_mono_on_pureTrace",
+      "statement": "∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {F : Finset (Finset (Fin k ⊕ W))}, FranklUnionClosed.IsUnionClosed F → ∀ {Y₁ Y₂ : Finset W}, Y₁ ∈ FranklUnionClosed.pureTrace F → Y₂ ∈ FranklUnionClosed.pureTrace F → Y₁ ⊆ Y₂ → (FranklUnionClosed.fiber F Y₁).card ≤ (FranklUnionClosed.fiber F Y₂).card",
+      "statement_sha256": "f9b4ca9b468fdb0e7ce0eaea7824a6981a99a7a7f42ed84e7e9466b3dc379ada"
+    },
+    {
+      "name": "FranklUnionClosed.fiber_subset_union_pureTrace",
+      "statement": "∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {F : Finset (Finset (Fin k ⊕ W))}, FranklUnionClosed.IsUnionClosed F → ∀ {Y Z : Finset W}, Y ∈ FranklUnionClosed.traceFamily F → Z ∈ FranklUnionClosed.pureTrace F → Y ∪ Z ∈ FranklUnionClosed.traceFamily F ∧ FranklUnionClosed.fiber F Y ⊆ FranklUnionClosed.fiber F (Y ∪ Z) ∧ (FranklUnionClosed.fiber F Y).card ≤ (FranklUnionClosed.fiber F (Y ∪ Z)).card",
+      "statement_sha256": "1e95cde34c0b17cbac04e308df6a85a9e554a1d1af2368979c98848a9763a18a"
+    },
+    {
+      "name": "FranklUnionClosed.frankl_three_formulations_equiv",
+      "statement": "∀ (α : Type u_1) [inst : DecidableEq α], ((∀ (F : Finset (Finset α)), FranklUnionClosed.IsUnionClosed F → (∃ A ∈ F, A.Nonempty) → FranklUnionClosed.SatisfiesFrankl F) ↔ ∀ (F : Finset (Finset α)), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → 2 ≤ F.card → FranklUnionClosed.SatisfiesFrankl F) ∧ ((∀ (F : Finset (Finset α)), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → 2 ≤ F.card → FranklUnionClosed.SatisfiesFrankl F) ↔ ∀ (F : Finset (Finset α)), FranklUnionClosed.IsUnionClosed F → F.Nonempty → ∅ ∉ F → ∃ x ∈ FranklUnionClosed.familyUniverse F, F.card < 2 * FranklUnionClosed.elementFreq F x)",
+      "statement_sha256": "51595b7f6b784e818e33a474ea52b76c2719d3a39a216140d435defe52b95da0"
+    },
+    {
+      "name": "FranklUnionClosed.isFC_iff_of_generated",
+      "statement": "∀ {k : ℕ} {B_raw B : Finset (Finset (Fin k))}, B_raw ⊆ B → (∀ (F : Finset (Finset (Fin k))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → B_raw ⊆ F → B ⊆ F) → (FranklUnionClosed.IsFC B_raw ↔ FranklUnionClosed.IsFC B)",
+      "statement_sha256": "e1ed2b0336333239a1d8ac5330441eb67cc567f9524f7661740a9f10484975ee"
+    },
+    {
+      "name": "FranklUnionClosed.isFC_insert_empty_iff",
+      "statement": "∀ {k : ℕ} (B : Finset (Finset (Fin k))), FranklUnionClosed.IsFC (insert ∅ B) ↔ FranklUnionClosed.IsFC B",
+      "statement_sha256": "d63c51f291150c9c7738c827dae45f6a64c036fd2cc8c53c728db6c052e9ad06"
+    },
+    {
+      "name": "FranklUnionClosed.isFC_of_modLowerBound_half",
+      "statement": "∀ {k : ℕ} {B : Finset (Finset (Fin k))}, FranklUnionClosed.ModLowerBound B (1 / 2) → FranklUnionClosed.IsFC B",
+      "statement_sha256": "60587d6444742dc3723ddef0a05796dc10dd22359462a385dd176b4d2bb2aef9"
+    },
+    {
+      "name": "FranklUnionClosed.isFC_of_ucmLowerBound_half",
+      "statement": "∀ {k : ℕ} {B : Finset (Finset (Fin k))}, FranklUnionClosed.UCMLowerBound B (1 / 2) → FranklUnionClosed.IsFC B",
+      "statement_sha256": "a4a35af4a1a9ec101f73570272a0b221334f13020982c78c21d883a66769df6a"
+    },
+    {
+      "name": "FranklUnionClosed.isFC_permFamily_iff",
+      "statement": "∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (B : Finset (Finset (Fin k))), FranklUnionClosed.IsFC (FranklUnionClosed.permFamily σ B) ↔ FranklUnionClosed.IsFC B",
+      "statement_sha256": "762ac9c5875c1501d8c4a2647d9814a0f21f42bd9829d4b882029207ab9bf57a"
+    },
+    {
+      "name": "FranklUnionClosed.k2_spanning_base_mod_tie",
+      "statement": "∀ {B : Finset (Finset (Fin 2))}, FranklUnionClosed.IsUnionClosed B → ∅ ∈ B → FranklUnionClosed.familyUniverse B = Finset.univ → FranklUnionClosed.HasExactModValue B (1 / 2)",
+      "statement_sha256": "91c3a15a4ce9048900a42287100132f105674dab530f227469a8da94e000cd31"
+    },
+    {
+      "name": "FranklUnionClosed.k3_seesaw_constant_fraction",
+      "statement": "∀ {W : Type u_1} [inst : DecidableEq W] {F : Finset (Finset (Fin 3 ⊕ W))}, FranklUnionClosed.IsFCExtension (FranklUnionClosed.baseMin 3) F → (∀ (i : Fin 3), 2 * FranklUnionClosed.elementFreq F (Sum.inl i) < F.card) → 9 * F.card < 16 * FranklUnionClosed.M0 F ∧ 9 * F.card < 128 * (FranklUnionClosed.pureTrace F).card",
+      "statement_sha256": "68c6c7da84eaee7c03e92d0cb666ec1a5abd03b755171b08c7bb1065605100ea"
+    },
+    {
+      "name": "FranklUnionClosed.k5_coatoms_isFC",
+      "statement": "FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.upperLayer 5 4) (1 / 2) ∧ FranklUnionClosed.IsFC (FranklUnionClosed.upperLayer 5 4)",
+      "statement_sha256": "7ce5b8a7b5064ed5a092f2864f58dabf82180a14c7b0e76738c4235774f4be8a"
+    },
+    {
+      "name": "FranklUnionClosed.k6_coatoms_not_isFC",
+      "statement": "(∀ (j : Fin 6), FranklUnionClosed.IsUCM (FranklUnionClosed.upperLayer 6 5) (FranklUnionClosed.moduleA38 j) ∧ (FranklUnionClosed.moduleA38 j).card = 38) ∧ ∑ j : Fin 6, (FranklUnionClosed.moduleA38 j).card = 228 ∧ (∀ (i : Fin 6), ∑ j : Fin 6, FranklUnionClosed.elementFreq (FranklUnionClosed.moduleA38 j) i = 111) ∧ FranklUnionClosed.UCMUpperBound (FranklUnionClosed.upperLayer 6 5) (37 / 76) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.upperLayer 6 5)",
+      "statement_sha256": "6d58726df6e395e3364aa5a39ac63619ed9e6505d91ba12ba30ded286c0470e3"
+    },
+    {
+      "name": "FranklUnionClosed.k8Closure25_generated",
+      "statement": "∀ {H : Finset (Finset (Fin 8))}, (∀ e ∈ H, e.card = 2) → H.card = 3 → ∀ (F : Finset (Finset (Fin 8))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → FranklUnionClosed.k8SixSets H ⊆ F → FranklUnionClosed.k8Closure25 H ⊆ F",
+      "statement_sha256": "f11a9db0d956756393a25f918e4708bbc6206fb5f4ab4a4e0d0d640704b1cd22"
+    },
+    {
+      "name": "FranklUnionClosed.k8Closure25_isUnionClosed",
+      "statement": "∀ {H : Finset (Finset (Fin 8))}, (∀ e ∈ H, e.card = 2) → FranklUnionClosed.IsUnionClosed (FranklUnionClosed.k8Closure25 H)",
+      "statement_sha256": "28b57686af58bf92a7442bcaa10aabfe5cfbeacc9e83e6a308cfdb05609e7298"
+    },
+    {
+      "name": "FranklUnionClosed.k8_all_25_sixSets_not_isFC",
+      "statement": "∀ {T : Finset (Finset (Fin 8))}, (∀ S ∈ T, S.card = 6) → T.card = 25 → ¬FranklUnionClosed.IsFC T",
+      "statement_sha256": "47b92940cc37e8314743341ef6742c5bfe62fb78e3163814b8102d34b6a23a8e"
+    },
+    {
+      "name": "FranklUnionClosed.k8_eight_coatom_only_suffices",
+      "statement": "¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8Graph3K2) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphP3K2) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphK13) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphP4) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphK3)",
+      "statement_sha256": "035de3e9ce28f89242c890c44ffbcefd3fb0f325b170bef42fd3e39743c9cbd4"
+    },
+    {
+      "name": "FranklUnionClosed.k8_five_orbits_farkas_certs",
+      "statement": "(FranklUnionClosed.UCMUpperBound (FranklUnionClosed.k8Closure25 FranklUnionClosed.k8Graph3K2) (2369 / 4741) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8Graph3K2)) ∧ (FranklUnionClosed.UCMUpperBound (FranklUnionClosed.k8Closure25 FranklUnionClosed.k8GraphP3K2) (2959 / 5922) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphP3K2)) ∧ (FranklUnionClosed.UCMUpperBound (FranklUnionClosed.k8Closure25 FranklUnionClosed.k8GraphK13) (987 / 1975) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphK13)) ∧ (FranklUnionClosed.UCMUpperBound (FranklUnionClosed.k8Closure25 FranklUnionClosed.k8GraphP4) (893 / 1787) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphP4)) ∧ FranklUnionClosed.UCMUpperBound (FranklUnionClosed.k8Closure25 FranklUnionClosed.k8GraphK3) (2707 / 5420) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.k8SixSets FranklUnionClosed.k8GraphK3)",
+      "statement_sha256": "0316068f930861085184efcb10229751402d53251f2b6ec23ba744dbbe398cec"
+    },
+    {
+      "name": "FranklUnionClosed.k8_three_edge_graph_classification",
+      "statement": "∀ {H : Finset (Finset (Fin 8))}, (∀ e ∈ H, e.card = 2) → H.card = 3 → ∃ (σ : Equiv.Perm (Fin 8)), FranklUnionClosed.permFamily σ FranklUnionClosed.k8Graph3K2 = H ∨ FranklUnionClosed.permFamily σ FranklUnionClosed.k8GraphP3K2 = H ∨ FranklUnionClosed.permFamily σ FranklUnionClosed.k8GraphK13 = H ∨ FranklUnionClosed.permFamily σ FranklUnionClosed.k8GraphP4 = H ∨ FranklUnionClosed.permFamily σ FranklUnionClosed.k8GraphK3 = H",
+      "statement_sha256": "e4f3ae5accfa0e410f8e1eda00a8d6a4244a4bfe70c4c04ddaba47a6735cda06"
+    },
+    {
+      "name": "FranklUnionClosed.k9_moduleA293_comparison",
+      "statement": "∀ (shift : Fin 9), (FranklUnionClosed.moduleA293 shift).card = 293 ∧ (FranklUnionClosed.moduleA173 shift).card + 120 = (FranklUnionClosed.moduleA293 shift).card ∧ 431 / 879 < 86 / 173 ∧ 86 / 173 < 1 / 2",
+      "statement_sha256": "f60da1b20c83e2450c27e1018bf8adec5279f7b41a73d8b5ef705303261d95f1"
+    },
+    {
+      "name": "FranklUnionClosed.k9_u79_moduleA173_refutation",
+      "statement": "(∀ (shift : Fin 9), FranklUnionClosed.IsUCM (FranklUnionClosed.upperLayer 9 7) (FranklUnionClosed.moduleA173 shift) ∧ (FranklUnionClosed.moduleA173 shift).card = 173) ∧ ∑ shift : Fin 9, (FranklUnionClosed.moduleA173 shift).card = 1557 ∧ (∀ (i : Fin 9), ∑ shift : Fin 9, FranklUnionClosed.elementFreq (FranklUnionClosed.moduleA173 shift) i = 774) ∧ FranklUnionClosed.UCMUpperBound (FranklUnionClosed.upperLayer 9 7) (86 / 173) ∧ ¬FranklUnionClosed.IsFC (FranklUnionClosed.upperLayer 9 7) ∧ ¬FranklUnionClosed.IsFC (Finset.powersetCard 7 Finset.univ)",
+      "statement_sha256": "b8ea1177951245bb2507fcf455fadfe6cee2ce6117443e94fc407bbb4fc3472a"
+    },
+    {
+      "name": "FranklUnionClosed.minima_spectrum_k2_to_k8",
+      "statement": "(FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 2) (1 / 2) ∧ FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 2) (2 / 3)) ∧ (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 3) (4 / 9) ∧ FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 3) (4 / 7)) ∧ (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 4) (2 / 5) ∧ FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 4) (1 / 2)) ∧ (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 5) (9 / 25) ∧ FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 5) (17 / 40)) ∧ (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 6) (1 / 3) ∧ FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 6) (3 / 8)) ∧ (FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 7) (19 / 63) ∧ FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 7) (19 / 56)) ∧ FranklUnionClosed.HasExactUCMValue (FranklUnionClosed.baseMin 8) (5 / 18) ∧ FranklUnionClosed.HasExactUCMPlusValue (FranklUnionClosed.baseMin 8) (5 / 16)",
+      "statement_sha256": "41900d94385ab0fac74f0a0819cef7114fb5887ad944b980ce0a8b8a1647a797"
+    },
+    {
+      "name": "FranklUnionClosed.modLowerBound_of_picardFlow",
+      "statement": "∀ {k : ℕ} {B : Finset (Finset (Fin k))} (w : Fin k → ℚ), FranklUnionClosed.IsWeightSimplex w → ∀ (τ : ℚ) (f : Finset (Fin k) → Finset (Fin k) → ℚ), (∀ (S T : Finset (Fin k)), 0 ≤ f S T) → (∀ (S T : Finset (Fin k)), f S T ≠ 0 → ∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsMod B A → S ∈ A → T ∈ A) → (∀ (S : Finset (Fin k)), 0 ≤ FranklUnionClosed.setWeight w S - τ + ∑ T : Finset (Fin k), f S T - ∑ T : Finset (Fin k), f T S) → FranklUnionClosed.ModLowerBound B τ",
+      "statement_sha256": "b2455b33e6ee1f2eee773fe522fa0172db8fed19240dc34b6115ff78506a55e3"
+    },
+    {
+      "name": "FranklUnionClosed.not_isFC_of_farkas_ucm",
+      "statement": "∀ {k : ℕ} {ι : Type u_1} (s : Finset ι) {B : Finset (Finset (Fin k))}, FranklUnionClosed.IsUnionClosed B → ∀ (M : ι → Finset (Finset (Fin k))) (lam : ι → ℕ), (∀ r ∈ s, lam r ≠ 0 → FranklUnionClosed.IsUCM B (M r)) → (∀ (i : Fin k), 2 * ∑ r ∈ s, lam r * FranklUnionClosed.elementFreq (M r) i < ∑ r ∈ s, lam r * (M r).card) → ¬FranklUnionClosed.IsFC B",
+      "statement_sha256": "b53f8be9d868dcf88c6cc1fb19e5b9b4226e8d7551edbbed6fd0090a72d65212"
+    },
+    {
+      "name": "FranklUnionClosed.pairwise_excess_k3_forces_empty_and_singleton",
+      "statement": "∀ {A : Finset (Finset (Fin 3))}, Finset.univ ∈ A → ∀ {j1 j2 j3 : Fin 3}, j1 ≠ j2 → j1 ≠ j3 → j2 ≠ j3 → FranklUnionClosed.twoE3 A j1 + FranklUnionClosed.twoE3 A j2 < 0 → ∅ ∈ A ∧ {j3} ∈ A",
+      "statement_sha256": "86d976ca69f84385ed5443df3cf5e3cdd5c60a3f4f69c8a9b9859eec0008ac75"
+    },
+    {
+      "name": "FranklUnionClosed.picard_fc_of_contains_middle_layer",
+      "statement": "∀ {k : ℕ}, 2 ≤ k → ∀ {B : Finset (Finset (Fin k))}, FranklUnionClosed.IsUnionClosed B → ∅ ∈ B → (∀ (S : Finset (Fin k)), S.card = k / 2 + 1 → S ∈ B) → FranklUnionClosed.HasExactModValue B (1 / 2) ∧ FranklUnionClosed.IsFC B",
+      "statement_sha256": "a6cb9b559eb9a370ee004404b4dffeadbfab78ec3a53c460ade0c7be8eba61f2"
+    },
+    {
+      "name": "FranklUnionClosed.pureTrace_isUnionClosed",
+      "statement": "∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {F : Finset (Finset (Fin k ⊕ W))}, FranklUnionClosed.IsUnionClosed F → FranklUnionClosed.IsUnionClosed (FranklUnionClosed.pureTrace F)",
+      "statement_sha256": "7dbeb73c268cee3b436f5d435cbbce63f6f1596483bddab640100507b6ce2fab"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "FranklUnionClosed.pureTrace_upset_layer_cake",
+      "statement": "∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {F : Finset (Finset (Fin k ⊕ W))}, FranklUnionClosed.IsUnionClosed F → ∀ (S_W : Finset W) (v : W → ℚ), (∀ w ∈ S_W, 0 ≤ v w) → (∀ (U : Finset (Finset W)), U.Nonempty → FranklUnionClosed.IsUpset (FranklUnionClosed.pureTrace F) U → 1 / 2 * ↑U.card ≤ ∑ w ∈ S_W, v w * ↑(FranklUnionClosed.elementFreq U w)) → 1 / 2 * ↑(FranklUnionClosed.M0 F) ≤ ∑ w ∈ S_W, v w * ∑ Y ∈ FranklUnionClosed.pureTrace F with w ∈ Y, ↑(FranklUnionClosed.fiber F Y).card ∧ 1 / 2 * ↑(FranklUnionClosed.M0 F) ≤ ∑ w ∈ S_W, v w * ↑(FranklUnionClosed.elementFreq F (Sum.inr w))",
+      "statement_sha256": "bafbec80d8042c2ea658a769227843b07991ecf70fb2160bb9c0e800c769918d",
+      "statement_typed": "∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {F : Finset (Finset (Fin k ⊕ W))}, FranklUnionClosed.IsUnionClosed F → ∀ (S_W : Finset W) (v : W → ℚ), (∀ w ∈ S_W, 0 ≤ v w) → (∀ (U : Finset (Finset W)), U.Nonempty → FranklUnionClosed.IsUpset (FranklUnionClosed.pureTrace F) U → 1 / 2 * (↑U.card : ℚ) ≤ ∑ w ∈ S_W, v w * (↑(FranklUnionClosed.elementFreq U w) : ℚ)) → 1 / 2 * (↑(FranklUnionClosed.M0 F) : ℚ) ≤ ∑ w ∈ S_W, v w * ∑ Y ∈ FranklUnionClosed.pureTrace F with w ∈ Y, (↑(FranklUnionClosed.fiber F Y).card : ℚ) ∧ 1 / 2 * (↑(FranklUnionClosed.M0 F) : ℚ) ≤ ∑ w ∈ S_W, v w * (↑(FranklUnionClosed.elementFreq F (Sum.inr w)) : ℚ)"
+    },
+    {
+      "name": "FranklUnionClosed.spanning_base_monotone",
+      "statement": "∀ {k : ℕ} {B : Finset (Finset (Fin k))}, FranklUnionClosed.IsUnionClosed B → ∅ ∈ B → FranklUnionClosed.familyUniverse B = Finset.univ → (∀ (c : ℚ), FranklUnionClosed.ModLowerBound (FranklUnionClosed.baseMin k) c → FranklUnionClosed.ModLowerBound B c) ∧ (∀ (c : ℚ), FranklUnionClosed.UCMLowerBound (FranklUnionClosed.baseMin k) c → FranklUnionClosed.UCMLowerBound B c) ∧ ∀ (c : ℚ), FranklUnionClosed.UCMPlusLowerBound (FranklUnionClosed.baseMin k) c → FranklUnionClosed.UCMPlusLowerBound B c",
+      "statement_sha256": "5ac6f6ceaa32bb2cdc42bcf2056e767087c099fafddf31c9b24ffc236eb838e4"
+    },
+    {
+      "name": "FranklUnionClosed.star3Closure_generated",
+      "statement": "∀ (d : ℕ) (F : Finset (Finset (Fin (d + 1)))), FranklUnionClosed.IsUnionClosed F → ∅ ∈ F → FranklUnionClosed.star3 d ⊆ F → FranklUnionClosed.star3Closure d ⊆ F",
+      "statement_sha256": "cab9155bc657515391f1944b33d2253da70e034bc7216670f0bcb9effd142e16"
+    },
+    {
+      "name": "FranklUnionClosed.star3Closure_isUnionClosed",
+      "statement": "∀ (d : ℕ), FranklUnionClosed.IsUnionClosed (FranklUnionClosed.star3Closure d)",
+      "statement_sha256": "b81f6c11ded27f1bef02b74ac4db4bec6f8ab2fbc6d64e45a0b7e5e0917a9099"
+    },
+    {
+      "name": "FranklUnionClosed.star3_card",
+      "statement": "∀ (d : ℕ), (FranklUnionClosed.star3 d).card = d.choose 2",
+      "statement_sha256": "8868b019a86cedda75c802db0a84a2927bda9ac4090017764a8feb1b51d1fe52"
+    },
+    {
+      "name": "FranklUnionClosed.star3_exact_values_k4_to_k9",
+      "statement": "FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 3) (10 / 21) ∧ FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 4) (36 / 73) ∧ FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 5) (108 / 217) ∧ FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 6) (290 / 581) ∧ FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 7) (726 / 1453) ∧ FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure 8) (1736 / 3473)",
+      "statement_sha256": "5d0ccd6c7dc9c009b06b7a4e3afe42286d5210920dc8110948435beaad9136de"
+    },
+    {
+      "name": "FranklUnionClosed.star3_hasExactModValue",
+      "statement": "∀ {d : ℕ}, 3 ≤ d → FranklUnionClosed.HasExactModValue (FranklUnionClosed.star3Closure d) (FranklUnionClosed.cStar d)",
+      "statement_sha256": "e3b8e65b895a0f8659a105d11d1a91630bf7a150f7b0cc98e2958be4e31f1f0a"
+    },
+    {
+      "name": "FranklUnionClosed.steiner_sts7_vs_sts9_phase_transition",
+      "statement": "FranklUnionClosed.HasExactModValue FranklUnionClosed.fanoClosure (60 / 121) ∧ ¬FranklUnionClosed.ModLowerBound FranklUnionClosed.fanoClosure (1 / 2) ∧ FranklUnionClosed.HasExactUCMValue FranklUnionClosed.fanoClosure (1 / 2) ∧ FranklUnionClosed.IsFC FranklUnionClosed.fanoBlocks ∧ FranklUnionClosed.ag23Blocks.card = 12 ∧ FranklUnionClosed.HasExactModValue FranklUnionClosed.ag23Blocks (1 / 2) ∧ FranklUnionClosed.IsFC FranklUnionClosed.ag23Blocks",
+      "statement_sha256": "354b4572521c58399414b96ee71bc1e4e10bf58a9781b263681d2b3d2bd0820a"
+    },
+    {
+      "name": "FranklUnionClosed.sum_excess_nonneg_of_picardFlow",
+      "statement": "∀ {k : ℕ} {B : Finset (Finset (Fin k))} (e : Finset (Fin k) → ℚ) (f : Finset (Fin k) → Finset (Fin k) → ℚ), (∀ (S T : Finset (Fin k)), 0 ≤ f S T) → (∀ (S T : Finset (Fin k)), f S T ≠ 0 → ∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsMod B A → S ∈ A → T ∈ A) → (∀ (S : Finset (Fin k)), 0 ≤ e S + ∑ T : Finset (Fin k), f S T - ∑ T : Finset (Fin k), f T S) → ∀ {A : Finset (Finset (Fin k))}, FranklUnionClosed.IsMod B A → 0 ≤ ∑ S ∈ A, e S",
+      "statement_sha256": "7ba23bfa4fe139d526ff25245cd707181c9b09858edac5ce1d8643ec7b0b072e"
+    },
+    {
+      "name": "FranklUnionClosed.superlevel_isUpset_and_isUnionClosed",
+      "statement": "∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {F : Finset (Finset (Fin k ⊕ W))}, FranklUnionClosed.IsUnionClosed F → ∀ (t : ℕ), FranklUnionClosed.IsUpset (FranklUnionClosed.pureTrace F) (FranklUnionClosed.superlevel F t) ∧ FranklUnionClosed.IsUnionClosed (FranklUnionClosed.superlevel F t)",
+      "statement_sha256": "b435370056d4ca90148b603395880a299153fd649d24b62d2b3f253865eee4a4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "FranklUnionClosed.two_regime_seesaw_M0_lower",
+      "statement": "∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {B : Finset (Finset (Fin k))} {F : Finset (Finset (Fin k ⊕ W))}, FranklUnionClosed.IsFCExtension B F → ∀ {w : Fin k → ℚ}, FranklUnionClosed.IsWeightSimplex w → ∀ {c0 cPlus : ℚ}, (∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsUCM B A → c0 * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A) → (∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsUCMPlus B A → cPlus * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A) → (∀ (i : Fin k), 2 * FranklUnionClosed.elementFreq F (Sum.inl i) < F.card) → (cPlus - 1 / 2) * ↑F.card < (cPlus - c0) * ↑(FranklUnionClosed.M0 F)",
+      "statement_sha256": "c2b6fa2fd72d80230ab75a933de81979051fba7033f87cdbde94e7a0bba68d4c",
+      "statement_typed": "∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {B : Finset (Finset (Fin k))} {F : Finset (Finset (Fin k ⊕ W))}, FranklUnionClosed.IsFCExtension B F → ∀ {w : Fin k → ℚ}, FranklUnionClosed.IsWeightSimplex w → ∀ {c0 cPlus : ℚ}, (∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsUCM B A → c0 * (↑A.card : ℚ) ≤ FranklUnionClosed.weightedFreqSum w A) → (∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsUCMPlus B A → cPlus * (↑A.card : ℚ) ≤ FranklUnionClosed.weightedFreqSum w A) → (∀ (i : Fin k), 2 * FranklUnionClosed.elementFreq F (Sum.inl i) < F.card) → (cPlus - 1 / 2) * (↑F.card : ℚ) < (cPlus - c0) * (↑(FranklUnionClosed.M0 F) : ℚ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "FranklUnionClosed.two_regime_seesaw_bound",
+      "statement": "∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {B : Finset (Finset (Fin k))} {F : Finset (Finset (Fin k ⊕ W))}, FranklUnionClosed.IsFCExtension B F → ∀ {w : Fin k → ℚ} {c0 cPlus : ℚ}, (∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsUCM B A → c0 * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A) → (∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsUCMPlus B A → cPlus * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A) → c0 * ↑(FranklUnionClosed.M0 F) + cPlus * ↑(FranklUnionClosed.MPlus F) ≤ ∑ i : Fin k, w i * ↑(FranklUnionClosed.elementFreq F (Sum.inl i))",
+      "statement_sha256": "a0c3d06cd4bf58fd342da9a13bd099104e4c21a094c537657acf0a009e1ea181",
+      "statement_typed": "∀ {k : ℕ} {W : Type u_1} [inst : DecidableEq W] {B : Finset (Finset (Fin k))} {F : Finset (Finset (Fin k ⊕ W))}, FranklUnionClosed.IsFCExtension B F → ∀ {w : Fin k → ℚ} {c0 cPlus : ℚ}, (∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsUCM B A → c0 * (↑A.card : ℚ) ≤ FranklUnionClosed.weightedFreqSum w A) → (∀ (A : Finset (Finset (Fin k))), FranklUnionClosed.IsUCMPlus B A → cPlus * (↑A.card : ℚ) ≤ FranklUnionClosed.weightedFreqSum w A) → c0 * (↑(FranklUnionClosed.M0 F) : ℚ) + cPlus * (↑(FranklUnionClosed.MPlus F) : ℚ) ≤ ∑ i : Fin k, w i * (↑(FranklUnionClosed.elementFreq F (Sum.inl i)) : ℚ)"
+    },
+    {
+      "name": "FranklUnionClosed.ucm3_complete_spectrum",
+      "statement": "∀ (A : Finset (Finset (Fin 3))), FranklUnionClosed.IsUCM (FranklUnionClosed.baseMin 3) A → 4 * A.card ≤ 3 * ∑ S ∈ A, S.card ∧ (∅ ∉ A → 12 * A.card ≤ 7 * ∑ S ∈ A, S.card) ∧ -1 ≤ FranklUnionClosed.twoS3 A ∧ (FranklUnionClosed.twoS3 A < 0 → FranklUnionClosed.twoS3 A = -1 ∧ (A.card = 3 ∨ A.card = 5))",
+      "statement_sha256": "eb93772b6446eef5fd28f560cc5978623f1568b77f91a8d9332fc874eab8c234"
+    },
+    {
+      "name": "FranklUnionClosed.upperLayer_isFC",
+      "statement": "∀ {k r : ℕ}, 2 ≤ k → r ≤ k / 2 + 1 → FranklUnionClosed.IsFC (FranklUnionClosed.upperLayer k r)",
+      "statement_sha256": "7d4eba3e5805a7929551d3aaf2a5511947621bff9dcab8f796d323e79a46f26a"
+    },
+    {
+      "name": "FranklUnionClosed.upperLayer_picard_dichotomy",
+      "statement": "∀ {k r : ℕ}, 2 ≤ k → 1 ≤ r → r ≤ k → (FranklUnionClosed.ModLowerBound (FranklUnionClosed.upperLayer k r) (1 / 2) ↔ r ≤ k / 2 + 1)",
+      "statement_sha256": "470c51f7f0c9dbcadbe96956127fac259592f9f5f25583a7297ccbc858b6e06c"
+    },
+    {
+      "name": "FranklUnionClosed.upset_frankl_all_w3_bases",
+      "statement": "∀ {G0 : Finset (Finset (Fin 3))}, FranklUnionClosed.IsUnionClosed G0 → ∅ ∈ G0 → 2 ≤ G0.card → ∃ (a : Fin 3), ∀ (U : Finset (Finset (Fin 3))), FranklUnionClosed.IsUpset G0 U → U.card ≤ 2 * FranklUnionClosed.elementFreq U a",
+      "statement_sha256": "6a8e31071f72741afbd8b641906b8166552b7b7471bb4c5593c99d962362f7dd"
+    },
+    {
+      "name": "FranklUnionClosed.upset_frankl_all_w4_bases",
+      "statement": "∀ {G0 : Finset (Finset (Fin 4))}, FranklUnionClosed.IsUnionClosed G0 → ∅ ∈ G0 → 2 ≤ G0.card → ∃ (a : Fin 4), ∀ (U : Finset (Finset (Fin 4))), FranklUnionClosed.IsUpset G0 U → U.card ≤ 2 * FranklUnionClosed.elementFreq U a",
+      "statement_sha256": "060969b01c46306c97514e34784af63fd5bc744b94fef3a437fe428debae0175"
+    },
+    {
+      "name": "FranklUnionClosed.upset_frankl_boolean_cube",
+      "statement": "∀ {W : Type u_1} [inst : DecidableEq W] (W0 : Finset W) {y : W}, y ∈ W0 → ∀ {U : Finset (Finset W)}, FranklUnionClosed.IsUpset W0.powerset U → U.card ≤ 2 * FranklUnionClosed.elementFreq U y",
+      "statement_sha256": "66c329b382722f1c2cede6d52c49c2d2a20c7b41db5fed58705563606ed72702"
+    },
+    {
+      "name": "FranklUnionClosed.upset_frankl_card_universe_le_four",
+      "statement": "∀ {W : Type u_1} [inst : DecidableEq W] {G0 : Finset (Finset W)}, FranklUnionClosed.IsUnionClosed G0 → ∅ ∈ G0 → 2 ≤ G0.card → (FranklUnionClosed.familyUniverse G0).card ≤ 4 → ∃ a ∈ FranklUnionClosed.familyUniverse G0, ∀ (U : Finset (Finset W)), FranklUnionClosed.IsUpset G0 U → U.card ≤ 2 * FranklUnionClosed.elementFreq U a",
+      "statement_sha256": "722d75b7a9c9ae83e3290161cd3253d9c6c8ac30ba52678017e0cf99cefa06a5"
+    },
+    {
+      "name": "FranklUnionClosed.upset_frankl_of_singleton_mem",
+      "statement": "∀ {W : Type u_1} [inst : DecidableEq W] {G0 : Finset (Finset W)}, FranklUnionClosed.IsUnionClosed G0 → ∀ {a : W}, {a} ∈ G0 → ∀ {U : Finset (Finset W)}, FranklUnionClosed.IsUpset G0 U → U.card ≤ 2 * FranklUnionClosed.elementFreq U a",
+      "statement_sha256": "817cd785d68a3a56f04bbee79d7c583f468a438a375ea30e81ddd942ded1309b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "FranklUnionClosed.weightedAvg_ge_half_implies_frankl",
+      "statement": "∀ {k : ℕ} {w : Fin k → ℚ}, FranklUnionClosed.IsWeightSimplex w → ∀ {A : Finset (Finset (Fin k))}, 1 / 2 * ↑A.card ≤ FranklUnionClosed.weightedFreqSum w A → FranklUnionClosed.SatisfiesFranklOn A",
+      "statement_sha256": "61c5a7ef46ccf39ba96bd4e5a30420c9d14c20d2d20af2056b1237850615be91",
+      "statement_typed": "∀ {k : ℕ} {w : Fin k → ℚ}, FranklUnionClosed.IsWeightSimplex w → ∀ {A : Finset (Finset (Fin k))}, 1 / 2 * (↑A.card : ℚ) ≤ FranklUnionClosed.weightedFreqSum w A → FranklUnionClosed.SatisfiesFranklOn A"
+    },
+    {
+      "name": "FranklUnionClosed.witnessF19_certified",
+      "statement": "FranklUnionClosed.IsFCExtension (FranklUnionClosed.baseMin 3) FranklUnionClosed.witnessF19 ∧ FranklUnionClosed.witnessF19.card = 19 ∧ (∀ (i : Fin 3), FranklUnionClosed.elementFreq FranklUnionClosed.witnessF19 (Sum.inl i) = 9) ∧ ∀ (j : Fin 3), FranklUnionClosed.elementFreq FranklUnionClosed.witnessF19 (Sum.inr j) = 14",
+      "statement_sha256": "dd35a5ea2728999e99dfd36eae8f14f418f3b38be9564e3ecde93d8d71d82c4e"
+    },
+    {
+      "name": "FranklUnionClosed.witnessF21_certified",
+      "statement": "FranklUnionClosed.IsFCExtension (FranklUnionClosed.baseMin 3) FranklUnionClosed.witnessF21 ∧ FranklUnionClosed.witnessF21.card = 21 ∧ ∀ (i : Fin 3), FranklUnionClosed.elementFreq FranklUnionClosed.witnessF21 (Sum.inl i) = 10",
+      "statement_sha256": "d135c3d5d8a446d6058ed7a772f299c4ee757daa70c9d63be5e50951ac1947d1"
+    },
+    {
+      "name": "FranklUnionClosed.witnessF29_certified",
+      "statement": "FranklUnionClosed.IsFCExtension (FranklUnionClosed.baseMin 3) FranklUnionClosed.witnessF29 ∧ FranklUnionClosed.witnessF29.card = 29 ∧ (∀ (i : Fin 3), FranklUnionClosed.elementFreq FranklUnionClosed.witnessF29 (Sum.inl i) = 14) ∧ (FranklUnionClosed.fiber FranklUnionClosed.witnessF29 Finset.univ).card = 1 ∧ (FranklUnionClosed.fiber FranklUnionClosed.witnessF29 ((FranklUnionClosed.pureTrace FranklUnionClosed.witnessF29).biUnion id)).card = 8",
+      "statement_sha256": "0deca217453973c62c24d6bdabea0ac30519acff3d75fd5b8748b01f6db69322"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Frankl Union-Closed Picard-FC Theory: Upper-Layer Dichotomy, 3-Set Star Separation, Steiner Transition, Minimax Floors, and Cross-Fiber Seesaw Barriers",
+  "description": "Pure-kernel Lean 4 formalization over Mathlib v4.35.0 (frankl-union-closed; 78 compared theorems, 364 verified declarations across 10 of 10 main proved sub-claims, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "union-closed sets conjecture",
+    "Frankl-complete families",
+    "Picard closure",
+    "Farkas duality",
+    "Steiner triple systems"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/frankl-union-closed",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

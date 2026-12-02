@@ -1,0 +1,627 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "804ad6ea56f99acd9a2b9954a4b6a61c86cb1cacc01aa5a2df35f4a627047074",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "harness": "claude",
+  "definitions": [
+    {
+      "name": "FranklUnionClosed.HasExactModValue",
+      "english": "For k : ℕ (implicit), B : Finset (Finset (Fin k)) and c : ℚ, the proposition ModLowerBound B c ∧ ModUpperBound B c. Informally: c is simultaneously certified as a lower bound (some single weight simplex w makes every B-module A satisfy c·|A| ≤ Σ_i w_i·freq_A(i)) and as an upper bound (for every weight simplex some B-module A has Σ_i w_i·freq_A(i) ≤ c·|A|); so c is the exact max-min (attained) value of the weighted average frequency over B-modules. For k = 0 no weight simplex exists, so ModLowerBound fails and HasExactModValue is false."
+    },
+    {
+      "name": "FranklUnionClosed.HasExactUCMPlusValue",
+      "english": "For k : ℕ (implicit), B : Finset (Finset (Fin k)), c : ℚ: UCMPlusLowerBound B c ∧ UCMPlusUpperBound B c, i.e. c is the exact attained max-min weighted average frequency over union-closed B-modules that do not contain ∅."
+    },
+    {
+      "name": "FranklUnionClosed.HasExactUCMValue",
+      "english": "For k : ℕ (implicit), B : Finset (Finset (Fin k)), c : ℚ: UCMLowerBound B c ∧ UCMUpperBound B c, i.e. c is the exact attained max-min weighted average frequency over union-closed B-modules (IsUCM)."
+    },
+    {
+      "name": "FranklUnionClosed.IsFC",
+      "english": "For k : ℕ (implicit) and B : Finset (Finset (Fin k)), the proposition: for every type W : Type (universe 0 only), every decidable equality instance on W, and every F : Finset (Finset (Fin k ⊕ W)), if IsFCExtension B F (F is union-closed and contains the left-embedding of every member of B) and F has at least one nonempty member (∃ X ∈ F, X.Nonempty), then there exists i : Fin k with F.card ≤ 2·elementFreq F (Sum.inl i) (in ℕ). That is, B is 'Frankl-complete': every union-closed family containing a copy of B on the base coordinates has a base coordinate in at least half its members. It does not require ∅ ∈ F nor that the base trace of F equals B. For k = 0 it is false (take W = Unit, F = {∅, {inr ()}})."
+    },
+    {
+      "name": "FranklUnionClosed.IsFCExtension",
+      "english": "For k : ℕ, W : Type u_1 with decidable equality (implicit), B : Finset (Finset (Fin k)) and F : Finset (Finset (Fin k ⊕ W)): IsUnionClosed F ∧ (∀ S ∈ B, embedLeft S ∈ F). F is union-closed and contains, for each S ∈ B, the set S viewed inside Fin k ⊕ W via Sum.inl (with empty W-part)."
+    },
+    {
+      "name": "FranklUnionClosed.IsMod",
+      "english": "For k : ℕ (implicit) and B, A : Finset (Finset (Fin k)): A.Nonempty ∧ ∀ X ∈ A, ∀ Y ∈ B, X ∪ Y ∈ A. A is a nonempty family closed under union with every member of B (a 'B-module'). A need not be union-closed itself, need not contain B, and no hypothesis on B (e.g. ∅ ∈ B or union-closedness) is built in."
+    },
+    {
+      "name": "FranklUnionClosed.IsUCM",
+      "english": "For k : ℕ (implicit) and B, A : Finset (Finset (Fin k)): IsMod B A ∧ IsUnionClosed A — a nonempty union-closed B-module."
+    },
+    {
+      "name": "FranklUnionClosed.IsUCMPlus",
+      "english": "For k : ℕ (implicit) and B, A : Finset (Finset (Fin k)): IsUCM B A ∧ ∅ ∉ A — a nonempty union-closed B-module not containing the empty set."
+    },
+    {
+      "name": "FranklUnionClosed.IsUnionClosed",
+      "english": "For a type α : Type u_1 with decidable equality and F : Finset (Finset α): ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F. No nonemptiness or ∅ ∈ F requirement; the empty family is union-closed."
+    },
+    {
+      "name": "FranklUnionClosed.IsUpset",
+      "english": "For W : Type u_1 with decidable equality and G, U : Finset (Finset W): U ⊆ G ∧ ∀ Y ∈ U, ∀ Z ∈ G, Y ⊆ Z → Z ∈ U. U is an up-set relative to the ambient family G (upward closed only within G). U may be empty."
+    },
+    {
+      "name": "FranklUnionClosed.IsWeightSimplex",
+      "english": "For k : ℕ (implicit) and w : Fin k → ℚ: (∀ i, 0 ≤ w i) ∧ Σ_{i : Fin k} w i = 1. w is a rational probability vector on Fin k. Impossible when k = 0 (empty sum is 0 ≠ 1)."
+    },
+    {
+      "name": "FranklUnionClosed.M0",
+      "english": "For k : ℕ, W : Type u_1 with decidable equality, F : Finset (Finset (Fin k ⊕ W)): the natural number Σ_{Y ∈ pureTrace F} (fiber F Y).card — the number of members of F whose W-trace Y has a fiber containing ∅ (since fibers over distinct traces partition F, this counts members X of F lying over such 'pure' traces)."
+    },
+    {
+      "name": "FranklUnionClosed.MPlus",
+      "english": "For k, W, F as in M0: the natural number Σ_{Y ∈ emptyFreeTrace F} (fiber F Y).card — total fiber size over traces whose fiber does not contain ∅."
+    },
+    {
+      "name": "FranklUnionClosed.ModLowerBound",
+      "english": "For k : ℕ (implicit), B : Finset (Finset (Fin k)), c : ℚ: there exists w : Fin k → ℚ with IsWeightSimplex w such that for every A : Finset (Finset (Fin k)) with IsMod B A, c·(A.card : ℚ) ≤ weightedFreqSum w A. One weight vector works uniformly for all B-modules. False for k = 0."
+    },
+    {
+      "name": "FranklUnionClosed.ModUpperBound",
+      "english": "For k : ℕ (implicit), B, c : ℚ: for every w : Fin k → ℚ with IsWeightSimplex w there exists A with IsMod B A and weightedFreqSum w A ≤ c·(A.card : ℚ). Vacuously true for k = 0."
+    },
+    {
+      "name": "FranklUnionClosed.SatisfiesFrankl",
+      "english": "For α : Type u_1 with decidable equality and F : Finset (Finset α): ∃ x ∈ familyUniverse F, F.card ≤ 2·elementFreq F x (in ℕ). Some element of the union of all members lies in at least half of the members (non-strict). False for any F whose members are all empty (universe empty), including F = ∅ and F = {∅}."
+    },
+    {
+      "name": "FranklUnionClosed.SatisfiesFranklOn",
+      "english": "For k : ℕ (implicit) and F : Finset (Finset (Fin k)): ∃ i : Fin k, F.card ≤ 2·elementFreq F i. Unlike SatisfiesFrankl, i ranges over all of Fin k with no requirement that i lie in some member; e.g. F = ∅ satisfies it whenever k ≥ 1."
+    },
+    {
+      "name": "FranklUnionClosed.UCMLowerBound",
+      "english": "For k : ℕ (implicit), B, c : ℚ: ∃ w with IsWeightSimplex w such that ∀ A, IsUCM B A → c·(A.card : ℚ) ≤ weightedFreqSum w A."
+    },
+    {
+      "name": "FranklUnionClosed.UCMPlusLowerBound",
+      "english": "For k : ℕ (implicit), B, c : ℚ: ∃ w with IsWeightSimplex w such that ∀ A, IsUCMPlus B A → c·(A.card : ℚ) ≤ weightedFreqSum w A."
+    },
+    {
+      "name": "FranklUnionClosed.UCMPlusUpperBound",
+      "english": "For k : ℕ (implicit), B, c : ℚ: ∀ w with IsWeightSimplex w, ∃ A with IsUCMPlus B A ∧ weightedFreqSum w A ≤ c·(A.card : ℚ)."
+    },
+    {
+      "name": "FranklUnionClosed.UCMUpperBound",
+      "english": "For k : ℕ (implicit), B, c : ℚ: ∀ w with IsWeightSimplex w, ∃ A with IsUCM B A ∧ weightedFreqSum w A ≤ c·(A.card : ℚ)."
+    },
+    {
+      "name": "FranklUnionClosed.ag23Blocks",
+      "english": "The concrete family of twelve 3-subsets of Fin 9: {0,1,2}, {0,3,6}, {0,4,8}, {0,5,7}, {1,3,8}, {1,4,7}, {1,5,6}, {2,3,7}, {2,4,6}, {2,5,8}, {3,4,5}, {6,7,8}. Identifying i with (i/3, i%3) ∈ (ℤ/3)², these are the 12 lines of the affine plane AG(2,3) (checked by the seat: each block has coordinate sums ≡ 0 mod 3 as in ag23_is_steiner_triple_system, and every pair lies in exactly one block)."
+    },
+    {
+      "name": "FranklUnionClosed.ag23Closure",
+      "english": "The subfamily of Finset (Fin 9) of all S with ag23MaskInClosure (maskOfFinset S) = true, i.e. all S that equal the union of the ag23 blocks contained in S. Includes ∅ (empty union) and every union of blocks; this is the union-closure of ag23Blocks together with ∅. Seat recount: 197 members."
+    },
+    {
+      "name": "FranklUnionClosed.ag23GensMasks",
+      "english": "The concrete list of natural numbers [7, 73, 273, 161, 266, 146, 98, 140, 84, 292, 56, 448]; under bit-i ↔ element i these encode exactly the twelve ag23Blocks in the same order ({0,1,2}=7, {0,3,6}=73, {0,4,8}=273, {0,5,7}=161, {1,3,8}=266, {1,4,7}=146, {1,5,6}=98, {2,3,7}=140, {2,4,6}=84, {2,5,8}=292, {3,4,5}=56, {6,7,8}=448)."
+    },
+    {
+      "name": "FranklUnionClosed.ag23MaskInClosure",
+      "english": "Function ℕ → Bool: given m, left-fold over ag23GensMasks starting from accumulator 0, OR-ing in each generator g whose bits are all contained in m (g &&& m == g); return (accumulated value == m). True iff m equals the bitwise union of the generator masks that are submasks of m; true for m = 0; false for any m with a bit ≥ 9 (generators are < 512)."
+    },
+    {
+      "name": "FranklUnionClosed.b7Closure",
+      "english": "Finset (Finset (Fin 5)): insert ∅ into {S ⊆ Fin 5 | 3 ≤ S.card ∧ S ∉ b7Missing}. So ∅, the 7 triples not in b7Missing, all five 4-sets, and the full set (14 members)."
+    },
+    {
+      "name": "FranklUnionClosed.b7Missing",
+      "english": "The concrete family {{0,3,4}, {1,2,3}, {1,2,4}} of three 3-subsets of Fin 5."
+    },
+    {
+      "name": "FranklUnionClosed.b7Triples",
+      "english": "Finset.powersetCard 3 univ \\ b7Missing on Fin 5: the 10 three-subsets of Fin 5 minus the three in b7Missing (7 triples)."
+    },
+    {
+      "name": "FranklUnionClosed.baseMin",
+      "english": "For k : ℕ, the family {∅, Finset.univ} ⊆ Finset (Fin k). For k = 0, ∅ = univ so it has one member; for k ≥ 1 it has exactly two."
+    },
+    {
+      "name": "FranklUnionClosed.cStar",
+      "english": "Function ℕ → ℚ: cStar d = star3Num d / star3Denom d with Rat field division (x/0 = 0). By the seat's parity check, star3Denom d = (d−1)·2^{d+1} − 2d² + 2d + 1 is an odd integer for every d, so never 0; it equals −1 at d = 0 (cStar 0 = 1), 1 at d = 1 (cStar 1 = 0), 5 at d = 2 (cStar 2 = 2/5), and is positive for d ≥ 1. Values d = 3..8: 10/21, 36/73, 108/217, 290/581, 726/1453, 1736/3473."
+    },
+    {
+      "name": "FranklUnionClosed.cyclicInterval",
+      "english": "For k, m : ℕ and shift : Fin k, the image of r ∈ {0,…,m−1} (Finset.range m) under r ↦ (shift.val + r) % k as an element of Fin k (Nat modulo; k > 0 is implied by the existence of shift : Fin k). Gives the cyclic interval {shift, shift+1, …, shift+m−1} mod k; if m ≥ k the image wraps around and is all of Fin k; m = 0 gives ∅."
+    },
+    {
+      "name": "FranklUnionClosed.decodeFam3",
+      "english": "Function ℕ → Finset (Finset (Fin 3)): decodeFam3 fm = {S ⊆ Fin 3 | fm.testBit (maskOfFinset S) = true}; bit number b of fm (0 ≤ b ≤ 7) indicates membership of the subset whose bitmask is b. E.g. 129 = {∅, {0,1,2}}, 131 = {∅,{0},{0,1,2}}, 133 = {∅,{1},{0,1,2}}, 145 = {∅,{2},{0,1,2}}, 213 = {∅,{1},{2},{1,2},{0,1,2}}, 255 = all 8 subsets, 128 = {{0,1,2}}. Bits above 7 are ignored."
+    },
+    {
+      "name": "FranklUnionClosed.elementFreq",
+      "english": "For α : Type u_1 with decidable equality, F : Finset (Finset α), x : α: the natural number #{A ∈ F | x ∈ A}."
+    },
+    {
+      "name": "FranklUnionClosed.embedLeft",
+      "english": "For k, W (decidable eq), S : Finset (Fin k): the image of S under the injection Sum.inl : Fin k ↪ Fin k ⊕ W (Finset.map)."
+    },
+    {
+      "name": "FranklUnionClosed.emptyFreeTrace",
+      "english": "For F : Finset (Finset (Fin k ⊕ W)): {Y ∈ traceFamily F | ∅ ∉ fiber F Y} — the W-traces whose fiber does not contain the empty base set."
+    },
+    {
+      "name": "FranklUnionClosed.familyOfFibers",
+      "english": "For k, m : ℕ (implicit) and a list of pairs (𝒜, Y) with 𝒜 : Finset (Finset (Fin k)), Y : Finset (Fin m): left fold starting at ∅ that unions in {S.disjSum Y | S ∈ 𝒜} for each pair; the result is the family of all sets S ⊔ Y ⊆ Fin k ⊕ Fin m over all list pairs. Duplicates across pairs merge (Finset union)."
+    },
+    {
+      "name": "FranklUnionClosed.familyUniverse",
+      "english": "For F : Finset (Finset α): F.biUnion id, the union of all members of F."
+    },
+    {
+      "name": "FranklUnionClosed.fanoBlocks",
+      "english": "The concrete family of seven 3-subsets of Fin 7: {0,1,3}, {1,2,4}, {2,3,5}, {3,4,6}, {4,5,0}, {5,6,1}, {6,0,2} (the translates i + {0,1,3} mod 7, i.e. the lines of a Fano plane)."
+    },
+    {
+      "name": "FranklUnionClosed.fanoClosure",
+      "english": "Finset (Finset (Fin 7)): insert ∅ (fanoBlocks ∪ {S ⊆ Fin 7 | 5 ≤ S.card}): ∅, the 7 lines, all 21 five-sets, 7 six-sets and the full set (37 members; no 4-sets)."
+    },
+    {
+      "name": "FranklUnionClosed.fanoCut121",
+      "english": "Finset (Finset (Fin 7)): Finset.univ (all 128 subsets of Fin 7) minus fanoHyperovals; 121 members. Used only in fano_basic_counts."
+    },
+    {
+      "name": "FranklUnionClosed.fanoHyperovals",
+      "english": "Finset (Finset (Fin 7)): image of fanoBlocks under complement — the seven 4-subsets that are complements of the Fano lines."
+    },
+    {
+      "name": "FranklUnionClosed.fiber",
+      "english": "For F : Finset (Finset (Fin k ⊕ W)) and Y : Finset W: the image under leftPart of {X ∈ F | rightPart X = Y} — the family of base parts (⊆ Fin k) of the members of F whose W-part is exactly Y. Empty family if Y is not a trace."
+    },
+    {
+      "name": "FranklUnionClosed.finsetOfMask",
+      "english": "For k, m : ℕ: {i : Fin k | m.testBit i.val = true}; bits ≥ k are ignored. E.g. on Fin 3: 0=∅, 3={0,1}, 5={0,2}, 6={1,2}, 7={0,1,2}; on Fin 7: 31={0..4}, 47={0,1,2,3,5}, 55={0,1,2,4,5}, 59={0,1,3,4,5}, 61={0,2,3,4,5}, 62={1,…,5}, 63={0..5}, 127={0..6}."
+    },
+    {
+      "name": "FranklUnionClosed.k8Closure25",
+      "english": "For H : Finset (Finset (Fin 8)): insert ∅ {S ⊆ Fin 8 | 6 ≤ S.card ∧ Sᶜ ∉ H}. For a graph H (2-sets), this is ∅ plus all 6-sets whose complementary pair is not an edge of H, plus all 7-sets and the full set (their complements have size ≤ 1 so are not edges)."
+    },
+    {
+      "name": "FranklUnionClosed.k8Graph3K2",
+      "english": "Concrete edge set {{0,1},{2,3},{4,5}} on Fin 8 (perfect matching of three edges)."
+    },
+    {
+      "name": "FranklUnionClosed.k8GraphK13",
+      "english": "Concrete edge set {{0,1},{0,2},{0,3}} on Fin 8 (star with three leaves)."
+    },
+    {
+      "name": "FranklUnionClosed.k8GraphK3",
+      "english": "Concrete edge set {{0,1},{1,2},{0,2}} on Fin 8 (triangle)."
+    },
+    {
+      "name": "FranklUnionClosed.k8GraphP3K2",
+      "english": "Concrete edge set {{0,1},{1,2},{3,4}} on Fin 8 (path of two edges plus a disjoint edge)."
+    },
+    {
+      "name": "FranklUnionClosed.k8GraphP4",
+      "english": "Concrete edge set {{0,1},{1,2},{2,3}} on Fin 8 (path with three edges)."
+    },
+    {
+      "name": "FranklUnionClosed.k8SixSets",
+      "english": "For H : Finset (Finset (Fin 8)): {S ∈ powersetCard 6 univ | Sᶜ ∉ H} — the 6-subsets of Fin 8 whose complement pair is not in H (25 members when H is a set of 3 edges)."
+    },
+    {
+      "name": "FranklUnionClosed.leftPart",
+      "english": "For X : Finset (Fin k ⊕ W): {i : Fin k | Sum.inl i ∈ X}, the base coordinates of X."
+    },
+    {
+      "name": "FranklUnionClosed.maskOfFinset",
+      "english": "For k (implicit) and S : Finset (Fin k): the natural number Σ_{i ∈ S} 2^{i.val} (bitmask of S)."
+    },
+    {
+      "name": "FranklUnionClosed.moduleA173",
+      "english": "For shift : Fin 9: {S ⊆ Fin 9 | S ⊆ cyclicInterval 9 7 shift ∨ 7 ≤ S.card}: all subsets of a cyclic 7-interval plus all sets of size ≥ 7 (seat recount: 173 members, 128 + 45)."
+    },
+    {
+      "name": "FranklUnionClosed.moduleA293",
+      "english": "For shift : Fin 9: {S ⊆ Fin 9 | S ⊆ cyclicInterval 9 8 shift ∨ 7 ≤ S.card}: subsets of a cyclic 8-interval (i.e. of Fin 9 minus one point) plus all sets of size ≥ 7 (293 members)."
+    },
+    {
+      "name": "FranklUnionClosed.moduleA38",
+      "english": "For j : Fin 6: {S ⊆ Fin 6 | S ⊆ univ.erase j ∨ 5 ≤ S.card}: all subsets avoiding j plus all sets of size ≥ 5 (38 members)."
+    },
+    {
+      "name": "FranklUnionClosed.permFamily",
+      "english": "For σ : Equiv.Perm (Fin k) and F : Finset (Finset (Fin k)): the image of F under S ↦ permSet σ S (relabelling all members by σ)."
+    },
+    {
+      "name": "FranklUnionClosed.permSet",
+      "english": "For σ : Equiv.Perm (Fin k) and S : Finset (Fin k): the image of S under σ (Finset.map via σ as an embedding)."
+    },
+    {
+      "name": "FranklUnionClosed.pureTrace",
+      "english": "For F : Finset (Finset (Fin k ⊕ W)): {Y ∈ traceFamily F | ∅ ∈ fiber F Y} — the W-traces Y such that the set Y itself (with empty base part, i.e. Sum.inr-image of Y) belongs to F."
+    },
+    {
+      "name": "FranklUnionClosed.rightPart",
+      "english": "For X : Finset (Fin k ⊕ W): the W-coordinates of X, computed as X.biUnion sending Sum.inl _ ↦ ∅ and Sum.inr w ↦ {w}."
+    },
+    {
+      "name": "FranklUnionClosed.setWeight",
+      "english": "For w : Fin k → ℚ and S : Finset (Fin k): Σ_{i ∈ S} w i ∈ ℚ."
+    },
+    {
+      "name": "FranklUnionClosed.star3",
+      "english": "For d : ℕ: {T ⊆ Fin (d+1) | T.card = 3 ∧ 0 ∈ T}, the triples through the point 0 in a (d+1)-point ground set; C(d,2) members."
+    },
+    {
+      "name": "FranklUnionClosed.star3Closure",
+      "english": "For d : ℕ: insert ∅ {S ⊆ Fin (d+1) | 0 ∈ S ∧ 3 ≤ S.card}: ∅ plus all sets of size ≥ 3 containing 0."
+    },
+    {
+      "name": "FranklUnionClosed.star3Denom",
+      "english": "Function ℕ → ℚ: d ↦ (d − 1)·2^{d+1} − 2·d² + 2·d + 1, computed in ℚ after casting d (so d − 1 is rational subtraction, −1 at d = 0, not truncated). Always an odd integer, hence nonzero; values for d = 0,1,2,3,4: −1, 1, 5, 21, 73."
+    },
+    {
+      "name": "FranklUnionClosed.star3Num",
+      "english": "Function ℕ → ℚ: d ↦ (d − 1)·2^d − d² + d in ℚ (rational subtraction). Values d = 0..3: −1, 0, 2, 10."
+    },
+    {
+      "name": "FranklUnionClosed.superlevel",
+      "english": "For F and t : ℕ: {Y ∈ pureTrace F | t ≤ (fiber F Y).card}; for t = 0 it is all of pureTrace F."
+    },
+    {
+      "name": "FranklUnionClosed.traceFamily",
+      "english": "For F : Finset (Finset (Fin k ⊕ W)): the image of F under rightPart — the family of W-traces of members of F."
+    },
+    {
+      "name": "FranklUnionClosed.twoE3",
+      "english": "For A : Finset (Finset (Fin 3)) and i : Fin 3: the integer 2·(elementFreq A i : ℤ) − (A.card : ℤ) (ℤ subtraction, may be negative): twice the excess of the frequency of i over half."
+    },
+    {
+      "name": "FranklUnionClosed.twoS3",
+      "english": "For A : Finset (Finset (Fin 3)): Σ_{i : Fin 3} twoE3 A i ∈ ℤ, which equals 2·Σ_{S∈A}|S| − 3·|A|."
+    },
+    {
+      "name": "FranklUnionClosed.upperLayer",
+      "english": "For k, r : ℕ: insert ∅ {S ⊆ Fin k | r ≤ S.card}: ∅ together with all subsets of size ≥ r. For r = 0 it is the full power set; for r > k it is {∅}."
+    },
+    {
+      "name": "FranklUnionClosed.weightedFreqSum",
+      "english": "For w : Fin k → ℚ and A : Finset (Finset (Fin k)): Σ_{i : Fin k} w i · (elementFreq A i : ℚ) (equivalently Σ_{S∈A} setWeight w S)."
+    },
+    {
+      "name": "FranklUnionClosed.witnessF19",
+      "english": "Finset (Finset (Fin 3 ⊕ Fin 3)) = familyOfFibers of the list witnessF19Spec decoded pairwise by (decodeFam3, finsetOfMask 3): fibers {∅,{0,1,2}} over W-part ∅; {∅,{0},{0,1,2}} over {1,2}; {∅,{1},{0,1,2}} over {0,2}; {∅,{2},{0,1,2}} over {0,1}; all 8 subsets over {0,1,2}. Seat recount: 19 members, union-closed, base frequencies 9,9,9, W frequencies 14,14,14."
+    },
+    {
+      "name": "FranklUnionClosed.witnessF19Spec",
+      "english": "Concrete list [(129,0), (131,6), (133,5), (145,3), (255,7)] of (fiber-family code, W-mask) pairs."
+    },
+    {
+      "name": "FranklUnionClosed.witnessF21",
+      "english": "familyOfFibers of witnessF21Spec decoded by (decodeFam3, finsetOfMask 3): {∅,{0,1,2}} over ∅; {∅,{0},{0,1,2}} over {1,2}; {∅,{0},{0,1,2}} over {0,2}; {∅,{1},{2},{1,2},{0,1,2}} over {0,1}; all 8 subsets over {0,1,2}. Seat recount: 21 members, base frequencies 10,10,10, W frequencies 16,16,14."
+    },
+    {
+      "name": "FranklUnionClosed.witnessF21Spec",
+      "english": "Concrete list [(129,0), (131,6), (131,5), (213,3), (255,7)]."
+    },
+    {
+      "name": "FranklUnionClosed.witnessF29",
+      "english": "Finset (Finset (Fin 3 ⊕ Fin 7)) = familyOfFibers of witnessF29Spec decoded by (decodeFam3, finsetOfMask 7): {∅,U} over ∅ (U = {0,1,2}); {∅,{0},U} over {1..5}; {∅,{1},U} over {0,2,3,4,5}; {∅,{2},U} over {0,1,3,4,5}; {∅,{0},U} over {0,1,2,4,5}; {∅,{1},U} over {0,1,2,3,5}; {∅,{2},U} over {0..4}; all 8 subsets over {0..5}; {U} alone over {0..6}. Seat recount: 29 members, base frequencies 14 each, W element 6 occurs in exactly one member."
+    },
+    {
+      "name": "FranklUnionClosed.witnessF29Spec",
+      "english": "Concrete list [(129,0), (131,62), (133,61), (145,59), (131,55), (133,47), (145,31), (255,63), (128,127)]."
+    }
+  ],
+  "renderings": [
+    {
+      "lean_theorem": "FranklUnionClosed.ag23Closure_generated",
+      "english": "For every F : Finset (Finset (Fin 9)): if F is union-closed, ∅ ∈ F, and ag23Blocks ⊆ F, then ag23Closure ⊆ F. (ag23Closure is contained in every union-closed family containing ∅ and the twelve AG(2,3) lines.)"
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.ag23Closure_isUnionClosed",
+      "english": "ag23Closure (subsets of Fin 9 that are unions of the ag23 blocks they contain) is union-closed."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.ag23_closure_size_197",
+      "english": "ag23Closure.card = 197 (ℕ equality)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.ag23_hasExactModValue",
+      "english": "HasExactModValue ag23Blocks (1/2) with 1/2 : ℚ: there is a weight simplex w on Fin 9 such that every module A of ag23Blocks (nonempty, closed under union with each block) has (1/2)|A| ≤ Σ_i w_i freq_A(i), and for every weight simplex some module A has Σ_i w_i freq_A(i) ≤ (1/2)|A|. Stated on the raw 12 blocks, not on ag23Closure."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.ag23_hasExactUCMValue",
+      "english": "HasExactUCMValue ag23Blocks (1/2): same as the previous but over union-closed modules (IsUCM) of ag23Blocks; stated on the raw blocks."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.ag23_isFC",
+      "english": "IsFC ag23Blocks: every union-closed F over Fin 9 ⊕ W (W : Type) containing the left-embedded twelve blocks and having a nonempty member has some base element i : Fin 9 with |F| ≤ 2·freq_F(inl i)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.ag23_is_steiner_triple_system",
+      "english": "Conjunction: (1) ag23Blocks.card = 12; (2) for every L ∈ ag23Blocks: L.card = 3, and (Σ_{i∈L} (i.val / 3)) % 3 = 0, and (Σ_{i∈L} (i.val % 3)) % 3 = 0, where / and % are ℕ floor-division and modulo applied to i.val inside the sum, then % 3 on the ℕ sum; (3) for all a b : Fin 9 with a ≠ b, the number of blocks L with a ∈ L ∧ b ∈ L is exactly 1. So every block is a line of (ℤ/3)² under i ↦ (i/3, i%3) (both coordinate sums ≡ 0 mod 3) and the blocks form a Steiner triple system on 9 points."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.all_universe_minimality_19",
+      "english": "For any W : Type u_1 with decidable equality (implicit) and F : Finset (Finset (Fin 3 ⊕ W)) (implicit): if IsFCExtension (baseMin 3) F (F union-closed, containing ∅ and the left copy of {0,1,2}) and for every i : Fin 3, 2·freq_F(inl i) < |F| (strict, ℕ; every base element is in fewer than half the members), then: fiber F ∅ = baseMin 3 = {∅, {0,1,2}}; and, with Zmax := (pureTrace F).biUnion id (a `have`-binding: the union of all pure traces), Zmax ∈ pureTrace F, Zmax ≠ ∅, fiber F Zmax = Finset.univ (all eight subsets of Fin 3), at least 3 traces Y ∈ traceFamily F have twoS3 (fiber F Y) < 0 (ℤ), and 19 ≤ |F|."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.b7Closure_generated",
+      "english": "For every F : Finset (Finset (Fin 5)): union-closed F with ∅ ∈ F and b7Triples ⊆ F implies b7Closure ⊆ F."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.b7Closure_isUnionClosed",
+      "english": "b7Closure is union-closed."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.b7Triples_card",
+      "english": "b7Triples.card = 7."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.b7_hasExactModValue",
+      "english": "HasExactModValue b7Closure (41/83) (ℚ): exact module max-min value of b7Closure is 41/83 (< 1/2)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.baseMin_hasExactModValue",
+      "english": "For every k : ℕ (implicit) with 2 ≤ k: HasExactModValue (baseMin k) (2 / ((k:ℚ) + 2)). Denominator k+2 ≥ 4 in ℚ, nonzero."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.baseMin_ucmPlusUpperBound_full",
+      "english": "For every k : ℕ with 2 ≤ k: UCMPlusUpperBound (baseMin k) (2^(k−1) / (2^k − 1)), where k − 1 is ℕ truncated subtraction in the exponent (harmless since k ≥ 2) and 2^k − 1 is ℚ subtraction (≥ 3, nonzero). For every weight simplex there is a ∅-free union-closed module of {∅, univ} with weighted average ≤ 2^(k−1)/(2^k−1)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.baseMin_ucmPlusUpperBound_subcube",
+      "english": "For all k, m : ℕ with 2 ≤ k, 1 ≤ m, m < k: UCMPlusUpperBound (baseMin k) (((m:ℚ)·2^(m−1) + k) / (k·2^m)), with m − 1 ℕ-truncated in the exponent (guarded by m ≥ 1); denominator positive."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.baseMin_ucmUpperBound_subcube",
+      "english": "For all k, m : ℕ with 2 ≤ k, 1 ≤ m, m < k: UCMUpperBound (baseMin k) (((m:ℚ)·2^(m−1) + k) / (k·(2^m + 1))), m − 1 ℕ-truncated (guarded by m ≥ 1); denominator positive."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.baseMin_unique_mod_minimizer",
+      "english": "For every k : ℕ with 3 ≤ k and every B : Finset (Finset (Fin k)) (implicit) that is union-closed, contains ∅, has familyUniverse B = univ (every element of Fin k appears in some member), and B ≠ baseMin k: ModLowerBound B (2/(k+2) + 1/(k·(k+2)·2^k)) in ℚ, and ¬HasExactModValue B (2/(k+2)). So any such B other than {∅, univ} has module value strictly above 2/(k+2), by at least 1/(k(k+2)2^k)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.cStar_lt_half",
+      "english": "For every d : ℕ with 3 ≤ d: cStar d < 1/2 in ℚ (cStar d = star3Num d / star3Denom d, denominator nonzero)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.eight_triples_fin5_modLowerBound_half",
+      "english": "For all T, B : Finset (Finset (Fin 5)) (implicit): if every S ∈ T has S.card = 3, T.card = 8, T ⊆ B, and B is union-closed, then ModLowerBound B (1/2). No ∅ ∈ B hypothesis."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fanoClosure_generated",
+      "english": "For every F : Finset (Finset (Fin 7)): union-closed, ∅ ∈ F, fanoBlocks ⊆ F imply fanoClosure ⊆ F."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fanoClosure_isUnionClosed",
+      "english": "fanoClosure is union-closed."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fano_basic_counts",
+      "english": "fanoBlocks.card = 7 ∧ fanoClosure.card = 37 ∧ #{S ∈ fanoClosure | S.card = 4} = 0 ∧ fanoCut121.card = 121."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fano_hasExactModValue",
+      "english": "HasExactModValue fanoClosure (60/121) (ℚ); stated on fanoClosure, not fanoBlocks."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fano_hasExactUCMValue",
+      "english": "HasExactUCMValue fanoClosure (1/2); stated on fanoClosure."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fano_isFC",
+      "english": "IsFC fanoBlocks (stated on the raw 7 lines, not on fanoClosure)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fcMod_3_4_exact",
+      "english": "Conjunction. (a) There exist T, B : Finset (Finset (Fin 4)) with: every S ∈ T has card 3, T.card = 3, T ⊆ B, ∅ ∈ B, B union-closed, B contained in every union-closed F ⊆ P(Fin 4) with ∅ ∈ F and T ⊆ F (B is the union-closure of T ∪ {∅}), and ¬ModLowerBound B (1/2). (b) For all T, B : Finset (Finset (Fin 4)): every S ∈ T has card 3, T.card = 4, T ⊆ B, ∅ ∈ B, B union-closed → ModLowerBound B (1/2). Part (b) requires ∅ ∈ B (unlike the Fin 5 analogues); T.card = 4 means T is all four triples of Fin 4."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fcMod_3_5_exact",
+      "english": "Conjunction. (a) b7Triples.card = 7 ∧ every S ∈ b7Triples has card 3 ∧ HasExactModValue b7Closure (41/83) ∧ ¬ModLowerBound b7Closure (1/2). (b) For all T, B : Finset (Finset (Fin 5)): every S ∈ T has card 3, T.card = 8, T ⊆ B, B union-closed → ModLowerBound B (1/2); no ∅ ∈ B hypothesis. Part (a) does not itself restate that b7Closure is generated by b7Triples (that is b7Closure_generated)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fcMod_3_quadratic_separation",
+      "english": "For every k : ℕ (implicit) with 3 ≤ k there exist T, B : Finset (Finset (Fin k)) with: every S ∈ T has card 3, T.card = Nat.choose (k − 1) 2 (ℕ truncated subtraction, k − 1 ≥ 2 under the guard), T ⊆ B, ∅ ∈ B, B union-closed, B ⊆ every union-closed F with ∅ ∈ F and T ⊆ F, and ¬ModLowerBound B (1/2)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fiberCard_mono_on_pureTrace",
+      "english": "For k, W (decidable eq), F over Fin k ⊕ W (all implicit) with F union-closed, and all Y₁, Y₂ : Finset W (implicit): Y₁ ∈ pureTrace F, Y₂ ∈ pureTrace F, Y₁ ⊆ Y₂ imply (fiber F Y₁).card ≤ (fiber F Y₂).card."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.fiber_subset_union_pureTrace",
+      "english": "For k, W, F (implicit), F union-closed, and Y, Z : Finset W (implicit) with Y ∈ traceFamily F and Z ∈ pureTrace F: Y ∪ Z ∈ traceFamily F ∧ fiber F Y ⊆ fiber F (Y ∪ Z) ∧ (fiber F Y).card ≤ (fiber F (Y ∪ Z)).card."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.frankl_three_formulations_equiv",
+      "english": "For every type α : Type u_1 (explicit) with decidable equality, a conjunction of two biconditionals between statements quantified over all F : Finset (Finset α): (P1) every union-closed F having some nonempty member satisfies SatisfiesFrankl F; (P2) every union-closed F with ∅ ∈ F and 2 ≤ F.card satisfies SatisfiesFrankl F; (P3) every union-closed F that is nonempty with ∅ ∉ F has some x ∈ familyUniverse F with F.card < 2·elementFreq F x (strict). The theorem asserts (P1 ↔ P2) ∧ (P2 ↔ P3), for the fixed type α (an equivalence per ground type, not across types). It does not assert any of P1–P3."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.isFC_iff_of_generated",
+      "english": "For k : ℕ and B_raw, B : Finset (Finset (Fin k)) (implicit): if B_raw ⊆ B and B is contained in every union-closed F ⊆ P(Fin k) containing ∅ and B_raw, then IsFC B_raw ↔ IsFC B."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.isFC_insert_empty_iff",
+      "english": "For k (implicit) and B (explicit): IsFC (insert ∅ B) ↔ IsFC B."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.isFC_of_modLowerBound_half",
+      "english": "For k, B (implicit): ModLowerBound B (1/2) → IsFC B. No union-closed or ∅ ∈ B hypothesis."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.isFC_of_ucmLowerBound_half",
+      "english": "For k, B (implicit): UCMLowerBound B (1/2) → IsFC B. No hypothesis on B."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.isFC_permFamily_iff",
+      "english": "For k (implicit), σ : Equiv.Perm (Fin k) and B (explicit): IsFC (permFamily σ B) ↔ IsFC B."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k2_spanning_base_mod_tie",
+      "english": "For every B : Finset (Finset (Fin 2)) (implicit) that is union-closed, contains ∅, and has familyUniverse B = univ: HasExactModValue B (1/2)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k3_seesaw_constant_fraction",
+      "english": "For W (implicit, decidable eq) and F over Fin 3 ⊕ W (implicit) with IsFCExtension (baseMin 3) F and ∀ i : Fin 3, 2·freq_F(inl i) < |F| (strict, ℕ): 9·|F| < 16·M0 F ∧ 9·|F| < 128·(pureTrace F).card, both in ℕ with strict inequality."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k5_coatoms_isFC",
+      "english": "HasExactUCMValue (upperLayer 5 4) (1/2) ∧ IsFC (upperLayer 5 4), where upperLayer 5 4 = {∅} ∪ {S ⊆ Fin 5 : |S| ≥ 4}. (Here r = 4 exceeds 5/2 + 1 = 3, so this case is not covered by upperLayer_isFC.)"
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k6_coatoms_not_isFC",
+      "english": "Conjunction on Fin 6: (1) for every j : Fin 6, moduleA38 j is a union-closed module of upperLayer 6 5 (IsUCM) and has card 38; (2) Σ_j |moduleA38 j| = 228; (3) for every i : Fin 6, Σ_j freq_{moduleA38 j}(i) = 111; (4) UCMUpperBound (upperLayer 6 5) (37/76) (ℚ; note 37/76 = 111/228 < 1/2); (5) ¬IsFC (upperLayer 6 5)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k8Closure25_generated",
+      "english": "For H : Finset (Finset (Fin 8)) (implicit) with every e ∈ H of card 2 and H.card = 3, and every F : Finset (Finset (Fin 8)): F union-closed, ∅ ∈ F, k8SixSets H ⊆ F imply k8Closure25 H ⊆ F."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k8Closure25_isUnionClosed",
+      "english": "For H (implicit) with every e ∈ H of card 2 (no cardinality assumption on H): k8Closure25 H is union-closed."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k8_all_25_sixSets_not_isFC",
+      "english": "For every T : Finset (Finset (Fin 8)) (implicit) with every S ∈ T of card 6 and T.card = 25: ¬IsFC T. (Any 25 of the 28 six-subsets of Fin 8.)"
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k8_eight_coatom_only_suffices",
+      "english": "Five-way conjunction: ¬IsFC (k8SixSets G) for G = k8Graph3K2, k8GraphP3K2, k8GraphK13, k8GraphP4, k8GraphK3. Its type mentions only these five families; nothing about coatoms or subcubes appears in the statement; it is identical to the ¬IsFC conjuncts of k8_five_orbits_farkas_certs."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k8_five_orbits_farkas_certs",
+      "english": "Conjunction of five pairs: UCMUpperBound (k8Closure25 G) c_G ∧ ¬IsFC (k8SixSets G) for (G, c_G) = (k8Graph3K2, 2369/4741), (k8GraphP3K2, 2959/5922), (k8GraphK13, 987/1975), (k8GraphP4, 893/1787), (k8GraphK3, 2707/5420). All five c_G are rationals strictly below 1/2. The upper bound is on the closure, the non-FC claim on the 25 six-sets."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k8_three_edge_graph_classification",
+      "english": "For H : Finset (Finset (Fin 8)) (implicit) with every e ∈ H of card 2 and H.card = 3: there is σ : Equiv.Perm (Fin 8) such that permFamily σ G = H for at least one G among k8Graph3K2, k8GraphP3K2, k8GraphK13, k8GraphP4, k8GraphK3 (one σ, then a five-way disjunction)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k9_moduleA293_comparison",
+      "english": "For every shift : Fin 9: (moduleA293 shift).card = 293 ∧ (moduleA173 shift).card + 120 = (moduleA293 shift).card ∧ (431/879 : ℚ) < 86/173 ∧ (86/173 : ℚ) < 1/2. The last two conjuncts are pure rational-constant comparisons; the statement asserts neither that moduleA293 is a (union-closed) module of anything nor that its frequency ratio is 431/879 (the seat's recount does give Σ_shift freq = 1293 per element over Σ_shift card = 2637, i.e. 431/879, but that is not in the type)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.k9_u79_moduleA173_refutation",
+      "english": "Conjunction on Fin 9: (1) for every shift, moduleA173 shift is IsUCM of upperLayer 9 7 and has card 173; (2) Σ_shift |moduleA173 shift| = 1557; (3) for every i : Fin 9, Σ_shift freq_{moduleA173 shift}(i) = 774; (4) UCMUpperBound (upperLayer 9 7) (86/173); (5) ¬IsFC (upperLayer 9 7); (6) ¬IsFC (powersetCard 7 univ), the bare family of 7-subsets of Fin 9."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.minima_spectrum_k2_to_k8",
+      "english": "Conjunction over k = 2..8 of HasExactUCMValue (baseMin k) u_k ∧ HasExactUCMPlusValue (baseMin k) p_k with (u_k, p_k) = (1/2, 2/3), (4/9, 4/7), (2/5, 1/2), (9/25, 17/40), (1/3, 3/8), (19/63, 19/56), (5/18, 5/16) for k = 2,3,4,5,6,7,8 respectively (all ℚ)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.modLowerBound_of_picardFlow",
+      "english": "For k, B (implicit), a weight vector w : Fin k → ℚ with IsWeightSimplex w, a threshold τ : ℚ, and f : Finset (Fin k) → Finset (Fin k) → ℚ: if (i) f S T ≥ 0 for all S, T; (ii) whenever f S T ≠ 0, every B-module A containing S also contains T; (iii) for every subset S of Fin k (all 2^k of them, not only those in a module), 0 ≤ setWeight w S − τ + Σ_T f S T − Σ_T f T S; then ModLowerBound B τ. (The conclusion is existential in the weight; it does not literally say the witness is w.)"
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.not_isFC_of_farkas_ucm",
+      "english": "For k, an index type ι : Type u_1 (implicit), s : Finset ι, B (implicit) union-closed, M : ι → Finset (Finset (Fin k)), lam : ι → ℕ: if every r ∈ s with lam r ≠ 0 has IsUCM B (M r), and for every i : Fin k, 2·Σ_{r∈s} lam r·freq_{M r}(i) < Σ_{r∈s} lam r·|M r| (strict, ℕ), then ¬IsFC B. A nonnegative integer combination of union-closed B-modules in which every base element is below half certifies non-FC."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.pairwise_excess_k3_forces_empty_and_singleton",
+      "english": "For A : Finset (Finset (Fin 3)) (implicit) with univ ∈ A, and pairwise distinct j1, j2, j3 : Fin 3 (implicit): if twoE3 A j1 + twoE3 A j2 < 0 (ℤ), then ∅ ∈ A ∧ {j3} ∈ A. No union-closed or module hypothesis on A."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.picard_fc_of_contains_middle_layer",
+      "english": "For k : ℕ with 2 ≤ k and B (implicit) union-closed with ∅ ∈ B and containing every S ⊆ Fin k of card exactly k/2 + 1 (ℕ floor division): HasExactModValue B (1/2) ∧ IsFC B."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.pureTrace_isUnionClosed",
+      "english": "For k, W, F (implicit) with F union-closed: pureTrace F is union-closed."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.pureTrace_upset_layer_cake",
+      "english": "For k, W, F (implicit) with F union-closed, a finite S_W : Finset W and v : W → ℚ with v w ≥ 0 for w ∈ S_W: if every nonempty U that is an upset of pureTrace F satisfies (1/2)|U| ≤ Σ_{w∈S_W} v w·freq_U(w), then (1/2)·M0 F ≤ Σ_{w∈S_W} v w · Σ_{Y ∈ pureTrace F, w ∈ Y} |fiber F Y| and (1/2)·M0 F ≤ Σ_{w∈S_W} v w·freq_F(inr w) (all in ℚ). v is not required to be a simplex."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.spanning_base_monotone",
+      "english": "For k, B (implicit) with B union-closed, ∅ ∈ B, familyUniverse B = univ: for every c : ℚ, ModLowerBound (baseMin k) c → ModLowerBound B c; likewise for UCMLowerBound and for UCMPlusLowerBound (three conjuncts, each universally quantified over c)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.star3Closure_generated",
+      "english": "For every d : ℕ and F : Finset (Finset (Fin (d+1))): F union-closed, ∅ ∈ F, star3 d ⊆ F imply star3Closure d ⊆ F."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.star3Closure_isUnionClosed",
+      "english": "For every d : ℕ, star3Closure d is union-closed."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.star3_card",
+      "english": "For every d : ℕ, (star3 d).card = Nat.choose d 2."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.star3_exact_values_k4_to_k9",
+      "english": "HasExactModValue (star3Closure d) c_d for d = 3..8 (ground sets Fin 4 .. Fin 9) with c_d = 10/21, 36/73, 108/217, 290/581, 726/1453, 1736/3473 respectively; these coincide with cStar d (seat check)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.star3_hasExactModValue",
+      "english": "For every d : ℕ (implicit) with 3 ≤ d: HasExactModValue (star3Closure d) (cStar d)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.steiner_sts7_vs_sts9_phase_transition",
+      "english": "Conjunction: HasExactModValue fanoClosure (60/121) ∧ ¬ModLowerBound fanoClosure (1/2) ∧ HasExactUCMValue fanoClosure (1/2) ∧ IsFC fanoBlocks ∧ ag23Blocks.card = 12 ∧ HasExactModValue ag23Blocks (1/2) ∧ IsFC ag23Blocks. Fano statements are on fanoClosure except IsFC on fanoBlocks; ag23 statements are on the raw blocks."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.sum_excess_nonneg_of_picardFlow",
+      "english": "For k, B (implicit), e : Finset (Fin k) → ℚ and f : Finset (Fin k) → Finset (Fin k) → ℚ: if f ≥ 0 everywhere, f S T ≠ 0 implies every B-module containing S contains T, and for every S, 0 ≤ e S + Σ_T f S T − Σ_T f T S, then for every A (implicit) with IsMod B A, 0 ≤ Σ_{S∈A} e S."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.superlevel_isUpset_and_isUnionClosed",
+      "english": "For k, W, F (implicit) with F union-closed and every t : ℕ: IsUpset (pureTrace F) (superlevel F t) ∧ IsUnionClosed (superlevel F t)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.two_regime_seesaw_M0_lower",
+      "english": "For k, W, B, F (implicit) with IsFCExtension B F; w (implicit) with IsWeightSimplex w; c0, cPlus : ℚ (implicit) with c0·|A| ≤ weightedFreqSum w A for every IsUCM B A and cPlus·|A| ≤ weightedFreqSum w A for every IsUCMPlus B A; and ∀ i : Fin k, 2·freq_F(inl i) < |F| (strict, ℕ): (cPlus − 1/2)·|F| < (cPlus − c0)·M0 F in ℚ (strict)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.two_regime_seesaw_bound",
+      "english": "For k, W, B, F (implicit) with IsFCExtension B F; w : Fin k → ℚ, c0, cPlus : ℚ (implicit; w is NOT assumed to be a weight simplex) with c0·|A| ≤ weightedFreqSum w A for all IsUCM B A and cPlus·|A| ≤ weightedFreqSum w A for all IsUCMPlus B A: c0·M0 F + cPlus·MPlus F ≤ Σ_{i : Fin k} w i·freq_F(inl i) (ℚ)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.ucm3_complete_spectrum",
+      "english": "For every A : Finset (Finset (Fin 3)) with IsUCM (baseMin 3) A: (1) 4·|A| ≤ 3·Σ_{S∈A}|S| (ℕ); (2) ∅ ∉ A → 12·|A| ≤ 7·Σ_{S∈A}|S| (ℕ); (3) −1 ≤ twoS3 A (ℤ); (4) twoS3 A < 0 → twoS3 A = −1 ∧ (|A| = 3 ∨ |A| = 5). Cross-multiplied average-size bounds 3/4 and 7/12 per element; seat brute force over all 255 nonempty families agrees."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.upperLayer_isFC",
+      "english": "For k, r : ℕ (implicit) with 2 ≤ k and r ≤ k/2 + 1 (ℕ floor division): IsFC (upperLayer k r). No lower bound on r (r = 0 allowed) and no r ≤ k needed."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.upperLayer_picard_dichotomy",
+      "english": "For k, r : ℕ (implicit) with 2 ≤ k, 1 ≤ r, r ≤ k: ModLowerBound (upperLayer k r) (1/2) ↔ r ≤ k/2 + 1 (ℕ floor division on the right; 1/2 is ℚ)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.upset_frankl_all_w3_bases",
+      "english": "For G0 : Finset (Finset (Fin 3)) (implicit) union-closed with ∅ ∈ G0 and 2 ≤ |G0|: ∃ a : Fin 3 such that every upset U of G0 has |U| ≤ 2·freq_U(a). a is only stated to be in Fin 3, not in familyUniverse G0 (though taking U = G0 forces freq_{G0}(a) ≥ 1)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.upset_frankl_all_w4_bases",
+      "english": "Same as the Fin 3 version on Fin 4: G0 union-closed, ∅ ∈ G0, 2 ≤ |G0| → ∃ a : Fin 4 with |U| ≤ 2·freq_U(a) for every upset U of G0; no explicit membership of a in familyUniverse G0."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.upset_frankl_boolean_cube",
+      "english": "For W (implicit, decidable eq), W0 : Finset W, y ∈ W0 (y implicit), and U (implicit) an upset of W0.powerset: |U| ≤ 2·freq_U(y)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.upset_frankl_card_universe_le_four",
+      "english": "For W (implicit) and G0 : Finset (Finset W) (implicit) union-closed with ∅ ∈ G0, 2 ≤ |G0|, and (familyUniverse G0).card ≤ 4: ∃ a ∈ familyUniverse G0 such that every upset U of G0 has |U| ≤ 2·freq_U(a)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.upset_frankl_of_singleton_mem",
+      "english": "For W (implicit), G0 (implicit) union-closed, a : W (implicit) with {a} ∈ G0, and U (implicit) an upset of G0: |U| ≤ 2·freq_U(a). No ∅ ∈ G0 hypothesis."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.weightedAvg_ge_half_implies_frankl",
+      "english": "For k (implicit), w (implicit) with IsWeightSimplex w, and A : Finset (Finset (Fin k)) (implicit): (1/2)·|A| ≤ weightedFreqSum w A (ℚ) → SatisfiesFranklOn A (∃ i : Fin k, |A| ≤ 2·freq_A(i)). No A.Nonempty or union-closed hypothesis; A = ∅ is allowed and is fine since the simplex forces k ≥ 1."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.witnessF19_certified",
+      "english": "IsFCExtension (baseMin 3) witnessF19 ∧ witnessF19.card = 19 ∧ (∀ i : Fin 3, freq(inl i) = 9) ∧ (∀ j : Fin 3, freq(inr j) = 14). (9 < 19/2: Frankl fails on every base element, holds on every W element.)"
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.witnessF21_certified",
+      "english": "IsFCExtension (baseMin 3) witnessF21 ∧ witnessF21.card = 21 ∧ ∀ i : Fin 3, freq(inl i) = 10. No statement about W-side frequencies (seat recount: 16, 16, 14)."
+    },
+    {
+      "lean_theorem": "FranklUnionClosed.witnessF29_certified",
+      "english": "IsFCExtension (baseMin 3) witnessF29 ∧ witnessF29.card = 29 ∧ (∀ i : Fin 3, freq(inl i) = 14) ∧ (fiber witnessF29 univ).card = 1 (univ : Finset (Fin 7), the full W-set) ∧ (fiber witnessF29 ((pureTrace witnessF29).biUnion id)).card = 8 (fiber over the union of pure traces, which is {0,…,5} ≠ univ)."
+    }
+  ]
+}

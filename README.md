@@ -1,0 +1,22 @@
+# Frankl Union-Closed Picard-FC Theory: Upper-Layer Dichotomy, 3-Set Star Separation, Steiner Transition, Minimax Floors, and Cross-Fiber Seesaw Barriers
+
+Pure-kernel Lean 4 formalization over Mathlib `v4.35.0` packaged for the Palomar Registry.
+
+- **Author / Maintainer:** Tyler B. Hughes
+- **Companion page:** https://mathdiscoveries.org/results/frankl-union-closed
+- **Repository:** https://github.com/mathdiscoveries/frankl-union-closed
+- **License:** Apache-2.0
+
+## Scope
+
+This package proves 78 compared theorems (364 verified public declarations across 4 library modules; 9 `.lean` files / 13,733 lines in the package, plus 208 public named sanity theorems in `FranklUnionClosed/Sanity.lean`) across 10 of 10 main proved sub-claims (Foundations and Theorems 1–3) on Frankl-complete (`FC`) families, Picard directed-closure bounds, global minimax floors, solver-free codimension-2 Farkas dual certificates, and cross-fiber seesaw barriers. It does **not** prove or disprove Frankl's 1979 union-closed sets conjecture.
+
+## Build and Check
+
+```bash
+lake build
+```
+
+## Provenance and Review Status
+
+Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
