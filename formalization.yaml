@@ -37,6 +37,44 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/frankl-union-closed."
+  - title: "FC-families, and improved bounds for Frankl's conjecture"
+    authors:
+      - "R. Morris"
+    id: "https://doi.org/10.1016/j.ejc.2004.07.012"
+    type: paper
+    location: "European J. Combin. 27(2) (2006), 269–282"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Classification of FC-families on n <= 6, bounds n <= 9 / lvertFrvert <= 36, and definition of FC(r, k) (, Table 1)."
+  - title: "The 11-element case of Frankl's conjecture"
+    authors:
+      - "I. Bošnjak"
+      - "P. Marković"
+    id: "https://doi.org/10.37236/812"
+    type: paper
+    location: "Electron. J. Combin. 15 (2008), #R88"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Verification of Frankl's conjecture for ground universe size n <= 11."
+  - title: "Union-closed families of sets"
+    authors:
+      - "I. Balla"
+      - "B. Bollobás"
+      - "T. Eccles"
+    id: "https://doi.org/10.1112/jlms/jds041"
+    type: paper
+    location: "J. Lond. Math. Soc. 87(1) (2013), 87–102"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Proof of Frankl's conjecture for dense families lvertFrvert >= frac{2}{3} 2^n."
+  - title: "Open problem session"
+    authors:
+      - "D. Duffus"
+    type: paper
+    location: "in I. Rival (ed.), Graphs and Order, NATO ASI Series C 147, Reidel, Dordrecht, 1985, p. 525 (recording P. Frankl's 1979 union-closed sets conjecture)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source recording the origin of P. Frankl's 1979 union-closed sets conjecture (distinct from the companion paper)."
 
 related_formalizations: []
 
