@@ -1,7 +1,5 @@
 {
   "status": "PASS",
-  "mode": "full_kernel_build",
-  "pure_init_fast_path": false,
   "verify_file": "FranklUnionClosed/Verify.lean",
   "declarations_verified": 364,
   "axioms_stdout_sha256": "3d111c3fa6f58c9f3ea9a9f05d201390d506abe62b495068b3343b53eab350e4",
@@ -685,11 +683,9 @@
       "different": 0,
       "unformalized": 0
     },
-    "g11_summary": "78 of 78 claims exact in Lean",
     "auditors_count": 1,
     "errors": []
   },
-  "fidelity_evidence_sha256": "bb54e229f9f20e6e6c9cb875c07ee8530233d5051d04c70bfd8f0f21c2479ca7",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1061,8 +1057,7 @@
     "trusted_definition_surface": [],
     "custom_definition_count": 0,
     "spec_comparator_checked": 161,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
@@ -5074,15 +5069,11 @@
         "name": "FranklUnionClosed.Sanity.frankl_three_formulations_equiv_nonvacuous",
         "statement": "∃ (α : Type) (x : DecidableEq α), True"
       }
-    ],
-    "bridges": [],
-    "packet_sha256": "804ad6ea56f99acd9a2b9954a4b6a61c86cb1cacc01aa5a2df35f4a627047074"
+    ]
   },
   "target": "FranklUnionClosed",
   "spec_file": "Challenge.lean",
-  "blind_spec_file": null,
   "sanity_file": "FranklUnionClosed/Sanity.lean",
-  "source_doc": "/work/build/frankl-union-closed/lean/sources/claims.md",
   "source_files": 7,
   "sources_sha256": "2640fd70fd7ce8680b8a0f70db4c3a151db679284a326302a6323dc3c89c699a",
   "per_file_sha256": {
@@ -6337,8 +6328,7 @@
   "fidelity_mode": true,
   "fidelity_graded": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,
@@ -6562,6 +6552,5 @@
     "positive_tests": 80,
     "negative_tests": 76,
     "errors": []
-  },
-  "blind_spec": null
+  }
 }

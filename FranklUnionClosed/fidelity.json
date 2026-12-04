@@ -2,25 +2,11 @@
   "schema_version": 2,
   "target": "FranklUnionClosed",
   "spec_module": "Challenge",
-  "source_doc": "sources/claims.md",
   "sources_sha256": "2640fd70fd7ce8680b8a0f70db4c3a151db679284a326302a6323dc3c89c699a",
-  "packet_sha256": "804ad6ea56f99acd9a2b9954a4b6a61c86cb1cacc01aa5a2df35f4a627047074",
-  "first_reading_sha256": "59f1108b68c410d626eeadcb35670e4c8fd31c2f033dae09a8920e04dc7c739a",
-  "backtranslation_sha256": "04a5f66c92f1005f61d3a3a6f57a8fceea3223f63d36ac838d24a4a640bae02d",
-  "spec_author": {
-    "model": "antigravity-gemini",
-    "family": "google"
-  },
   "auditors": [
     {
-      "seat": "lean-auditor-blind",
-      "model": "claude-opus-5-5",
-      "family": "anthropic",
-      "harness": "claude",
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "first_reading_sha256": "59f1108b68c410d626eeadcb35670e4c8fd31c2f033dae09a8920e04dc7c739a",
-      "backtranslation_sha256": "04a5f66c92f1005f61d3a3a6f57a8fceea3223f63d36ac838d24a4a640bae02d"
+      "blocking_reds": 0
     }
   ],
   "scope": "All 78 compared theorems C01-C78 in Challenge.lean (pure-kernel Lean 4.35 + Mathlib), backed by 364 audited public declarations in Verify.lean across 4 library modules (Basic.lean, PicardAndSteiner.lean, MinimaxAndCodim2.lean, CrossFiberSeesaw.lean) and 9 .lean files / 13,733 lines total; 76 frozen public definitions; 208 public named Sanity theorems in Sanity.lean (56 non-vacuity witnesses matching all 56/56 kernel binder-bearing compared theorems, plus 76 affirmative and 76 negative definition tests covering all 76/76 public definitions), with 22/78 compared theorems kernel binder-free; 0 sorry in the proof library, 0 native_decide, standard axioms {propext, Classical.choice, Quot.sound} only across all 364/364 declarations. Proves all 10 of 10 main proved sub-claims across Foundations and Theorems 1-3 via 19 main, 32 compound_core and 27 supporting theorems. Frankl's 1979 union-closed sets conjecture itself remains open and is not claimed.",
@@ -35,8 +21,7 @@
       "lean_statement_sha256": "51595b7f6b784e818e33a474ea52b76c2719d3a39a216140d435defe52b95da0",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.frankl_three_formulations_equiv_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: for each fixed alpha : Type u_1, (P1 <-> P2) and (P2 <-> P3), asserting none of P1-P3. Kernel statement identical; P1 nonempty-member, P2 (empty set in F, 2 <= |F|) and P3 (F nonempty, empty set not in F, strict <, x in familyUniverse F) all match claims.md, whose \"pairwise logically equivalent\" follows from the two biconditionals."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C02",
@@ -47,8 +32,7 @@
       "lean_statement_sha256": "61c5a7ef46ccf39ba96bd4e5a30420c9d14c20d2d20af2056b1237850615be91",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.weightedAvg_ge_half_implies_frankl_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: simplex w and (1/2)|A| <= sum_i w_i d_A(i) give some i : Fin k with |A| <= 2 d_A(i); no nonemptiness or closure hypothesis. A = empty set is sound because a simplex forces k >= 1. Matches claims.md word for word; 1/2 is a nonzero Rat literal."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C03",
@@ -59,8 +43,7 @@
       "lean_statement_sha256": "a4a35af4a1a9ec101f73570272a0b221334f13020982c78c21d883a66769df6a",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.isFC_of_ucmLowerBound_half_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: UCMLowerBound B (1/2) -> IsFC B with no hypothesis on B. Kernel and claims.md identical. IsFC ranges over W : Type (universe 0), which loses nothing because every finite outside universe has a Type-0 copy."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C04",
@@ -71,8 +54,7 @@
       "lean_statement_sha256": "60587d6444742dc3723ddef0a05796dc10dd22359462a385dd176b4d2bb2aef9",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.isFC_of_modLowerBound_half_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: ModLowerBound B (1/2) -> IsFC B, no hypothesis on B. Kernel and claims.md identical; since UCM(B) is contained in Mod(B), this hypothesis implies that of C03."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C05",
@@ -83,8 +65,7 @@
       "lean_statement_sha256": "b53f8be9d868dcf88c6cc1fb19e5b9b4226e8d7551edbbed6fd0090a72d65212",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.not_isFC_of_farkas_ucm_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: union-closed B, lam : iota -> Nat, IsUCM B (M r) whenever lam r != 0, strict Nat inequality 2 sum lam d_{M r}(i) < sum lam |M r| for every base atom i, giving not IsFC B. Matches claims.md (\"integer multipliers\" are the Nat values of lam); direction and strictness exact."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C06",
@@ -95,8 +76,7 @@
       "lean_statement_sha256": "762ac9c5875c1501d8c4a2647d9814a0f21f42bd9829d4b882029207ab9bf57a",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.isFC_permFamily_iff_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: IsFC (permFamily sigma B) <-> IsFC B. Kernel, claims.md and blind reading agree; both directions stated."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C07",
@@ -107,8 +87,7 @@
       "lean_statement_sha256": "d63c51f291150c9c7738c827dae45f6a64c036fd2cc8c53c728db6c052e9ad06",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.isFC_insert_empty_iff_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: IsFC (insert empty B) <-> IsFC B. Kernel, claims.md and blind reading agree."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C08",
@@ -119,8 +98,7 @@
       "lean_statement_sha256": "e1ed2b0336333239a1d8ac5330441eb67cc567f9524f7661740a9f10484975ee",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.isFC_iff_of_generated_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: B_raw subset of B and B contained in every union-closed F with empty set and B_raw gives IsFC B_raw <-> IsFC B. Matches claims.md; slightly more general than replacing B_raw by its closure (any B between B_raw and its closure)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C09",
@@ -131,8 +109,7 @@
       "lean_statement_sha256": "7ba23bfa4fe139d526ff25245cd707181c9b09858edac5ce1d8643ec7b0b072e",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.sum_excess_nonneg_of_picardFlow_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: f >= 0, support f S T != 0 -> every B-module containing S contains T, balance 0 <= e S + out(S) - in(S) for every S, then every IsMod B A has sum_{S in A} e S >= 0. Sign convention checked: out-arcs from A stay inside A, so summing the balance over A gives sum e >= in(A) - out(A) >= 0. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C10",
@@ -143,8 +120,7 @@
       "lean_statement_sha256": "b2455b33e6ee1f2eee773fe522fa0172db8fed19240dc34b6115ff78506a55e3",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.modLowerBound_of_picardFlow_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: same flow with e S = setWeight w S - tau for a simplex w, giving ModLowerBound B tau (existential in the weight). Since sum_{S in A}(w(S) - tau) = sum_i w_i d_A(i) - tau|A|, the statement is the intended certificate; matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C11",
@@ -155,8 +131,7 @@
       "lean_statement_sha256": "470c51f7f0c9dbcadbe96956127fac259592f9f5f25583a7297ccbc858b6e06c",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.upperLayer_picard_dichotomy_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: 2 <= k, 1 <= r <= k, ModLowerBound (upperLayer k r) (1/2) <-> r <= k/2 + 1 with Nat floor division. Kernel and claims.md identical; the full biconditional (not one direction) is stated, matching the prose c_Mod(U_{r,k}) >= 1/2 iff r <= floor(k/2) + 1."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C12",
@@ -167,8 +142,7 @@
       "lean_statement_sha256": "7d4eba3e5805a7929551d3aaf2a5511947621bff9dcab8f796d323e79a46f26a",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.upperLayer_isFC_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: 2 <= k and r <= k/2 + 1 give IsFC (upperLayer k r); r = 0 allowed (full power set, FC). Matches claims.md exactly."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C13",
@@ -179,8 +153,7 @@
       "lean_statement_sha256": "a6cb9b559eb9a370ee004404b4dffeadbfab78ec3a53c460ade0c7be8eba61f2",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.picard_fc_of_contains_middle_layer_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: union-closed B with empty set containing every (k/2 + 1)-subset has HasExactModValue B (1/2) and IsFC B (2 <= k). Kernel and claims.md identical."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C14",
@@ -191,8 +164,7 @@
       "lean_statement_sha256": "8868b019a86cedda75c802db0a84a2927bda9ac4090017764a8feb1b51d1fe52",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.star3_card_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "(star3 d).card = d.choose 2 for every d. Kernel, claims.md and blind reading agree; recomputed for d = 1..8."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C15",
@@ -203,8 +175,7 @@
       "lean_statement_sha256": "b81f6c11ded27f1bef02b74ac4db4bec6f8ab2fbc6d64e45a0b7e5e0917a9099",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.star3Closure_isUnionClosed_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsUnionClosed (star3Closure d) for every d. Agreement across all three; the seat recomputed star3Closure d as the union-closure of star3 d with the empty set for d = 1..8."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C16",
@@ -215,8 +186,7 @@
       "lean_statement_sha256": "cab9155bc657515391f1944b33d2253da70e034bc7216670f0bcb9effd142e16",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.star3Closure_generated_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Union-closed F with empty set and star3 d gives star3Closure d subset of F. Agreement across all three."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C17",
@@ -227,8 +197,7 @@
       "lean_statement_sha256": "9a29884ff54be88d675a3c562d25e06b22736bc7d5dde431853e771d24b680da",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.cStar_lt_half_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "d >= 3 gives cStar d < 1/2 in Rat. star3Denom d is an odd integer for every d, so the division is genuine; recomputed exactly for d = 3..39."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C18",
@@ -239,8 +208,7 @@
       "lean_statement_sha256": "e3b8e65b895a0f8659a105d11d1a91630bf7a150f7b0cc98e2958be4e31f1f0a",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.star3_hasExactModValue_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "d >= 3 gives HasExactModValue (star3Closure d) (cStar d). Kernel and claims.md identical; the seat exhaustively recomputed the d = 3 (Fin 4) Mod value as 10/21 = cStar 3."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C19",
@@ -251,8 +219,7 @@
       "lean_statement_sha256": "5d0ccd6c7dc9c009b06b7a4e3afe42286d5210920dc8110948435beaad9136de",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free six-way conjunction on star3Closure 3..8 with 10/21, 36/73, 108/217, 290/581, 726/1453, 1736/3473; each equals cStar d (recomputed exactly). Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C20",
@@ -263,8 +230,7 @@
       "lean_statement_sha256": "f5f62c02d8eec3276f84ed8004d87dd043e0848b38864375f7a9acb0dc7ee2f9",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.fcMod_3_quadratic_separation_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: for k >= 3 there exist T, B with |T| = (k-1).choose 2 triples (Nat subtraction exact under 3 <= k), B the empty-set union-closure of T, and not ModLowerBound B (1/2). Matches claims.md. The prose consequence FC_Mod(3,k) >= C(k-1,2) + 1 uses only Mod(T) = Mod(B) and monotonicity under sub-families; FC_Mod itself is not a Lean definition."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C21",
@@ -275,8 +241,7 @@
       "lean_statement_sha256": "ec6a372ed8c2cddac040c8c19ddf7c97e51ccf10fb7a9ad9ecf7c42f373c97e9",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free: (1) three triples on Fin 4 whose generated closure fails ModLowerBound 1/2; (2) every union-closed B with empty set containing all four triples satisfies it. The empty-set hypothesis in (2) does not change Mod(B). Matches claims.md and the prose FC_Mod(3,4) = 4."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C22",
@@ -287,8 +252,7 @@
       "lean_statement_sha256": "6d1a0bcf9efe12285cd88e99ff354e85c11e68980d686ec54d99b8ebebf48542",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free b7Triples.card = 7: the 10 triples of Fin 5 minus the 3 in b7Missing. Recomputed; matches claims.md and the blind reading."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C23",
@@ -299,8 +263,7 @@
       "lean_statement_sha256": "09b37729f309b127c1d1a06e5ee05b484077c512530f6abf43ae89e6db1fd85d",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.b7Closure_isUnionClosed_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsUnionClosed b7Closure; recomputed as the empty-set union-closure of b7Triples (14 sets)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C24",
@@ -311,8 +274,7 @@
       "lean_statement_sha256": "aa24c22e57d3016cbfcb17d4e97b2925d9b3a76db3e5ecc352ff6bd5d98970ee",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.b7Closure_generated_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Union-closed F with empty set and b7Triples gives b7Closure subset of F. Agreement across all three."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C25",
@@ -323,8 +285,7 @@
       "lean_statement_sha256": "adbea63f028b525b4a4574f2d31f895c035fd49e9049f447af8af5a32ff525cf",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free HasExactModValue b7Closure (41/83). Matches claims.md; 41/83 < 1/2."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C26",
@@ -335,8 +296,7 @@
       "lean_statement_sha256": "55808d701a12f0e66d2beb4a2e7e983ca6d68887333cf970f82687a3415bd225",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.eight_triples_fin5_modLowerBound_half_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: 8 triples on Fin 5 inside a union-closed B give ModLowerBound B (1/2), with no empty-set hypothesis (a stronger form). Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C27",
@@ -347,8 +307,7 @@
       "lean_statement_sha256": "233c1b8e262a4d1fc53435551f0be993c172d46e34aface03447ad14226d43f7",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free: (1) b7Triples card 7, all triples, exact value 41/83, not ModLowerBound 1/2; (2) the eight-triple sufficiency of C26. Matches claims.md and the prose FC_Mod(3,5) = 8; generation of b7Closure is C24."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C28",
@@ -359,8 +318,7 @@
       "lean_statement_sha256": "68c9dc5f318c75dd9e6e8be0ffa62627a9a87db4a7e75b3a9ed751c0b26cedf6",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free counts 7, 37, 0 four-sets, 121; all recomputed (fanoClosure equals the empty-set union-closure of the 7 lines)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C29",
@@ -371,8 +329,7 @@
       "lean_statement_sha256": "78fdc19b2088a90ada6c71e5ae82fa7d774faaafb3d91096f6a4dd9a3879d519",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.fanoClosure_isUnionClosed_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsUnionClosed fanoClosure (empty set, 7 lines, all sets of size >= 5); recomputed by brute force. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C30",
@@ -383,8 +340,7 @@
       "lean_statement_sha256": "e35cb40c8558f340e210b1ef5caa2931a52a7563f5033bf574601c77702bc6b9",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.fanoClosure_generated_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Union-closed F with empty set and fanoBlocks gives fanoClosure subset of F. Agreement across all three."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C31",
@@ -395,8 +351,7 @@
       "lean_statement_sha256": "6bf725e60795cf9c994979ac70b3f9e872fc4ff014f7b4a51d620b20f1b2e756",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free HasExactModValue fanoClosure (60/121), stated on the closure. The seat recomputed fanoCut121 as a Mod(fanoClosure) module with every atom of degree 60, ratio 60/121."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C32",
@@ -407,8 +362,7 @@
       "lean_statement_sha256": "a33231e66115eb2391d5ebc55360e96cf10fc8bd51636b56099b751673863487",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free HasExactUCMValue fanoClosure (1/2), stated on the closure. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C33",
@@ -419,8 +373,7 @@
       "lean_statement_sha256": "40a638db062370cf9abb425263891edb4bb9b5e08d210cff765adbf7cf407682",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.fano_isFC_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsFC fanoBlocks on the raw 7 lines (equivalent to the closure by C08 and C30). Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C34",
@@ -431,8 +384,7 @@
       "lean_statement_sha256": "a9871076a723d944d6df07cb0977c502dbe43d4d65fb3b2a0cbae2dd972b8d67",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free: 12 blocks, each of size 3 with Nat sums of i/3 and i%3 both 0 mod 3 (the affine-line test in F_3^2), and every pair of distinct points in exactly one block. Recomputed; matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C35",
@@ -443,8 +395,7 @@
       "lean_statement_sha256": "17d35baff4528a73f81c22103432239172aeea676fb5ef4ea5d7e5b1dc5e30df",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.ag23Closure_isUnionClosed_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsUnionClosed ag23Closure; recomputed: the bitmask definition equals the empty-set union-closure of the 12 lines."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C36",
@@ -455,8 +406,7 @@
       "lean_statement_sha256": "c7fd8e3d4c59fa446db4be11975d81d87471b8f55c710a3237fbddffef866cdd",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.ag23Closure_generated_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Union-closed F with empty set and ag23Blocks gives ag23Closure subset of F. Agreement across all three."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C37",
@@ -467,8 +417,7 @@
       "lean_statement_sha256": "884a7ea5fdfb564842303e70a60b13234d9bf0abeecc011604b83ba846307861",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free ag23Closure.card = 197; recomputed from the bitmask predicate ag23MaskInClosure and from the direct union-closure."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C38",
@@ -479,8 +428,7 @@
       "lean_statement_sha256": "d10b7db042c2886214466a75e27f138e0e55ef668fe51d44a37a0f9ff61539b2",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free HasExactModValue ag23Blocks (1/2), on the raw lines. Closure under union with each line implies closure under union with their unions, so Mod(raw) = Mod(closure). Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C39",
@@ -491,8 +439,7 @@
       "lean_statement_sha256": "b4dd282b3f734c1ea39e8564110893be6c69b7b51ee3408790c28d5662e34cb3",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free HasExactUCMValue ag23Blocks (1/2) on the raw lines; same raw/closure equality. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C40",
@@ -503,8 +450,7 @@
       "lean_statement_sha256": "c6897b034bac1a9160f2da3ce2bae4787d5f9df5d66214b1fad0fe73de317d8c",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.ag23_isFC_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsFC ag23Blocks on the raw 12 lines (equivalent to the closure by C08 and C36). Matches claims.md and the blind reading."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C41",
@@ -515,8 +461,7 @@
       "lean_statement_sha256": "354b4572521c58399414b96ee71bc1e4e10bf58a9781b263681d2b3d2bd0820a",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free seven-way conjunction: Fano value 60/121, not ModLowerBound 1/2, UCM value 1/2, IsFC fanoBlocks; AG(2,3) card 12, Mod value 1/2, IsFC. Matches claims.md and the prose phase transition."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C42",
@@ -527,8 +472,7 @@
       "lean_statement_sha256": "5ac6f6ceaa32bb2cdc42bcf2056e767087c099fafddf31c9b24ffc236eb838e4",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.spanning_base_monotone_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: union-closed spanning B with empty set inherits every Mod/UCM/UCM+ lower bound of baseMin k (three conjuncts, each for all c). Kernel and claims.md identical."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C43",
@@ -539,8 +483,7 @@
       "lean_statement_sha256": "5f8648dbaf909ee1bf52336b38ee024013d0d3567fb701977c694dd466fff046",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.baseMin_hasExactModValue_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "2 <= k gives HasExactModValue (baseMin k) (2/(k+2)), denominator >= 4. Exhaustive check for k = 2, 3, 4 gives 1/2, 2/5, 1/3."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C44",
@@ -551,8 +494,7 @@
       "lean_statement_sha256": "fc053b435b74d9db480ace2f6e8bcdf646c75e662b3f5e876a5d2abde6f17696",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.baseMin_unique_mod_minimizer_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: k >= 3, union-closed spanning B with empty set and B != baseMin k has ModLowerBound B (2/(k+2) + 1/(k(k+2)2^k)) and not HasExactModValue B (2/(k+2)). Kernel and claims.md identical; denominators positive."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C45",
@@ -563,8 +505,7 @@
       "lean_statement_sha256": "91c3a15a4ce9048900a42287100132f105674dab530f227469a8da94e000cd31",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.k2_spanning_base_mod_tie_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Every union-closed spanning B on Fin 2 with the empty set has HasExactModValue B (1/2). Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C46",
@@ -575,8 +516,7 @@
       "lean_statement_sha256": "9ab6470926e72c0c202c8d2eb9fcdad592591dd2223db83c1d825fb5939f63a2",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.baseMin_ucmUpperBound_subcube_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "For 2 <= k, 1 <= m < k: UCMUpperBound (baseMin k) ((m 2^(m-1) + k)/(k(2^m + 1))). Nat m - 1 in the exponent is exact under 1 <= m; denominator >= 6. Only an upper bound; matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C47",
@@ -587,8 +527,7 @@
       "lean_statement_sha256": "d38438eff57ddc5a57a6e86035f394976d79c8e284e54d96593a9762ce975192",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.baseMin_ucmPlusUpperBound_subcube_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "UCM+ analogue with denominator k 2^m >= 4, same guards. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C48",
@@ -599,8 +538,7 @@
       "lean_statement_sha256": "85b7d22b1fc7f47e06524efa9c686d1182c7852d94bff44e82adcc48f5ac6c85",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.baseMin_ucmPlusUpperBound_full_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "2 <= k: UCMPlusUpperBound (baseMin k) (2^(k-1)/(2^k - 1)); k - 1 exact, 2^k - 1 >= 3 in Rat. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C49",
@@ -611,8 +549,7 @@
       "lean_statement_sha256": "41900d94385ab0fac74f0a0819cef7114fb5887ad944b980ce0a8b8a1647a797",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free 14 exact values. Each equals the minimum of the proved subcube or full-cube bounds (recomputed exactly); exhaustive enumeration for k = 2, 3, 4 matches. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C50",
@@ -623,8 +560,7 @@
       "lean_statement_sha256": "28b57686af58bf92a7442bcaa10aabfe5cfbeacc9e83e6a308cfdb05609e7298",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.k8Closure25_isUnionClosed_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Edges of size 2 (no |H| = 3 needed) give IsUnionClosed (k8Closure25 H). Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C51",
@@ -635,8 +571,7 @@
       "lean_statement_sha256": "f11a9db0d956756393a25f918e4708bbc6206fb5f4ab4a4e0d0d640704b1cd22",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.k8Closure25_generated_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "|H| = 3 edges and union-closed F with empty set and k8SixSets H give k8Closure25 H subset of F. Matches claims.md; recomputed for the 5 graphs."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C52",
@@ -647,8 +582,7 @@
       "lean_statement_sha256": "0316068f930861085184efcb10229751402d53251f2b6ec23ba744dbbe398cec",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free five pairs: UCMUpperBound on k8Closure25 G with 2369/4741, 2959/5922, 987/1975, 893/1787, 2707/5420 (all < 1/2, checked) and not IsFC on k8SixSets G. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C53",
@@ -659,8 +593,7 @@
       "lean_statement_sha256": "035de3e9ce28f89242c890c44ffbcefd3fb0f325b170bef42fd3e39743c9cbd4",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free: only the five not-IsFC conjuncts. The blind reading notes that nothing about coatoms appears in the type; claims.md Section 3, BARRIERS.md and target-README.md all scope the coatom-only property as proof-internal. The statement is faithful to claims.md, and the name says more than the type."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C54",
@@ -671,8 +604,7 @@
       "lean_statement_sha256": "e4f3ae5accfa0e410f8e1eda00a8d6a4244a4bfe70c4c04ddaba47a6735cda06",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.k8_three_edge_graph_classification_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: one sigma with a five-way disjunction permFamily sigma G = H. Matches claims.md; the seat recomputed that all 3276 three-edge graphs on Fin 8 fall in exactly these 5 classes (sizes 56, 280, 420, 840, 1680)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C55",
@@ -683,8 +615,7 @@
       "lean_statement_sha256": "47b92940cc37e8314743341ef6742c5bfe62fb78e3163814b8102d34b6a23a8e",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.k8_all_25_sixSets_not_isFC_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Any 25 six-subsets of Fin 8 give not IsFC T (all such T span Fin 8). Matches claims.md and the prose FC(6,8) >= 26."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C56",
@@ -695,8 +626,7 @@
       "lean_statement_sha256": "b8ea1177951245bb2507fcf455fadfe6cee2ce6117443e94fc407bbb4fc3472a",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free six conjuncts: IsUCM and card 173 per shift, total 1557, per-atom total 774, UCMUpperBound 86/173, not IsFC for upperLayer 9 7 and for powersetCard 7. All counts recomputed; 774/1557 = 86/173 and 2*774 < 1557."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C57",
@@ -707,8 +637,7 @@
       "lean_statement_sha256": "f60da1b20c83e2450c27e1018bf8adec5279f7b41a73d8b5ef705303261d95f1",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.k9_moduleA293_comparison_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Only |moduleA293| = 293, |moduleA173| + 120 = |moduleA293| and the two Rat comparisons 431/879 < 86/173 < 1/2. The type does not contain the 431/879 ratio of moduleA293; claims.md and BARRIERS.md correctly label that ratio external. The seat recount gives 1293/2637 = 431/879 and confirms IsUCM."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C58",
@@ -719,8 +648,7 @@
       "lean_statement_sha256": "7ce5b8a7b5064ed5a092f2864f58dabf82180a14c7b0e76738c4235774f4be8a",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free HasExactUCMValue (upperLayer 5 4) (1/2) and IsFC (upperLayer 5 4); r = 4 is outside the Picard range k/2 + 1 = 3. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C59",
@@ -731,8 +659,7 @@
       "lean_statement_sha256": "6d58726df6e395e3364aa5a39ac63619ed9e6505d91ba12ba30ded286c0470e3",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free: IsUCM and card 38 per j, total 228, per-atom 111, UCMUpperBound 37/76, not IsFC (upperLayer 6 5). All recomputed; matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C60",
@@ -743,8 +670,7 @@
       "lean_statement_sha256": "7dbeb73c268cee3b436f5d435cbbce63f6f1596483bddab640100507b6ce2fab",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.pureTrace_isUnionClosed_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Union-closed F gives union-closed pureTrace F. Agreement across all three."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C61",
@@ -755,8 +681,7 @@
       "lean_statement_sha256": "1e95cde34c0b17cbac04e308df6a85a9e554a1d1af2368979c98848a9763a18a",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.fiber_subset_union_pureTrace_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Y a trace and Z a pure trace give Y union Z a trace, fiber inclusion and card inequality. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C62",
@@ -767,8 +692,7 @@
       "lean_statement_sha256": "f9b4ca9b468fdb0e7ce0eaea7824a6981a99a7a7f42ed84e7e9466b3dc379ada",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.fiberCard_mono_on_pureTrace_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Fiber card is monotone on pure traces under inclusion. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C63",
@@ -779,8 +703,7 @@
       "lean_statement_sha256": "b435370056d4ca90148b603395880a299153fd649d24b62d2b3f253865eee4a4",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.superlevel_isUpset_and_isUnionClosed_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "For every t : Nat (t = 0 included), superlevel F t is an upset of pureTrace F and union-closed. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C64",
@@ -791,8 +714,7 @@
       "lean_statement_sha256": "bafbec80d8042c2ea658a769227843b07991ecf70fb2160bb9c0e800c769918d",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.pureTrace_upset_layer_cake_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: v >= 0 only on S_W (not a simplex), hypothesis over nonempty upsets of pureTrace F, two consequents (1/2) M0 <= fiber-weighted sum and (1/2) M0 <= sum v_w freq_F(inr w). Kernel and claims.md identical; layer-cake summation over superlevels (C63) supports it."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C65",
@@ -803,8 +725,7 @@
       "lean_statement_sha256": "66c329b382722f1c2cede6d52c49c2d2a20c7b41db5fed58705563606ed72702",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.upset_frankl_boolean_cube_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "An upset U of W0.powerset and y in W0 give |U| <= 2 freq_U(y). Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C66",
@@ -815,8 +736,7 @@
       "lean_statement_sha256": "817cd785d68a3a56f04bbee79d7c583f468a438a375ea30e81ddd942ded1309b",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.upset_frankl_of_singleton_mem_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Union-closed G0 with {a} in G0 and an upset U give |U| <= 2 freq_U(a), with no empty-set hypothesis. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C67",
@@ -827,8 +747,7 @@
       "lean_statement_sha256": "722d75b7a9c9ae83e3290161cd3253d9c6c8ac30ba52678017e0cf99cefa06a5",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.upset_frankl_card_universe_le_four_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: union-closed G0 with the empty set, |G0| >= 2, |familyUniverse G0| <= 4 give a in familyUniverse G0 that is upset-Frankl on every upset. Kernel and claims.md identical; brute force over all 60 (Fin 3) and 2479 (Fin 4) bases agrees."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C68",
@@ -839,8 +758,7 @@
       "lean_statement_sha256": "6a8e31071f72741afbd8b641906b8166552b7b7471bb4c5593c99d962362f7dd",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.upset_frankl_all_w3_bases_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Fin 3 version; the result gives only a : Fin 3 (no universe membership), exactly as claims.md states. Brute force over all 60 bases agrees."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C69",
@@ -851,8 +769,7 @@
       "lean_statement_sha256": "060969b01c46306c97514e34784af63fd5bc744b94fef3a437fe428debae0175",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.upset_frankl_all_w4_bases_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Fin 4 version; a : Fin 4 only, exactly as claims.md states. Brute force over all 2479 bases agrees."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C70",
@@ -863,8 +780,7 @@
       "lean_statement_sha256": "a0c3d06cd4bf58fd342da9a13bd099104e4c21a094c537657acf0a009e1ea181",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.two_regime_seesaw_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Blind reading: IsFCExtension B F with floors c0 (UCM) and cPlus (UCM+) for a weight w that is not assumed to be a simplex gives c0 M0 + cPlus MPlus <= sum_i w_i freq_F(inl i). Matches claims.md; each fiber is a UCM or UCM+ module of B."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C71",
@@ -875,8 +791,7 @@
       "lean_statement_sha256": "c2b6fa2fd72d80230ab75a933de81979051fba7033f87cdbde94e7a0bba68d4c",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.two_regime_seesaw_M0_lower_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Adds IsWeightSimplex w and strict sub-half base frequencies, giving (cPlus - 1/2)|F| < (cPlus - c0) M0 F in Rat (strict). Matches claims.md; Rat subtraction only, so the static Nat-subtraction flag is spurious."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C72",
@@ -887,8 +802,7 @@
       "lean_statement_sha256": "eb93772b6446eef5fd28f560cc5978623f1568b77f91a8d9332fc874eab8c234",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.ucm3_complete_spectrum_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Four conjuncts in Nat/Int for every A in UCM(baseMin 3). Recomputed over all 90 modules: all hold, 4/9 and 4/7 are attained, negative-excess cards are exactly {3, 5}. Matches claims.md."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C73",
@@ -899,8 +813,7 @@
       "lean_statement_sha256": "68c6c7da84eaee7c03e92d0cb666ec1a5abd03b755171b08c7bb1065605100ea",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.k3_seesaw_constant_fraction_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsFCExtension (baseMin 3) F with strict sub-half base frequencies gives 9|F| < 16 M0 F and 9|F| < 128 |pureTrace F| (strict, Nat). Matches claims.md; it is C71 with c0 = 4/9, cPlus = 4/7 and fiber size <= 8."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C74",
@@ -911,8 +824,7 @@
       "lean_statement_sha256": "86d976ca69f84385ed5443df3cf5e3cdd5c60a3f4f69c8a9b9859eec0008ac75",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.pairwise_excess_k3_forces_empty_and_singleton_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "univ in A and distinct j1, j2, j3 with twoE3 j1 + twoE3 j2 < 0 give empty set and {j3} in A, with no closure hypothesis. Matches claims.md; brute force over all 128 families containing univ agrees."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C75",
@@ -923,8 +835,7 @@
       "lean_statement_sha256": "44839f001970c58d8ea5455ba5cf1710b3df53643bbc08e7fa9fa2cdcd735260",
       "nonvacuous_witness": "FranklUnionClosed.Sanity.all_universe_minimality_19_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Six consequents with a have-bound Zmax = union of pure traces: fiber F empty = baseMin 3, Zmax a nonempty pure trace with full fiber, at least 3 negative-excess traces, 19 <= |F|. Kernel and claims.md identical; witnessF19/21/29 satisfy all six."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C76",
@@ -935,8 +846,7 @@
       "lean_statement_sha256": "dd35a5ea2728999e99dfd36eae8f14f418f3b38be9564e3ecde93d8d71d82c4e",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free: extension, card 19, inside degrees 9, outside degrees 14. Recomputed from the witnessF19Spec bitmasks."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C77",
@@ -947,8 +857,7 @@
       "lean_statement_sha256": "d135c3d5d8a446d6058ed7a772f299c4ee757daa70c9d63be5e50951ac1947d1",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free: extension, card 21, inside degrees 10; no outside degrees in the type (recount 16, 16, 14). Recomputed; decodeFam3 213 is the 5-set fiber {empty, {1}, {2}, {1,2}, [3]}."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C78",
@@ -959,8 +868,7 @@
       "lean_statement_sha256": "0deca217453973c62c24d6bdabea0ac30519acff3d75fd5b8748b01f6db69322",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Binder-free: extension, card 29, inside degrees 14, |fiber over univ| = 1, |fiber over Zmax| = 8 with Zmax = {0..5}. Recomputed."
+      "counts_as_lean": true
     }
   ],
   "footgun_signoffs": [

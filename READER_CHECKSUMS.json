@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "FranklUnionClosed/fidelity-packet.json",
+      "source_sha256": "68f0b2e0cca5b0a75e580229e11864dc1a220a8d2274d5d7ce7225f3bf3f6451",
+      "source_lines": 1287,
+      "reader_sha256": "45d6f189dedfe8815b763da269755d0d7692dfb279509fe6e5774e0b9e5b2062",
+      "reader_lines": 1287,
+      "summary": "1 internal workflow field removed"
+    },
+    {
+      "path": "FranklUnionClosed/fidelity.json",
+      "source_sha256": "3d15c5b9dc294d79968bf527967d2b5318be7afed297959910af289498643738",
+      "source_lines": 1198,
+      "reader_sha256": "b3115b2a8383f80b27b55830e9d384bb3122d3bd5b21412531c96de75ffd489b",
+      "reader_lines": 1106,
+      "summary": "12 internal workflow fields removed"
+    },
+    {
+      "path": "FranklUnionClosed/receipt.json",
+      "source_sha256": "e97fd38553e317f8171487218699aaf104c8e4296bfec9da2af372b444cce6f9",
+      "source_lines": 6567,
+      "reader_sha256": "ea53e8f9bf50478c4d9b532946c59cb853945fec6cc8db86d9df2fd856de4212",
+      "reader_lines": 6556,
+      "summary": "11 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "04a91b984ef5f65e21d4767378cad42b6fa93f891ae6b301a742f2f35e4dd4db",
+      "source_lines": 22,
+      "reader_sha256": "a03d94da82d64a0447ce3d52d88cd3da615afa9fa087cc44ebfc86105e2f79ce",
+      "reader_lines": 24,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "e8930cbb628b53d52f7f2dbabc43bfc72c1354cc90086638a146f4e077429ba7",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}
