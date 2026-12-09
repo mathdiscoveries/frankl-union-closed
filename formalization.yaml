@@ -272,3 +272,5 @@ alignment:
       informal: "Certified 21-set extension witnessF21 of baseMin 3 with cardinality 21 and all three inside degrees equal to 10."
     - name: "witnessF29_certified"
       informal: "Certified 29-set boundary extension witnessF29 with inside degrees 14, global top fiber size 1, and pure-trace max fiber size 8."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to R. Morris, I. Bošnjak, I. Balla, and D. Duffus and cited authors in sources."
